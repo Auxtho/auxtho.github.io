@@ -110,7 +110,7 @@ test('All public HTML headings follow the main-site punctuation convention',()=>
  for(const relative of manifest.paths.filter(p=>p.endsWith('.html'))){
   inspect(parse5.parse(fs.readFileSync(path.join(root,relative.slice(1)),'utf8')),relative);pages++;
  }
- assert.equal(pages,29);assert.ok(headings>250);
+ assert.equal(pages,30);assert.ok(headings>250);
 });
 
 test('Bilingual portfolio rendering keeps periods out of headings after product changes',()=>{
