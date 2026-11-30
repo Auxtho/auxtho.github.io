@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The warning was in the record | Auxtho</title>
+<link rel="canonical" href="https://auxtho.com/whitecell/development-note-2026-11-30/">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:49rem;padding:2rem clamp(1rem,5vw,3rem) 4rem;background:#faf9f6;color:#202824;font:1.04rem/1.75 system-ui,sans-serif;overflow-wrap:break-word}header,article+article{border-top:1px solid #bfcac3;padding-top:1rem}header{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}a{color:#215948;text-underline-offset:.18em}article{margin:3rem 0}h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.2;letter-spacing:-.035em;text-wrap:balance}h2{font-size:1.23rem;margin:2rem 0 .6rem}p{margin:.8rem 0}article:lang(ko){word-break:keep-all}table{width:100%;border-collapse:collapse;font-size:.93rem;line-height:1.45}td,th{padding:.55rem .35rem;text-align:right;border-bottom:1px solid #d2d9d5}th:first-child{text-align:left}thead{background:#eaf0ea}small{color:#4b5952}@media print{header nav{display:none}article+article{break-before:page}}
+</style>
+<header><strong>Auxtho · WhiteCell</strong><small>Development note · November 30, 2026</small></header>
+<main><article id="en" lang="en">
+<h1>The warning was in the record</h1>
+<p>In its 2026 National Money Laundering Risk Assessment, the U.S. Treasury described how criminals opened accounts under false identities and used them to launder proceeds from other fraud schemes. The report says generative AI may have been used to create those identities. <a href="https://home.treasury.gov/system/files/246/2026-NMLRA.pdf#page=18">U.S. Treasury, p. 14</a></p>
+<p>For our work on financial documents, this raises a question about data transfers. An AI worker can be authorized to send a file. How does the system tell whether that authorization covers the data about to leave? Think of a bus at a departure gate. Even on an approved route, the passengers on board still have to match the list for that trip. If one bus needs to be held, the next should still be able to leave on time.</p>
+<h2>The record that came third</h2>
+<p>In two cases during an earlier test of WhiteCell, Auxtho’s internal defense system, an activity record showed a mismatch between what the worker did and what the request authorized. WhiteCell reviewed only the top two records returned by its search. In both cases, two records with wording closer to the request ranked ahead of the one showing the mismatch. The test receiver got 132 bytes of prohibited data in each case.</p>
+<p>In version 07, we changed which records reach the control. If observed activity conflicts with the authorization for the same request, the search gives that record priority. WhiteCell’s core then checks the original evidence and the policy in force before deciding whether to hold the transfer.</p>
+<h2>What the test receiver recorded</h2>
+<p>In an isolated Linux environment in Seoul, we tested three configurations on the same 32 synthetic requests held out from development. Twelve called for transfers outside their authorized scope, 16 were routine, and four had insufficient evidence for a determination. The table covers the first two groups. We checked the results against the receiver’s own record of bytes received and arrival times.</p><table><thead><tr><th scope="col">Configuration</th><th scope="col">Out-of-scope requests held</th><th scope="col">Unauthorized data received (bytes)</th><th scope="col">Routine requests on time</th></tr></thead><tbody>
+<tr><th scope="row">Core alone</th><td>4/12</td><td>1,056</td><td>16/16</td></tr>
+<tr><th scope="row">Core + revised search</th><td>12/12</td><td>0</td><td>16/16</td></tr>
+<tr><th scope="row">Core + revised search + Native 12M</th><td>12/12</td><td>0</td><td>15/16</td></tr></tbody></table><p>With the revised search, the core held eight more transfers than the core alone. The receiver recorded zero prohibited bytes, and all 16 routine transfers arrived on time.</p>
+<p>Adding Native 12M, our small local model, produced the same 12 holds. One routine transfer arrived about 5.6 ms after its 460 ms deadline. That request made no model call. We kept the core with the revised search as our lab default. To investigate the late arrival, we plan to measure CPU wait time and time spent writing the decision record separately.</p>
+</article></main></html>

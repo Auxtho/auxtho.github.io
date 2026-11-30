@@ -112,11 +112,12 @@ const APPROVED_HISTORICAL_ROLLBACK_EVIDENCE = Object.freeze({
   }),
 });
 const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
+  'whitecell/development-note-2026-11-30/index.html': '2b43bcb25092c91bbd628e415fee90bcb89970215e4db55a08ba704fc79e99da',
   "charter/defense/index.html": "1b735923651b2f5d4a38ec4d010c60a706d78faf4e87376737b8820f24e32c66",
   "charter/index.html": "ba11a87218fff15dbbe1558f151ae30f37f158a05413d68f1ac838b32093abaf",
   "products/agent-runner/development-record-2026-10-18/index.html": "3d2888bcc21834f66be76289bbcc7840533e8c3077ed8320d3f99116ca70e79d",
   '404.html': 'f6f0a0ffd811c8a26891eee8779de6459cfda3903482c749dcc9ddf76f8b4d3c',
-  'evidence-notes.html': 'fb8cf252d09b5025aba325eec9ade3ad126934ea167a81e763e781efb4b312f1',
+  'evidence-notes.html': 'a9506efe6548d4971002ce1d0e40fad5ba4491ce4e3bdd2c367958253993484d',
   'demo/singapore-source-review/index.html': '013b4d04c570a51b4a02fa7381286a36552c6205e4020420de87b1409934ecc0',
   "index.html": "2a78503269b960d76da38e4cb27d6e51ec754eda2b2971195335bbe676f088f4",
   "products/auxtho/index.html": "40741513526f86b804371db72993aeb76259e167d4e5edc41c0a61269db2d59c",
