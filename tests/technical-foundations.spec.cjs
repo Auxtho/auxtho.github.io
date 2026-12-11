@@ -6,6 +6,7 @@ const { expect, test } = require('@playwright/test');
 test.describe.configure({ mode: 'serial' });
 
 const { navigatePublicPage } = require('../scripts/release/browser-readback.cjs');
+const { abortedTrustFilm, verifyTrustFilm } = require('./trust-film-readback.cjs');
 
 test('real browser retries a recorded transient 503 then verifies the rendered page', async ({ page }) => {
   let requests = 0;
@@ -151,7 +152,7 @@ async function openWithoutRuntimeErrors(page, route) {
       && /\/assets\/vision-film\/auxtho-incident-led-hero-(?:mobile-)?v9\.mp4$/.test(
         new URL(request.url()).pathname,
       );
-    if (!isResponsivePosterSwap && !isInactiveVisionMediaCancellation) {
+    if (!isResponsivePosterSwap && !isInactiveVisionMediaCancellation && !abortedTrustFilm(request, baseUrl)) {
       failedRequests.push(`${request.url()} (${failure?.errorText || 'unknown failure'})`);
     }
   });
@@ -761,9 +762,13 @@ test('Ardamire reduced-motion mode stays static without implying completed stage
 });
 test('portfolio resource readback uses reduced motion without skipping populated images', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await verifyTrustFilm(page.request, baseUrl);
   for (const route of ['/', ...['auxtho','moirion','agent-runner','ardamire','metdol'].map(id=>`/products/${id}/`)]) {
     await openWithoutRuntimeErrors(page, route+'?lang=en');
     if(route==='/products/auxtho/') {
+      const archive = page.locator('#october-screens');
+      await archive.locator(':scope > summary').click();
+      await expect(archive.locator('#evidence-panel img')).toBeVisible();
       await page.locator('[data-av-family="insurance"]').click();
       await page.locator('[data-ai-result-open]').click();
       await expect(page.locator('.ai-window')).toBeVisible();

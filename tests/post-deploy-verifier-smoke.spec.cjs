@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('node:fs');
 const path = require('node:path');
 const { findBrokenImageSources, navigatePublicPage } = require('../scripts/release/browser-readback.cjs');
+const { abortedTrustFilm, verifyTrustFilm } = require('./trust-film-readback.cjs');
 
 const origin = process.env.PUBLIC_SITE_ORIGIN;
 const sourceSha = process.env.EXPECTED_SITE_SHA;
@@ -47,6 +48,7 @@ test('public pages render with packaged styles and images without CSP or same-or
   expect(sourceSha).toMatch(/^[0-9a-f]{40}$/);
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await verifyTrustFilm(page.request, origin);
 
   const failures = [];
   const expectedVisionMediaCancellations = [];
@@ -54,6 +56,7 @@ test('public pages render with packaged styles and images without CSP or same-or
   const pageErrors = [];
   page.on('requestfailed', (request) => {
     if (new URL(request.url()).origin !== origin) return;
+    if (abortedTrustFilm(request, origin)) return;
     if (isExpectedVisionMediaCancellation(request)) {
       expectedVisionMediaCancellations.push({
         error: request.failure()?.errorText,

@@ -83,10 +83,13 @@ test('desktop disclosures can be closed by click, keyboard and Escape', async ({
   await page.goto(base + '/?lang=en');
   for (const id of ['as-defense-panel','as-whitecell-panel','as-metdol-panel','as-agentrunner-panel']) {
     const button = page.locator('button[aria-controls="' + id + '"]');
-    const indicator = button.locator('[aria-hidden="true"]').last();
-    await indicator.hover();
+    await page.mouse.move(1, 1);
+    await button.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const box = await button.boundingBox();
+    const actionPoint = { position: { x: Math.floor(box.width * 0.9), y: Math.floor(box.height / 2) } };
+    await button.hover(actionPoint);
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await indicator.click();
+    await button.click(actionPoint);
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#' + id)).toHaveAttribute('aria-hidden', 'true');
     await button.press('Enter');
