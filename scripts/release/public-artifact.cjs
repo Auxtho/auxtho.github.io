@@ -37,7 +37,7 @@ const REVIEWED_PUBLIC_JPEG_SHA256 = Object.freeze({
 const REVIEWED_PUBLICATION_FILES_SHA256 = Object.freeze({
   "assets/publications-20261018/agentrunner-office-xo-briefing.jpg": "18778aaf67e6b03a8fd1f43975b07019549695d190c65228b080f2f053e51ecb",
   "assets/publications-20261018/app.8339630c2273499b070a615a5f79a95c4c714094943a5b57cd202a02acba9fdb.js": "8339630c2273499b070a615a5f79a95c4c714094943a5b57cd202a02acba9fdb",
-  "assets/publications-20261018/links.56ceaefdcacee47ac74895ceff8908eb8522612713f64902b3b8f81e2d7400ce.js": "56ceaefdcacee47ac74895ceff8908eb8522612713f64902b3b8f81e2d7400ce",
+  "assets/publications-20261018/links.c9e33be7cd6e23027ad29369989f7f88d37532f39620576067034b81ba437c0d.js": "c9e33be7cd6e23027ad29369989f7f88d37532f39620576067034b81ba437c0d",
   "assets/publications-20261018/record-layout.77b9c5af6d0e475ddc8dfb14fda2fbe51c7affbb6dc07adf374e959ff72dc507.css": "77b9c5af6d0e475ddc8dfb14fda2fbe51c7affbb6dc07adf374e959ff72dc507",
   "assets/publications-20261018/styles.css": "3cbb536c3b95abbd708306cf099fccb92345156e1ba3a8efbc56d38c21a93c22"
 });
@@ -45,7 +45,7 @@ const REVIEWED_PORTFOLIO_FILES_SHA256 = Object.freeze({
   "assets/portfolio-20261009/agent-runner-office.mp4": "deef130a53631a4c7c8fcf7cad2c723a133daa1d0a0278a07194a133c1883e8e",
   "assets/portfolio-20261009/agent-runner-office.png": "7a492606d9777507db1b861ca853cb980efd88a2deb141fda651bb765f775cda",
   "assets/portfolio-20261009/agent-runner-work.png": "446c12de625dae541852534e383555e09c777b31c4917ef6d65ddbeedf2447b5",
-  "assets/portfolio-20261009/app.a793b9e8284a53ed2b6448f8703110054c181d850cccefaaf7e97249b5a5b07a.js": "a793b9e8284a53ed2b6448f8703110054c181d850cccefaaf7e97249b5a5b07a",
+  "assets/portfolio-20261009/app.7e045265537cf5dd78f080cfd18232d79d8ee8c96dffa107c805d58ae45f59af.js": "7e045265537cf5dd78f080cfd18232d79d8ee8c96dffa107c805d58ae45f59af",
   "assets/portfolio-20261009/ardamire-console-redacted.png": "adfbb9d12f1f5c1b4d47ee158a0dee209bbe08546ee8bfb536ef21d79c3b794b",
   "assets/portfolio-20261009/json.png": "c44f79af68559b78f277e268e99e5d9062d0dbc2aac92d70cf3028937ed20685",
   "assets/portfolio-20261009/logo-white.svg": "a3b6cb0ab2461fcd6e4a98f147c0a04416801d3caadc77539a02bba8ab19426f",

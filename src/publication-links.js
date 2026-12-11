@@ -62,9 +62,14 @@
       footer.insertAdjacentHTML('beforeend', charterFooterLink(lang));
     }
     if (route === '/') {
-      document.querySelector('[data-research-record]')?.remove();
-      const row = document.querySelector('#technology [data-product="agent-runner"]')?.closest('.product-row');
-      row?.nextElementSibling?.insertAdjacentHTML('afterend', researchRecordLink(lang));
+      const record = document.querySelector('[data-research-record]');
+      if (record && document.querySelector('#main > #auxtho.wf-hero')) {
+        record.outerHTML = researchRecordLink(lang);
+      } else {
+        record?.remove();
+        const row = document.querySelector('#technology [data-product="agent-runner"]')?.closest('.product-row');
+        row?.nextElementSibling?.insertAdjacentHTML('afterend', researchRecordLink(lang));
+      }
     }
     const markup = publicationLinks(route, lang);
     if (!markup) return;
