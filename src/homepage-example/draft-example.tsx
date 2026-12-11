@@ -10,9 +10,11 @@ import labels from './labels.json';
 const lang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
 const ko = lang === 'ko';
 const language = labels[lang] as Record<string, string>;
-const question = ko ? '8월 원장과 요약표 합계가 맞나요?' : 'Do the August ledger and summary totals match?';
+const questions = {ko: '8월 원장 합계와 요약표 합계가 일치하나요?', en: 'Does the August ledger total match the summary total?'};
+const question = questions[lang];
 const normalized = (text: string) => text.normalize('NFKC').toLowerCase().replace(/[\s.,?!]/gu, '');
 const supported = new Set([
+  ...Object.values(questions),
   '8월 원장과 요약표 합계가 맞나요?',
   '8월 원장과 요약표는 일치할까요?',
   'Do the August ledger and summary totals match?',
@@ -52,7 +54,7 @@ function DraftExample() {
     setTurn({question: submitted, supported: supported.has(normalized(submitted))});
     setInput('');
   };
-  const startNewPacket = () => {
+  const resetExample = () => {
     setTurn(null);
     setInput('');
     inputRef.current?.focus();
@@ -60,9 +62,9 @@ function DraftExample() {
 
   return <section className="draft-example" aria-label={ko ? 'Auxtho 업무 체험' : 'Try Auxtho'}>
     <dl className="draft-status">
-      <div><dt>{t('governed_header.plane')}</dt><dd><ShieldCheck size={12} aria-hidden="true" />{t('governed_header.customer_review')}</dd></div>
+      <div><dt>{ko ? '업무 영역' : 'Work area'}</dt><dd><ShieldCheck size={12} aria-hidden="true" />{t('governed_header.customer_review')}</dd></div>
       <div><dt>{t('governed_header.status')}</dt><dd><span>{t('governed_header.draft')}</span></dd></div>
-      <div><dt>{t('governed_header.workflow')}</dt><dd>{ko ? '8월 원장 대사' : 'August ledger reconciliation'}</dd></div>
+      <div><dt>{t('governed_header.workflow')}</dt><dd>{ko ? '8월 원장 합계 대사' : 'August ledger total reconciliation'}</dd></div>
     </dl>
     <div className="draft-messages" role="log" aria-label={ko ? '예제 대화' : 'Example conversation'}>
       {turn === null ? <div className="draft-empty"><ShieldCheck size={38} aria-hidden="true" /><strong>{t('chat.enterprise_title')}</strong></div> :
@@ -103,9 +105,10 @@ function DraftExample() {
       onCompositionStart={() => {composing.current = true;}}
       onCompositionEnd={() => {composing.current = false;}}>
       <ChatInputHub activeTier="tier2" isUltraStrict={false} effectiveRiskOfficer={false} riskOfficerEnabled={false}
-        shouldShowNewPacketNudge nudgeLabel={t('chat.new_packet_nudge')} startNewPacketLabel={t('chat.start_new_packet')} input={input}
+        shouldShowNewPacketNudge nudgeLabel={ko ? '질문과 답변을 지우고 다시 시작합니다.' : 'Clear the question and answer to start again.'}
+        startNewPacketLabel={ko ? '다시 시작' : 'Start again'} input={input}
         isStreaming={false} hasUser={true} placeholder={t('chat.placeholder_express')}
-        createSessionPending={false} onTierChange={noop} onRiskOfficerToggle={noop} onStartNewPacket={startNewPacket}
+        createSessionPending={false} onTierChange={noop} onRiskOfficerToggle={noop} onStartNewPacket={resetExample}
         onSubmit={submit} onInputChange={setInput} onStop={noop} t={t} chatFormRef={formRef} chatInputRef={inputRef} />
     </div>
     <dialog ref={evidenceRef} className="draft-evidence" aria-labelledby="draft-evidence-title" onClose={() => setShowOriginal(true)}>

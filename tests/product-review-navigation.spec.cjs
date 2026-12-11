@@ -55,8 +55,8 @@ for (const suffix of ['', 'index.html']) {
 }
 
 for (const [lang, width, question] of [
-  ['en', 1440, 'Do the August ledger and summary totals match?'],
-  ['ko', 390, '8월 원장과 요약표 합계가 맞나요?'],
+  ['en', 1440, 'Does the August ledger total match the summary total?'],
+  ['ko', 390, '8월 원장 합계와 요약표 합계가 일치하나요?'],
 ]) {
   test('homepage example opens all twelve cited rows under public CSP in ' + lang, async ({ page }) => {
     await page.setViewportSize({width, height: 900});
@@ -70,6 +70,9 @@ for (const [lang, width, question] of [
     await page.goto(base + '/?lang=' + lang);
     const demo = page.locator('.homepage-example');
     const input = demo.locator('input');
+    const reset = demo.getByRole('button', {name: lang === 'ko' ? '다시 시작' : 'Start again'});
+    await expect(demo.locator('.draft-status')).toContainText(lang === 'ko' ? '업무 영역' : 'Work area');
+    await expect(demo.locator('.draft-status')).toContainText(lang === 'ko' ? '8월 원장 합계 대사' : 'August ledger total reconciliation');
     await expect(input).toBeVisible();
     await expect(page.locator('#auxtho .wf-draft-image')).toHaveCount(0);
     const requests = [];
@@ -82,7 +85,8 @@ for (const [lang, width, question] of [
     await input.press('Enter');
     await expect(demo.locator('.draft-result')).toContainText(lang === 'ko' ? '이 예제에서는' : 'This example only');
     await expect(demo.locator('.draft-source-token')).toHaveCount(0);
-    await input.fill(question);
+    await demo.getByRole('button', {name: question, exact: true}).click();
+    await expect(input).toHaveValue(question);
     if (lang === 'en') await input.press('Enter');
     else await demo.locator('button[type="submit"]').click();
     await expect(demo.locator('.draft-totals')).toContainText('£120,000.00');
@@ -95,6 +99,9 @@ for (const [lang, width, question] of [
     await expect(rows.last()).toHaveAttribute('data-row-id', 'ROW-12');
     await evidence.locator('a[href="#wf-screen-2"]').click();
     await expect(page.locator('[data-review-step="2"]')).toHaveAttribute('aria-current','step');
+    await reset.click();
+    await expect(input).toHaveValue('');
+    await expect(demo.locator('.draft-result')).toHaveCount(0);
     expect(requests).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.reload();
