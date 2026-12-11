@@ -118,6 +118,8 @@ html[lang=ko] .wf-intro h1 {line-height:1.18}
 .wf-intro .pa-main-link:hover {background:#fff}
 .wf-intro .pa-film-link,.wf-intro .pa-login {border:0;border-radius:0;color:#e4e8e9;background:none;padding:0;text-decoration:underline;text-decoration-color:#858e93;text-underline-offset:.3em}
 .wf-draft {min-width:0;width:100%;max-width:min(72vh,760px);justify-self:center;overflow:hidden;margin:0;background:#0b0d10;border:1px solid #555b5f}
+.wf-draft-loading {display:grid;align-content:center;gap:8px;min-height:clamp(390px,42vw,540px);padding:16px;text-align:center;color:#d5e0e6}
+.wf-draft-loading a {justify-self:center;text-decoration:underline;text-underline-offset:3px}
 .wf-draft-image {display:block;cursor:zoom-in}
 .wf-draft-image img {display:block;width:100%;height:auto}
 .wf-draft figcaption {background:#191c1f;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 17px;border-top:1px solid #3a4044;line-height:1.4}

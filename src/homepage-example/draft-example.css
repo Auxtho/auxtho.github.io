@@ -1,0 +1,77 @@
+:host { color-scheme: dark; min-width: 0; background: #090b0f; color: #e4e4e7; font: 15px/1.5 Geist, "Malgun Gothic", Arial, sans-serif; }
+.draft-example { display: flex; flex-direction: column; min-height: clamp(390px, 42vw, 540px); }
+.draft-status { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.2fr); align-items: start; gap: 8px; margin: 0; padding: 13px 16px; border-bottom: 1px solid #181b22; background: #0b0d12; overflow-wrap: anywhere; }
+.draft-status dt { color: #a6a9b3; font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.draft-status dd { display: flex; align-items: center; gap: 6px; min-height: 21px; margin: 3px 0 0; color: #e4e4e7; font-size: 13px; }
+.draft-status dd svg { flex: none; color: #9c97fb; }
+.draft-status dd span { padding: 2px 8px; border: 1px solid #272931; border-radius: 999px; background: #15171b; }
+.draft-messages { flex: 1; display: grid; min-width: 0; place-items: center; padding: 14px 16px; }
+.draft-empty { display: grid; place-items: center; gap: 12px; color: #747784; opacity: .48; font-size: 16px; }
+.draft-prompt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 16px 8px; color: #aaaab4; font-size: 13px; }
+.draft-prompt button { padding: 0; color: #cfe9f8; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.draft-turn { display: grid; align-self: end; gap: 12px; width: min(100%, 580px); min-width: 0; }
+.draft-message { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+.draft-user { flex-direction: row-reverse; }
+.draft-avatar { display: grid; flex: 0 0 32px; height: 32px; place-items: center; border-radius: 9px; background: #30323a; color: #e1e1e6; }
+.draft-assistant .draft-avatar { background: #895016; color: #fff2db; }
+.draft-question, .draft-result { min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid #243840; border-radius: 16px; overflow-wrap: anywhere; line-height: 1.5; font-size: 15px; }
+.draft-question { max-width: 85%; background: #101d2a; color: #eef6ff; white-space: pre-wrap; }
+:host(:lang(ko)) :is(.draft-question, .draft-result) { word-break: keep-all; }
+.draft-result { flex: 0 1 480px; border-color: #3a3023; background: #171510; }
+.draft-result > strong { color: #f4f4f5; }
+.draft-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; margin: 7px 0 0; color: #dedad0; font-size: 14px; }
+.draft-source-token { display: inline-grid; min-width: 32px; min-height: 32px; place-items: center; border: 1px solid #735624; border-radius: 7px; background: #2e2312; color: #ffd47e; font-size: 14px; font-weight: 650; vertical-align: middle; }
+.draft-source-token:hover { background: #3c2d15; }
+.draft-totals { display: grid; grid-template-columns: 1fr 1fr .75fr; gap: 7px; margin: 8px 0; }
+.draft-totals dt { color: #c5c3be; font-size: 13px; }
+.draft-totals dd { margin: 1px 0 0; color: #fbf4e4; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.draft-recording { width: fit-content; color: #b4dcf5; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.draft-composer [role="group"] { scrollbar-width: none; }
+.draft-composer [role="group"] button:disabled { cursor: default; }
+.draft-example :is(button, a, .draft-evidence-body):focus-visible { outline: 2px solid #85c4f0; outline-offset: -2px; }
+.draft-composer input { min-width: 0; font-size: 16px; }
+.draft-composer button[type="submit"] { min-width: 44px; min-height: 44px; }
+.draft-evidence { position: fixed; inset: 0; display: none; width: min(720px, calc(100% - 16px)); max-width: none; height: min(740px, calc(100% - 16px)); max-height: none; margin: auto; border: 1px solid #252831; border-radius: 16px; background: #0d1015; color: #ededf0; }
+.draft-evidence[open] { display: flex; flex-direction: column; padding: 0; }
+.draft-evidence::backdrop { background: #030406cc; }
+.draft-evidence header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 13px; border-bottom: 1px solid #242631; }
+.draft-evidence header p { margin: 0; color: #a6a8b3; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+.draft-evidence h2 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+.draft-evidence h2 span { display: inline-block; margin-left: 3px; padding: 2px 6px; border: 1px solid #393325; border-radius: 999px; color: #e7cb72; font-size: 12px; vertical-align: middle; }
+.draft-evidence-actions { display: flex; align-items: center; gap: 6px; }
+.draft-evidence header button { display: flex; flex: none; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 6px 9px; border: 1px solid #333744; border-radius: 999px; font-size: 13px; }
+.draft-evidence-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #07090c; padding: 12px; }
+.draft-source-note { margin: 10px 0 0; color: #c0c3cf; font-size: 13px; }
+.draft-evidence-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 13px; border-top: 1px solid #242631; }
+@media (max-width: 520px) {
+  .draft-composer [role="group"] { flex-wrap: wrap; gap: 5px; padding-inline: 2px; }
+  .draft-composer [role="group"] > button, .draft-composer [data-watch-target="packet-start"] {
+    position: relative;
+    flex: none;
+    width: 44px;
+    min-height: 44px;
+    overflow: hidden;
+    padding-inline: 0;
+    color: transparent;
+    white-space: nowrap;
+  }
+  .draft-composer [role="group"] > button:hover:disabled { color: transparent; }
+  .draft-composer :is([role="group"] > button, [data-watch-target="packet-start"]) svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 17px;
+    height: 17px;
+    color: #aeb0bb;
+    transform: translate(-50%, -50%);
+  }
+  .draft-composer [role="group"] > button[aria-pressed="true"] svg { color: #bce6ff; }
+  .draft-composer [role="group"] > div { margin-inline-start: 0; padding-inline-start: 0; border: 0; }
+  .draft-evidence-actions button:not(.draft-original-toggle) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .draft-messages { padding-inline: 12px; }
+  .draft-source-token { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 390px) {
+  .draft-totals { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .draft-totals > div { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
+}

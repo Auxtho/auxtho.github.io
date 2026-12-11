@@ -109,11 +109,10 @@
         </div>
       </div>
       <figure class="wf-draft">
-        <a class="wf-draft-image" href="${draft}" target="_blank" rel="noopener" aria-label="${t('새 업무의 App 화면을 원본 크기로 열기','Open the full-size App workspace')}"><img src="${draft}" width="1296" height="1220" fetchpriority="high" alt="${t('금융 민원 최종 답변 업무의 Draft 화면. 입력창에는 Standard Review가 선택돼 있고 High Assurance Review, Regulated Release Review와 Risk Officer Off가 표시됩니다.', 'Financial complaint final response in Draft. The message input shows Standard Review selected, High Assurance Review, Regulated Release Review and Risk Officer Off.')}"></a>
-        <figcaption><div><strong>${t('금융 민원 최종 답변 · 새 초안', 'Draft · Financial complaint final response')}</strong>
-          <span class="wf-modes-text" lang="en"><span>Standard Review</span> · <span>High Assurance Review</span> · <span>Regulated Release Review</span></span>
-          <small class="wf-risk" lang="en">Risk Officer Off</small></div>
-          <a href="${draft}" target="_blank" rel="noopener">${t('원본 크기로 보기', 'View full size')} ↗</a></figcaption>
+        <div class="wf-draft-loading" data-example-mount>
+          <p role="status">${t('8월 원장 체험을 불러오는 중입니다.', 'Loading the August ledger demo.')}</p>
+          <a href="${draft}" target="_blank" rel="noopener">${t('Auxtho App 화면 보기', 'View the Auxtho App screen')} ↗</a>
+        </div>
       </figure>
     </div><a class="wf-case-link" href="#august-review">${t('저장된 8월 원장 검토 따라가기', 'Follow the saved August review')} <span aria-hidden="true">↓</span></a></section>
     ${reviewWalkthrough(ko)}`;
