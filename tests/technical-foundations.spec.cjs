@@ -913,11 +913,19 @@ test('menu contact actions close at the current hash and preserve section Back n
 test('company product catalogue, Moirion captures and bounded product claims stay connected', async ({ page }) => {
   await page.setViewportSize({width:1440,height:900});
   await openWithoutRuntimeErrors(page,'/?lang=en#software');
-  const rows=page.locator('.as-product-row');
-  await expect(rows).toHaveCount(4);
-  await expect(page.locator('#software .as-product-row')).toHaveCount(2);
+  const products=page.locator('#software');
+  await expect(products.locator(':scope > article')).toHaveCount(2);
+  await expect(products.locator('.gr-home-flow a[href="/products/auxtho/?lang=en#usage-film"]')).toBeVisible();
+  await expect(products.locator('.gr-home-flow a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
+  await expect(products.locator('.pa-journal a[href="https://moirion.com/?lang=en#iphone-beta"]')).toBeVisible();
+  await expect(products.locator('.pa-journal figure img')).toHaveAttribute('alt',/Moirion/);
+  await page.locator('.am-menu-trigger').click();
+  for(const id of ['auxtho','moirion']){
+    await expect(page.locator('.am-primary-list a[href="/products/'+id+'/?lang=en"]')).toBeVisible();
+  }
+  await page.keyboard.press('Escape');
   await expect(page.locator('#technology .as-product-row')).toHaveCount(2);
-  for (const id of ['auxtho','moirion','agentrunner','metdol']) {
+  for (const id of ['agentrunner','metdol']) {
     const row=page.locator(`.as-${id}-row`);
     const toggle=row.locator('[data-as-toggle]');
     const panel=page.locator('#'+await toggle.getAttribute('aria-controls'));
@@ -925,7 +933,7 @@ test('company product catalogue, Moirion captures and bounded product claims sta
     await expect(toggle).toHaveAttribute('aria-expanded','true');
     await expect(panel).toHaveAttribute('aria-hidden','false');
     const destination=id==='agentrunner'?'agent-runner':id;
-    const href=destination==='auxtho'?`/products/auxtho/?lang=en#auxtho-workflow`:`/products/${destination}/?lang=en`;
+    const href=`/products/${destination}/?lang=en`;
     await expect(panel.locator('a.as-secondary').first()).toHaveAttribute('href',href);
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded','false');
