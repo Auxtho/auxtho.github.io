@@ -132,7 +132,7 @@ const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
   'evidence-notes.html': 'a9506efe6548d4971002ce1d0e40fad5ba4491ce4e3bdd2c367958253993484d',
   'demo/singapore-source-review/index.html': '013b4d04c570a51b4a02fa7381286a36552c6205e4020420de87b1409934ecc0',
   "index.html": "73fe314e177b4facc01f9ae15df337cf7f5855fc0598211fa19c1bb3a1a48a7c",
-  "products/auxtho/index.html": "6a03fd073f38cf144cff9644f17ef6179f791bd21d15dbf703fe15931c8a3b6c",
+  "products/auxtho/index.html": "b98cf3417703c7963395c5d41dc884175b4083024575324fe107ae097c81cf90",
   "products/moirion/index.html": "cd0cfdccd7ef453d628bea603a904f901e0b93259a90db69f757ef5a107b7ae8",
   "products/agent-runner/index.html": "42edf1c8d6f48f33b5e8669490ea5f26a9c2ba3c3f75fff6e1510d9388827208",
   "products/ardamire/index.html": "db7dd6996d8318999b29a4ac04efc0040ff5d7857a62f3ec4ccf1c81fdd75b2c",
