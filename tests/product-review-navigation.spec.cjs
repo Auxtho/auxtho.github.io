@@ -21,7 +21,7 @@ for (const suffix of ['', 'index.html']) {
       await page.goto(base + '/' + suffix + '?lang=' + lang);
       const viewer = page.locator('[data-review-walkthrough]');
       const hero = page.locator('.pa-hero');
-      await expect(hero.locator('.wf-draft img')).toHaveAttribute('src',/draft-review-workspace\.png\?sha256=69dfd46b/);
+      await expect(hero.locator('.homepage-example input')).toBeVisible();
       await expect(hero.locator('.pa-actions a').nth(0)).toHaveAttribute('href',/^mailto:hello@auxtho\.com/);
       await expect(hero.locator('.pa-actions a').nth(1)).toHaveAttribute('href','#usage-film');
       await hero.locator('.pa-film-link').click();
@@ -52,6 +52,55 @@ for (const suffix of ['', 'index.html']) {
       await expect(page.locator('#gr-handoff-title')).toBeInViewport();
     });
   }
+}
+
+for (const [lang, width, question] of [
+  ['en', 1440, 'Do the August ledger and summary totals match?'],
+  ['ko', 390, '8월 원장과 요약표 합계가 맞나요?'],
+]) {
+  test('homepage example opens all twelve cited rows under public CSP in ' + lang, async ({ page }) => {
+    await page.setViewportSize({width, height: 900});
+    await page.route(url => url.origin === base && url.pathname === '/', async route => {
+      const response = await route.fetch();
+      await route.fulfill({response, headers: {
+        ...response.headers(),
+        'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.auxtho.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+      }});
+    });
+    await page.goto(base + '/?lang=' + lang);
+    const demo = page.locator('.homepage-example');
+    const input = demo.locator('input');
+    await expect(input).toBeVisible();
+    await expect(page.locator('#auxtho .wf-draft-image')).toHaveCount(0);
+    const requests = [];
+    page.on('request', request => {
+      if (['fetch', 'xhr', 'websocket'].includes(request.resourceType()) || request.method() !== 'GET') {
+        requests.push(request.url());
+      }
+    });
+    await input.fill('This is outside the ledger example.');
+    await input.press('Enter');
+    await expect(demo.locator('.draft-result')).toContainText(lang === 'ko' ? '이 예제에서는' : 'This example only');
+    await expect(demo.locator('.draft-source-token')).toHaveCount(0);
+    await input.fill(question);
+    if (lang === 'en') await input.press('Enter');
+    else await demo.locator('button[type="submit"]').click();
+    await expect(demo.locator('.draft-totals')).toContainText('£120,000.00');
+    await expect(demo.locator('.draft-totals')).toContainText('£0.00');
+    await demo.locator('.draft-source-token').click();
+    const evidence = demo.locator('dialog[open]');
+    await expect(evidence.locator('[data-testid="csv-calculation-total"]')).toContainText('£120,000.00');
+    const rows = evidence.locator('mark[data-row-id]');
+    await expect(rows).toHaveCount(12);
+    await expect(rows.last()).toHaveAttribute('data-row-id', 'ROW-12');
+    await evidence.locator('a[href="#wf-screen-2"]').click();
+    await expect(page.locator('[data-review-step="2"]')).toHaveAttribute('aria-current','step');
+    expect(requests).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.reload();
+    await expect(page.locator('.homepage-example input')).toBeVisible();
+    await expect(page.locator('.homepage-example .draft-result')).toHaveCount(0);
+  });
 }
 
 for (const [suffix, family, lang, other] of [
@@ -91,6 +140,8 @@ test('the previous homepage never renders while the new homepage script is loadi
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
     await expect(page.locator('main .hero')).toHaveCount(0);
     await expect(page.locator('#auxtho #pa-headline')).toBeVisible();
+    await expect(page.locator('#auxtho [data-example-mount]')).toBeVisible();
+    await expect(page.locator('#auxtho .wf-draft img')).toHaveCount(0);
   } finally {
     releaseScript();
   }

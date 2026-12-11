@@ -85,12 +85,14 @@ const REVIEWED_PORTFOLIO_FILES_SHA256 = Object.freeze({
   "assets/whitecell-20261015/introduction-link.f17aeb18fa071b0c9ee4ec5a0ebf604ec7b2d03f2049e4741d08b0bddcc6a041.js": "f17aeb18fa071b0c9ee4ec5a0ebf604ec7b2d03f2049e4741d08b0bddcc6a041"
 });
 const REVIEWED_WORKFLOW_FILES_SHA256 = Object.freeze({
+  "assets/product-access/draft-example/example.7dff226bc09218c546a8c4aee3db80f2cb3f00f01391e514661102574409c7cb.js": "7dff226bc09218c546a8c4aee3db80f2cb3f00f01391e514661102574409c7cb",
+  "assets/product-access/draft-example/example.e131966bddff194babdc79edcb4932daf49c33cbffb630c10ebbd2122f677ebc.css": "e131966bddff194babdc79edcb4932daf49c33cbffb630c10ebbd2122f677ebc",
   "assets/auxtho-insurance-preview/insurance-demo-policy-v1.pdf": "fedaeb2bed5219f9769658cdd82b2a2b399488a57d6ec500d20275c8f35fca8a",
   "assets/auxtho-insurance-preview/policy-clause-deny.png": "e6a82cb5071605561335fd14b72eec49ab158be934398ec1a02c8bde5174daa0",
   "assets/auxtho-insurance-preview/policy-clause-pay.png": "0e590680af2f184ce384364b597e7c337e8339f7706c6e896a4e1226a6bd5d24",
   "assets/auxtho-insurance-preview/policy-page-2.png": "1a8ac792463dbda088a44fef6f1887e6cd6bcca3520ae22d27fb96530c001651",
   "assets/auxtho-insurance-preview/policy-page-3.png": "858552862da659851a49d57585de6c90d041f5e4fa43da919059a2f034accb13",
-  "assets/auxtho-overview-20261026/home.0ff15a18f46ba9684c4bbfd361c0fad68ca043892e6f6de99bda77d048f67d65.js": "0ff15a18f46ba9684c4bbfd361c0fad68ca043892e6f6de99bda77d048f67d65",
+  "assets/auxtho-overview-20261026/home.f8f97d2de8bbcddea094bd52c2e7f9985ed376c76a88a920a690f000749d7e34.js": "f8f97d2de8bbcddea094bd52c2e7f9985ed376c76a88a920a690f000749d7e34",
   "assets/auxtho-overview-20261026/home.css": "65a61a83e506bc22fc6bf0ec4eb8a44d36e12cc6bdd30f46d79feaba2ba12232",
   "assets/auxtho-overview-20261026/menu.eb9abcb17fc658f1567c1a3613e0d2a72385d65ff4a8dd5a4b3d16903e03289e.js": "eb9abcb17fc658f1567c1a3613e0d2a72385d65ff4a8dd5a4b3d16903e03289e",
   "assets/auxtho-overview-20261026/menu.css": "21c62cf7beaafdcd62ef3d7d919f2556c962b15f1dbf72df5e6d6109a89746c2",
@@ -129,8 +131,8 @@ const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
   '404.html': 'f6f0a0ffd811c8a26891eee8779de6459cfda3903482c749dcc9ddf76f8b4d3c',
   'evidence-notes.html': 'a9506efe6548d4971002ce1d0e40fad5ba4491ce4e3bdd2c367958253993484d',
   'demo/singapore-source-review/index.html': '013b4d04c570a51b4a02fa7381286a36552c6205e4020420de87b1409934ecc0',
-  "index.html": "cd4bd9d3627ca437018d31b03170092ab8c45937ea329a69e3d8e69c5bbfb781",
-  "products/auxtho/index.html": "9a9dff1c6541107d9176a38dba24738409316d214c16b8f86e1a74f904de62a8",
+  "index.html": "e0847bc24177912f5b4362e44e8e3e392054d1e6d23c1d04302fb08d401fcebd",
+  "products/auxtho/index.html": "7d822434fc2d3bd4c7f5ab870eaa69a52352831fa5767a693a843ba3f0c575cb",
   "products/moirion/index.html": "cd0cfdccd7ef453d628bea603a904f901e0b93259a90db69f757ef5a107b7ae8",
   "products/agent-runner/index.html": "42edf1c8d6f48f33b5e8669490ea5f26a9c2ba3c3f75fff6e1510d9388827208",
   "products/ardamire/index.html": "db7dd6996d8318999b29a4ac04efc0040ff5d7857a62f3ec4ccf1c81fdd75b2c",
@@ -577,7 +579,8 @@ function assertCanonicalPublicTextBytes(sourceRoot, relative) {
 }
 
 function assertReviewedPublicBinaryBytes(sourceRoot, relative) {
-  if (relative.startsWith('assets/auxtho-workflow-20261026/') || relative.startsWith('assets/auxtho-insurance-preview/') || relative.startsWith('assets/auxtho-overview-20261026/')) {
+  if (relative.startsWith('assets/auxtho-workflow-20261026/') || relative.startsWith('assets/auxtho-insurance-preview/')
+      || relative.startsWith('assets/auxtho-overview-20261026/') || relative.startsWith('assets/product-access/draft-example/')) {
     const expected = REVIEWED_WORKFLOW_FILES_SHA256[relative];
     if (!expected || sha256(fs.readFileSync(path.join(sourceRoot, relative))) !== expected) {
       fail('homepage workflow asset differs from exact reviewed bytes: ' + relative);
