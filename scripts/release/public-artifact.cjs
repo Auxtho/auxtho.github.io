@@ -9,9 +9,19 @@ const HASH_PATTERN = /^[0-9a-f]{64}$/;
 const SCRIPT_PATH_PATTERN = /^\/assets\/[A-Za-z0-9._/-]+\.([0-9a-f]{64})\.js$/;
 const STYLESHEET_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.css)\?sha256=([0-9a-f]{64})$/;
 const IMAGE_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.(?:png|svg|jpg))\?sha256=([0-9a-f]{64})$/;
-const MEDIA_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.mp4)\?sha256=([0-9a-f]{64})$/;
-const ALLOWED_ASSET_EXTENSIONS = new Set(['.css', '.js', '.json', '.jpg', '.mp4', '.pdf', '.png', '.svg']);
+const MEDIA_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.(?:mp4|vtt))\?sha256=([0-9a-f]{64})$/;
+const ALLOWED_ASSET_EXTENSIONS = new Set(['.css', '.js', '.json', '.jpg', '.mp4', '.pdf', '.png', '.svg', '.vtt']);
 const REVIEWED_PUBLIC_JPEG_SHA256 = Object.freeze({
+  "assets/product-access/ledger-s1-v2-hosted-en.jpg": "97d5d6a94622009085c64a447c88c22de7e34af07e4bed1c8beaa15817d5e4f1",
+  "assets/product-access/app-original-review-chat.jpg": "c99f4b6a16c5f36519497257acfec3b8d1401e3b559803bb06d0264bf83e0f7d",
+  "assets/product-access/console-handoff-workspace.jpg": "a57da209b224b1f64ec7d6e2f87bf8d812ca6714023d4fbc34bf221140cfdbde",
+  "assets/product-access/report-findings-v2-en.jpg": "b31b9c248b33bf10cf752564516bf46c4398bd6a046abe8e29fc66df04de5419",
+  "assets/product-access/review-film-v2-poster.jpg": "553eb8ff271ebeaa691b8cab97e4af0c22d5bf1cefbfecd74078f1447a723959",
+  "assets/product-access/console-replay-conditions.jpg": "87b3090366fc843d947bdc3ad4e1b9a1f6275316e6f132a1d02bb4670c7ad32a",
+  "assets/product-access/console-replay-entry.jpg": "3911058acb6e6d1b6733a5dc85009157b34147ff6431ec935f86b122dc868a9a",
+  "assets/product-access/console-replay-lab.jpg": "d0078f339f23fa387eee092ea8bb78ec5c40a5935c3de94f636dd5b7a33ce1d2",
+  "assets/product-access/ardamire-agent-help.jpg": "4df75fbff16a22cd42d79c70a281600b6d0f4bb93b594d0fa869f444893495ef",
+  "assets/product-access/app-03-evidence-repository.jpg": "cc5aed145995b1c849ee1d3a67ea258ab6ce98df75de78acb42578dac970d687",
   "assets/publications-20261018/agentrunner-office-xo-briefing.jpg": "18778aaf67e6b03a8fd1f43975b07019549695d190c65228b080f2f053e51ecb",
   "assets/portfolio-20261009/moirion-mac-archive-20261009.jpg": "43ea1414966ddb2b91764bd943aa03d483334bd06466f3eb44e0ac7d1e219efd",
   "assets/portfolio-20261009/moirion-mac-talk-20261009.jpg": "b242562cee3d5783d97ef082b88fceffa1d3c9ae75e3ee9e07cd2e09fcac6e25",
@@ -80,9 +90,9 @@ const REVIEWED_WORKFLOW_FILES_SHA256 = Object.freeze({
   "assets/auxtho-insurance-preview/policy-clause-pay.png": "0e590680af2f184ce384364b597e7c337e8339f7706c6e896a4e1226a6bd5d24",
   "assets/auxtho-insurance-preview/policy-page-2.png": "1a8ac792463dbda088a44fef6f1887e6cd6bcca3520ae22d27fb96530c001651",
   "assets/auxtho-insurance-preview/policy-page-3.png": "858552862da659851a49d57585de6c90d041f5e4fa43da919059a2f034accb13",
-  "assets/auxtho-overview-20261026/home.397afe3fd25206f6b3f7146d8b63f1e534281e4f9b844a1630ec2e48ef3e5b23.js": "397afe3fd25206f6b3f7146d8b63f1e534281e4f9b844a1630ec2e48ef3e5b23",
-  "assets/auxtho-overview-20261026/home.css": "1d95bd48fb7b406a6b3c65e6c2e24566c2dfd59638b3176876fdb706dd2488f5",
-  "assets/auxtho-overview-20261026/menu.855f17a0eae96b5ae5af6338f6edd2c735052ad126bff4a2f08bb9eed706f93a.js": "855f17a0eae96b5ae5af6338f6edd2c735052ad126bff4a2f08bb9eed706f93a",
+  "assets/auxtho-overview-20261026/home.0ff15a18f46ba9684c4bbfd361c0fad68ca043892e6f6de99bda77d048f67d65.js": "0ff15a18f46ba9684c4bbfd361c0fad68ca043892e6f6de99bda77d048f67d65",
+  "assets/auxtho-overview-20261026/home.css": "65a61a83e506bc22fc6bf0ec4eb8a44d36e12cc6bdd30f46d79feaba2ba12232",
+  "assets/auxtho-overview-20261026/menu.eb9abcb17fc658f1567c1a3613e0d2a72385d65ff4a8dd5a4b3d16903e03289e.js": "eb9abcb17fc658f1567c1a3613e0d2a72385d65ff4a8dd5a4b3d16903e03289e",
   "assets/auxtho-overview-20261026/menu.css": "21c62cf7beaafdcd62ef3d7d919f2556c962b15f1dbf72df5e6d6109a89746c2",
   "assets/auxtho-workflow-20261026/finance-reading.css": "a5f2878c361b95bc0de67494fc68004e7e62f6f2d3bd5ad240f1a2751854b4dc",
   "assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js": "6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03",
@@ -91,7 +101,7 @@ const REVIEWED_WORKFLOW_FILES_SHA256 = Object.freeze({
   "assets/auxtho-workflow-20261026/long-term.css": "e87440d9ac7260469ef654f6ef2c829b8fa794a8334425273cfa3cb391c23d6d"
 }
 );
-const CANONICAL_PUBLIC_TEXT_EXTENSIONS = new Set(['.css', '.html', '.js', '.json', '.svg', '.txt', '.xml']);
+const CANONICAL_PUBLIC_TEXT_EXTENSIONS = new Set(['.css', '.html', '.js', '.json', '.svg', '.txt', '.vtt', '.xml']);
 const PUBLIC_FILE_MANIFEST_RELATIVE = 'scripts/release/public-files.json';
 const PRIVACY_MANIFEST_PATH = '/assets/proposal/evidence-manifest-20260716.json';
 const REVIEWED_PRIVACY_MANIFEST_SHA256 = '9a182c662c8586f55d8ae597c168effb0ac67af6e6120ab0b045cc1c4c76250f';
@@ -113,19 +123,19 @@ const APPROVED_HISTORICAL_ROLLBACK_EVIDENCE = Object.freeze({
 });
 const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
   'whitecell/development-note-2026-11-30/index.html': '2b43bcb25092c91bbd628e415fee90bcb89970215e4db55a08ba704fc79e99da',
-  "charter/defense/index.html": "1b735923651b2f5d4a38ec4d010c60a706d78faf4e87376737b8820f24e32c66",
-  "charter/index.html": "ba11a87218fff15dbbe1558f151ae30f37f158a05413d68f1ac838b32093abaf",
-  "products/agent-runner/development-record-2026-10-18/index.html": "3d2888bcc21834f66be76289bbcc7840533e8c3077ed8320d3f99116ca70e79d",
+  "charter/defense/index.html": "3d78cabfbc7448b7754f1af01217c7562caff67bf7654d8b377c7bbf0d8378fc",
+  "charter/index.html": "18167ae9341ce1e443343489452cb645ba1631af0a652b75900ca89605663991",
+  "products/agent-runner/development-record-2026-10-18/index.html": "962422b609d9f513a19b5a66fc25764b5dbe82dafa90a8d8708904973128c72e",
   '404.html': 'f6f0a0ffd811c8a26891eee8779de6459cfda3903482c749dcc9ddf76f8b4d3c',
   'evidence-notes.html': 'a9506efe6548d4971002ce1d0e40fad5ba4491ce4e3bdd2c367958253993484d',
   'demo/singapore-source-review/index.html': '013b4d04c570a51b4a02fa7381286a36552c6205e4020420de87b1409934ecc0',
-  "index.html": "9aad16cc819544ef3990841480c09db53708aa51659bec0009d6da58155bd41c",
-  "products/auxtho/index.html": "c5fa651bf87a5600c27ffb076c83eb237b74b220964685cb2f44137b5f211348",
-  "products/moirion/index.html": "af0906b16f462a81e2e27bd80ae8d16855c453a0b304f2ae4083e40a014e0020",
-  "products/agent-runner/index.html": "b98ec255749df14688f352e10bcaecc41f632ab916461d569eb341e5fef23d6b",
-  "products/ardamire/index.html": "7667200832fd8af28d4cf105acab96a7ec844e8a6a6158323de7b06122da8c11",
+  "index.html": "5cc7dc799cddf0051efaf49716d9499a9429c973366ab5c68f80029a32ab09b4",
+  "products/auxtho/index.html": "7fa133dbc838b569883211aa91edb4be946675a8b07935f9573e148a6ee288eb",
+  "products/moirion/index.html": "8a993f26ea2f2b6989313fb42a65e5c1c8fb715252646ff80bbc787e23587e78",
+  "products/agent-runner/index.html": "ea296a6e4d00de15fee1ccf95915906e6997c8706330dc2cebaf1d85cb15bf67",
+  "products/ardamire/index.html": "d1c7e658e56c4bd3dafc46e5a903aa2392ad147fc2437a76f6c5866adb0aedf5",
   "whitecell/index.html": "029701fa7410840c01c00e591d8c6e46af79cf29d1b958218d1d1a916f44120d",
-  "products/metdol/index.html": "2f46dee4c8bfb84f4a43fc8be637205f05d8cf0967b3eef69279f665d786d8b4",
+  "products/metdol/index.html": "f0756e065b5891b372d0ec12689cafecccc3391e19ec82910dd1fbf9aed1e902",
   'proof/workflow-overview/index.html': '119bbabf18f0d2e9540ff7095f9ff3480edf9bee800d34efd8a60b04004997e7',
   'capabilities/ai-review-exception-queue/index.html': '4139c51f029d5c1a98f3bd37d3ce1af254b03a08eee63e380192fffafb3fdc44',
   'capabilities/ardamire-defense-layer/index.html': '2a2585cbfd17f768f57d867a0d9163050b10511a5b4bc69c7a15a17a17d4c4de',
@@ -710,6 +720,9 @@ function findMediaSources(document) {
   const sources = [];
   function visit(node) {
     const attributes = Object.fromEntries((node.attrs || []).map((attribute) => [attribute.name, attribute.value]));
+    if (node.nodeName === 'track' && attributes.src) {
+      sources.push(attributes.src);
+    }
     if (node.nodeName === 'video' && attributes.src && /\.mp4(?:\?|$)/i.test(attributes.src)) {
       sources.push(attributes.src);
     }

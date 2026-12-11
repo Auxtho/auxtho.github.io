@@ -6,6 +6,7 @@ const { expect, test } = require('@playwright/test');
 test.describe.configure({ mode: 'serial' });
 
 const { navigatePublicPage } = require('../scripts/release/browser-readback.cjs');
+const { abortedTrustFilm, verifyTrustFilm } = require('./trust-film-readback.cjs');
 
 test('real browser retries a recorded transient 503 then verifies the rendered page', async ({ page }) => {
   let requests = 0;
@@ -151,7 +152,7 @@ async function openWithoutRuntimeErrors(page, route) {
       && /\/assets\/vision-film\/auxtho-incident-led-hero-(?:mobile-)?v9\.mp4$/.test(
         new URL(request.url()).pathname,
       );
-    if (!isResponsivePosterSwap && !isInactiveVisionMediaCancellation) {
+    if (!isResponsivePosterSwap && !isInactiveVisionMediaCancellation && !abortedTrustFilm(request, baseUrl)) {
       failedRequests.push(`${request.url()} (${failure?.errorText || 'unknown failure'})`);
     }
   });
@@ -761,9 +762,13 @@ test('Ardamire reduced-motion mode stays static without implying completed stage
 });
 test('portfolio resource readback uses reduced motion without skipping populated images', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await verifyTrustFilm(page.request, baseUrl);
   for (const route of ['/', ...['auxtho','moirion','agent-runner','ardamire','metdol'].map(id=>`/products/${id}/`)]) {
     await openWithoutRuntimeErrors(page, route+'?lang=en');
     if(route==='/products/auxtho/') {
+      const archive = page.locator('#october-screens');
+      await archive.locator(':scope > summary').click();
+      await expect(archive.locator('#evidence-panel img')).toBeVisible();
       await page.locator('[data-av-family="insurance"]').click();
       await page.locator('[data-ai-result-open]').click();
       await expect(page.locator('.ai-window')).toBeVisible();
@@ -776,6 +781,11 @@ test('portfolio resource readback uses reduced motion without skipping populated
       if(!await image.getAttribute('src')) {
         expect(await image.evaluate(el=>Boolean(el.closest('dialog.image-dialog:not([open])')))).toBe(true);
         continue;
+      }
+      const step = await image.evaluate(el => el.closest('[data-review-frame][hidden]')?.dataset.reviewFrame);
+      if (step !== undefined) {
+        await page.locator('[data-review-step="' + step + '"]').click();
+        await expect(image).toBeVisible();
       }
       const panelId=await image.evaluate(el=>el.closest('.as-row-content,.as-defense-panel')?.id || null);
       if(panelId) {
@@ -913,11 +923,20 @@ test('menu contact actions close at the current hash and preserve section Back n
 test('company product catalogue, Moirion captures and bounded product claims stay connected', async ({ page }) => {
   await page.setViewportSize({width:1440,height:900});
   await openWithoutRuntimeErrors(page,'/?lang=en#software');
-  const rows=page.locator('.as-product-row');
-  await expect(rows).toHaveCount(4);
-  await expect(page.locator('#software .as-product-row')).toHaveCount(2);
+  const products=page.locator('#software');
+  await expect(products.locator(':scope > article')).toHaveCount(2);
+  await expect(products.locator('.home-aux-entry a')).toHaveAttribute('href','/products/auxtho/?lang=en');
+  await expect(page.locator('#auxtho-workflow #usage-film video')).toBeVisible();
+  await expect(page.locator('#auxtho-workflow a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
+  await expect(products.locator('.pa-journal a[href="https://moirion.com/?lang=en#iphone-beta"]')).toBeVisible();
+  await expect(products.locator('.pa-journal figure img')).toHaveAttribute('alt',/Moirion/);
+  await page.locator('.am-menu-trigger').click();
+  for(const id of ['auxtho','moirion']){
+    await expect(page.locator('.am-primary-list a[href="/products/'+id+'/?lang=en"]')).toBeVisible();
+  }
+  await page.keyboard.press('Escape');
   await expect(page.locator('#technology .as-product-row')).toHaveCount(2);
-  for (const id of ['auxtho','moirion','agentrunner','metdol']) {
+  for (const id of ['agentrunner','metdol']) {
     const row=page.locator(`.as-${id}-row`);
     const toggle=row.locator('[data-as-toggle]');
     const panel=page.locator('#'+await toggle.getAttribute('aria-controls'));
@@ -925,7 +944,7 @@ test('company product catalogue, Moirion captures and bounded product claims sta
     await expect(toggle).toHaveAttribute('aria-expanded','true');
     await expect(panel).toHaveAttribute('aria-hidden','false');
     const destination=id==='agentrunner'?'agent-runner':id;
-    const href=destination==='auxtho'?`/products/auxtho/?lang=en#auxtho-workflow`:`/products/${destination}/?lang=en`;
+    const href=`/products/${destination}/?lang=en`;
     await expect(panel.locator('a.as-secondary').first()).toHaveAttribute('href',href);
     await page.keyboard.press('Escape');
     await expect(toggle).toHaveAttribute('aria-expanded','false');

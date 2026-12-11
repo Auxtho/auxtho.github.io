@@ -27,7 +27,26 @@
     dialog.close();document.body.classList.remove('am-menu-open');trigger.setAttribute('aria-expanded','false');
     if(restore){trigger.focus({preventScroll:true});window.scrollTo({top:savedScrollY,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:savedScrollY,behavior:'instant'}));}
   }
+  function syncLanguageLink(){
+    const alternate=new URL(location.href);
+    const language=isKo()?'en':'ko';
+    alternate.searchParams.set('lang',language);
+    const link=dialog.querySelector('[data-am-language]');
+    link.href=alternate.pathname+alternate.search+alternate.hash;
+    link.lang=language;
+  }
   function open(returnState=null){
+    if (document.getElementById('company-resources')) {
+      const links = document.querySelector('.desktop-nav');
+      const original = dialog.querySelector('.am-nav-extra > a[href$="#contact"]');
+      if (original && links) {
+        const sections = links.cloneNode(true);
+        sections.className = 'home-menu-sections';
+        sections.setAttribute('aria-label', isKo() ? '홈페이지 섹션' : 'Homepage sections');
+        original.replaceWith(sections);
+      }
+    }
+    syncLanguageLink();
     savedScrollY=returnState?returnState.pageScrollY:window.scrollY;
     if(!dialog.open)dialog.showModal();
     document.body.classList.add('am-menu-open');trigger.setAttribute('aria-expanded','true');
@@ -47,7 +66,7 @@
   function render(){
     const ko=isKo();dialog.innerHTML=markup(ko);trigger.setAttribute('aria-label',ko?'전체 메뉴 열기':'Open full menu');
     const brand=document.querySelector('.site-header .brand').cloneNode(true);brand.setAttribute('aria-label',ko?'Auxtho 회사 홈':'Auxtho company home');dialog.querySelector('.am-brand-slot').append(brand);
-    const alternate=new URL(location.href);alternate.searchParams.set('lang',ko?'en':'ko');const language=dialog.querySelector('[data-am-language]');language.href=alternate.pathname+alternate.search+alternate.hash;language.lang=ko?'en':'ko';
+    syncLanguageLink();
     dialog.querySelector('.am-close').addEventListener('click',()=>close());
   }
   render();

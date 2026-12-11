@@ -368,7 +368,7 @@ test('candidate artifact is deterministic, content-addressed, privacy-bounded, a
       assert.equal(sha256(bytes), reference.sha256);
     }
     for (const reference of result.releaseManifest.media_references) {
-      assert.match(reference.url, /^\/assets\/[A-Za-z0-9._/-]+\.mp4\?sha256=[0-9a-f]{64}$/);
+      assert.match(reference.url, /^\/assets\/[A-Za-z0-9._/-]+\.(?:mp4|vtt)\?sha256=[0-9a-f]{64}$/);
       assert.equal(reference.content_addressed, true);
       const bytes = fs.readFileSync(path.join(output, ...reference.path.slice(1).split('/')));
       assert.equal(sha256(bytes), reference.sha256);
@@ -956,7 +956,7 @@ test('every HTML script reference is query-free and bound to exact SHA-256 bytes
   }
   const homeSources=findScriptSources(fs.readFileSync(path.join(root,'index.html'),'utf8'));
   const detailSources=findScriptSources(fs.readFileSync(path.join(root,'products/auxtho/index.html'),'utf8'));
-  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/home.397afe3fd25206f6b3f7146d8b63f1e534281e4f9b844a1630ec2e48ef3e5b23.js'));
+  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/home.0ff15a18f46ba9684c4bbfd361c0fad68ca043892e6f6de99bda77d048f67d65.js'));
   assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'), 'Full walkthrough belongs to the product detail');
   assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'));
   assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'), 'Full walkthrough belongs to the product detail');
@@ -1002,7 +1002,7 @@ test('every candidate-rendered image URL carries the exact SHA-256 of its bytes'
   }
 });
 
-test('every candidate-rendered MP4 URL carries the exact SHA-256 of its bytes', () => {
+test('every candidate-rendered film and caption URL carries the exact SHA-256 of its bytes', () => {
   const htmlFiles = [
     '404.html', 'index.html', 'privacy.html', 'terms.html',
     'lineage/isp/index.html', 'security/ardamire/index.html',
@@ -1013,14 +1013,18 @@ test('every candidate-rendered MP4 URL carries the exact SHA-256 of its bytes', 
   for (const relative of htmlFiles) {
     const document = fs.readFileSync(path.join(root, ...relative.split('/')), 'utf8');
     for (const source of findMediaSources(document)) {
-      const match = source.match(/^(\/assets\/[A-Za-z0-9._/-]+\.mp4)\?sha256=([0-9a-f]{64})$/);
+      const match = source.match(/^(\/assets\/[A-Za-z0-9._/-]+\.(?:mp4|vtt))\?sha256=([0-9a-f]{64})$/);
       assert.ok(match, `${relative} -> ${source}`);
       const bytes = fs.readFileSync(path.join(root, ...match[1].slice(1).split('/')));
       assert.equal(sha256(bytes), match[2]);
       referenced.add(source);
     }
   }
-  assert.equal(referenced.size, 4);
+  assert.ok(referenced.has('/assets/product-access/review-film-v4.mp4?sha256=1143711d7a60353b2f74a3ab4a1f171b055aeff00e56a1113397cb306a542da5'));
+  assert.ok(referenced.has('/assets/product-access/review-film-v4.en.vtt?sha256=8064b0769ac7e4306105ea4c46a0ce17079683dafe91c8591c1afbd60e7ede87'));
+  assert.ok(referenced.has('/assets/product-access/review-film-v4.ko.vtt?sha256=08eaa5e25ccec1051d7d5683afd1d959431ace0293a0e5037dfb2735dabecd36'));
+  assert.ok(referenced.has('/assets/product-access/trust-network-loop.mp4?sha256=163633bed8a0aea35e738c297fc54cfac276dea8135ae6b70fab3f871e9be4ca'));
+  assert.equal(referenced.size, 8);
 });
 
 test('public notice separates public information from signed commercial scope', () => {
