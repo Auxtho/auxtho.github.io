@@ -14,15 +14,31 @@
   trigger.setAttribute('aria-controls',dialog.id);trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');
   const isKo=()=>document.documentElement.lang.startsWith('ko');
   let savedScrollY=0;
+  function syncLanguageLink(){
+    const alternate=new URL(location.href);
+    const language=isKo()?'en':'ko';
+    alternate.searchParams.set('lang',language);
+    const link=dialog.querySelector('[data-am-language]');
+    link.href=alternate.pathname+alternate.search+alternate.hash;
+    link.lang=language;
+  }
   function close(restore=true){if(!dialog.open)return;dialog.close();document.body.classList.remove('am-menu-open');trigger.setAttribute('aria-expanded','false');if(restore){trigger.focus({preventScroll:true});window.scrollTo({top:savedScrollY,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:savedScrollY,behavior:'instant'}));}}
   function render(){
     const ko=isKo();dialog.innerHTML=markup(ko);trigger.setAttribute('aria-label',ko?'전체 메뉴 열기':'Open full menu');
     const brand=document.querySelector('.site-header .brand').cloneNode(true);brand.setAttribute('aria-label',ko?'Auxtho 회사 홈':'Auxtho company home');dialog.querySelector('.am-brand-slot').append(brand);
-    const alternate=new URL(location.href);alternate.searchParams.set('lang',ko?'en':'ko');const language=dialog.querySelector('[data-am-language]');language.href=alternate.pathname+alternate.search+alternate.hash;language.lang=ko?'en':'ko';
+    syncLanguageLink();
     dialog.querySelector('.am-close').addEventListener('click',()=>close());
   }
   render();
-  trigger.addEventListener('click',()=>{if(dialog.open){close();return;}savedScrollY=window.scrollY;dialog.showModal();document.body.classList.add('am-menu-open');trigger.setAttribute('aria-expanded','true');requestAnimationFrame(()=>dialog.querySelector('.am-primary-list a').focus({preventScroll:true}));});
+  trigger.addEventListener('click',()=>{
+    if(dialog.open){close();return;}
+    syncLanguageLink();
+    savedScrollY=window.scrollY;
+    dialog.showModal();
+    document.body.classList.add('am-menu-open');
+    trigger.setAttribute('aria-expanded','true');
+    requestAnimationFrame(()=>dialog.querySelector('.am-primary-list a').focus({preventScroll:true}));
+  });
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hasAttribute('data-am-reading')){e.preventDefault();dialog.querySelector('#am-reading').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});return;}close(false);});
   dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=[...dialog.querySelectorAll('a[href],button:not([disabled])')].filter(n=>n.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});

@@ -1,0 +1,89 @@
+const { expect, test } = require('@playwright/test');
+const { createServer } = require('../scripts/qa/serve-demo.cjs');
+
+let server;
+let base;
+
+test.beforeAll(async () => {
+  server = createServer();
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  base = 'http://127.0.0.1:' + server.address().port;
+});
+
+test.afterAll(async () => {
+  if (server) await new Promise(resolve => server.close(resolve));
+});
+
+for (const suffix of ['', 'index.html']) {
+  for (const lang of ['en', 'ko']) {
+    test('homepage actions, film and date on /' + suffix + ' in ' + lang, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(base + '/' + suffix + '?lang=' + lang);
+      const gallery = page.locator('.pa-gallery');
+      await expect(gallery.locator('.pa-chat-example')).toBeVisible();
+      const galleryBox = await gallery.boundingBox();
+      for (const action of ['.pa-main-link', '.pa-film-link', '.pa-login']) {
+        const box = await page.locator(action).boundingBox();
+        expect(box.y).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(Math.min(844, galleryBox.y));
+      }
+      const snapshot = page.locator('.ops-band time');
+      await expect(snapshot).toHaveAttribute('datetime', '2026-12-11');
+      await expect(snapshot).toHaveText(lang === 'ko' ? '2026년 12월 11일 UTC' : '11 December 2026 UTC');
+      await expect(page.locator('.ops-band a b')).toHaveText(['3','2','2','9','2','8','4','3','5']);
+      const product = '/products/auxtho/' + suffix + '?lang=' + lang + '#usage-film';
+      await page.goto(base + product);
+      await expect(page.locator('#usage-film video')).toBeVisible();
+      await expect(page.locator('#operator-demo')).toHaveCount(1);
+      await expect(page.locator('#app-today dt')).toHaveText('Today · 9');
+      await page.locator('.gr-links a[href="#gr-handoff-title"]').click();
+      await expect(page).toHaveURL(base + product.replace('#usage-film', '#gr-handoff-title'));
+      await expect(page.locator('#gr-handoff-title')).toBeInViewport();
+    });
+  }
+}
+
+for (const [suffix, family, lang, other] of [
+  ['', 'insurance', 'en', 'ko'],
+  ['', 'other', 'ko', 'en'],
+  ['index.html', 'insurance', 'ko', 'en'],
+  ['index.html', 'other', 'en', 'ko']
+]) {
+  test('full menu keeps ' + family + ' when switching ' + lang + ' on /products/auxtho/' + suffix, async ({ page }) => {
+    await page.goto(base + '/products/auxtho/' + suffix + '?lang=' + lang + '&ref=review#auxtho-workflow');
+    const tab = page.locator('[data-av-family="' + family + '"]');
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    const translated = new URL(page.url());
+    translated.searchParams.set('lang', other);
+    await page.locator('.am-menu-trigger').click();
+    const link = page.locator('#am-full-menu [data-am-language]');
+    await expect(link).toHaveAttribute('href', translated.pathname + translated.search + translated.hash);
+    await link.click();
+    await expect(page).toHaveURL(translated.href);
+    await expect(page.locator('html')).toHaveAttribute('lang', other);
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#av-view-' + family)).toBeVisible();
+  });
+}
+
+test('desktop disclosures can be closed by click, keyboard and Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 1360, height: 900 });
+  await page.goto(base + '/?lang=en');
+  for (const id of ['as-defense-panel','as-whitecell-panel','as-metdol-panel','as-agentrunner-panel']) {
+    const button = page.locator('button[aria-controls="' + id + '"]');
+    const indicator = button.locator('[aria-hidden="true"]').last();
+    await indicator.hover();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await indicator.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#' + id)).toHaveAttribute('aria-hidden', 'true');
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await button.press('Space');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.press('Enter');
+    await button.press('Escape');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  }
+});
