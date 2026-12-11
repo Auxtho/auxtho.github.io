@@ -777,6 +777,11 @@ test('portfolio resource readback uses reduced motion without skipping populated
         expect(await image.evaluate(el=>Boolean(el.closest('dialog.image-dialog:not([open])')))).toBe(true);
         continue;
       }
+      const step = await image.evaluate(el => el.closest('[data-review-frame][hidden]')?.dataset.reviewFrame);
+      if (step !== undefined) {
+        await page.locator('[data-review-step="' + step + '"]').click();
+        await expect(image).toBeVisible();
+      }
       const panelId=await image.evaluate(el=>el.closest('.as-row-content,.as-defense-panel')?.id || null);
       if(panelId) {
         const toggle=page.locator(`[data-as-toggle][aria-controls="${panelId}"]`);
@@ -915,8 +920,9 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await openWithoutRuntimeErrors(page,'/?lang=en#software');
   const products=page.locator('#software');
   await expect(products.locator(':scope > article')).toHaveCount(2);
-  await expect(products.locator('.gr-home-flow a[href="/products/auxtho/?lang=en#usage-film"]')).toBeVisible();
-  await expect(products.locator('.gr-home-flow a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
+  await expect(products.locator('.home-aux-entry a')).toHaveAttribute('href','/products/auxtho/?lang=en');
+  await expect(page.locator('#auxtho-workflow #usage-film video')).toBeVisible();
+  await expect(page.locator('#auxtho-workflow a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
   await expect(products.locator('.pa-journal a[href="https://moirion.com/?lang=en#iphone-beta"]')).toBeVisible();
   await expect(products.locator('.pa-journal figure img')).toHaveAttribute('alt',/Moirion/);
   await page.locator('.am-menu-trigger').click();

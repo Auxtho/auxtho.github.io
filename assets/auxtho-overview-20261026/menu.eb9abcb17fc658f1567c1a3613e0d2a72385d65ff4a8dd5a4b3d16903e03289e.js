@@ -36,6 +36,16 @@
     link.lang=language;
   }
   function open(returnState=null){
+    if (document.getElementById('company-resources')) {
+      const links = document.querySelector('.desktop-nav');
+      const original = dialog.querySelector('.am-nav-extra > a[href$="#contact"]');
+      if (original && links) {
+        const sections = links.cloneNode(true);
+        sections.className = 'home-menu-sections';
+        sections.setAttribute('aria-label', isKo() ? '홈페이지 섹션' : 'Homepage sections');
+        original.replaceWith(sections);
+      }
+    }
     syncLanguageLink();
     savedScrollY=returnState?returnState.pageScrollY:window.scrollY;
     if(!dialog.open)dialog.showModal();

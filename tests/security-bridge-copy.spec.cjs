@@ -68,6 +68,7 @@ test('All six indexable pages match the final runtime main, footer and navigatio
   if(route==='/products/auxtho/')expectedMain=detailAnchors(expectedMain);
   assert.ok(html.includes(expectedMain),route+':main');
   assert.ok(html.includes(decorateFooter(output.footer,'en')),route+':footer');
-  assert.equal(html.split(output.nav).length-1,2,route+':desktop and mobile nav');
+  const navigation = route==='/' ? require('../src/home-overview.js').homeNavigation(false) : output.nav;
+  assert.equal(html.split(navigation).length-1,2,route+':desktop and mobile nav');
  }
 });

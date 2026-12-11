@@ -19,18 +19,29 @@ for (const suffix of ['', 'index.html']) {
     test('homepage actions, film and date on /' + suffix + ' in ' + lang, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(base + '/' + suffix + '?lang=' + lang);
-      const gallery = page.locator('.pa-gallery');
-      await expect(gallery.locator('.pa-chat-example')).toBeVisible();
-      const galleryBox = await gallery.boundingBox();
-      for (const action of ['.pa-main-link', '.pa-film-link', '.pa-login']) {
-        const box = await page.locator(action).boundingBox();
-        expect(box.y).toBeGreaterThanOrEqual(0);
-        expect(box.y + box.height).toBeLessThanOrEqual(Math.min(844, galleryBox.y));
-      }
-      const snapshot = page.locator('.ops-band time');
-      await expect(snapshot).toHaveAttribute('datetime', '2026-12-11');
-      await expect(snapshot).toHaveText(lang === 'ko' ? '2026년 12월 11일 UTC' : '11 December 2026 UTC');
-      await expect(page.locator('.ops-band a b')).toHaveText(['3','2','2','9','2','8','4','3','5']);
+      const viewer = page.locator('[data-review-walkthrough]');
+      const hero = page.locator('.pa-hero');
+      await expect(hero.locator('.wf-draft img')).toHaveAttribute('src',/draft-review-workspace\.png\?sha256=69dfd46b/);
+      await expect(hero.locator('.pa-actions a').nth(0)).toHaveAttribute('href',/^mailto:hello@auxtho\.com/);
+      await expect(hero.locator('.pa-actions a').nth(1)).toHaveAttribute('href','#usage-film');
+      await hero.locator('.pa-film-link').click();
+      await expect(page.locator('#usage-film video')).toBeInViewport();
+      await expect(hero.locator('.pa-actions a').nth(2)).toHaveAttribute('href','https://app.auxtho.com/');
+      await hero.locator('[href="#august-review"]').click();
+      const first = viewer.locator('[data-review-frame="0"]');
+      await expect(first.locator('.wf-recorded-status')).toContainText(lang==='ko'?'담당자 검토 승인':'Reviewer approval recorded');
+      await expect(first.locator('.wf-zoom')).toHaveAttribute('href',/app-original-review-chat\.jpg/);
+      await viewer.locator('[data-review-action="0"]').click();
+      await expect(viewer.locator('[data-review-frame="1"]')).toContainText('£120,000');
+      await viewer.locator('.wf-s1').click();
+      await expect(viewer.locator('[data-review-step="2"]')).toHaveAttribute('aria-current','step');
+      await viewer.locator('[data-review-action="2"]').click();
+      await expect(viewer.locator('[data-review-frame="3"]')).toContainText(lang==='ko'?'차단':'blocked');
+      const snapshot = page.locator('.wf-results');
+      await expect(snapshot.locator('summary')).toBeVisible();
+      await snapshot.locator('summary').click();
+      await expect(snapshot.locator('time')).toHaveAttribute('datetime','2026-12-11');
+      await expect(snapshot.locator('a')).toHaveCount(2);
       const product = '/products/auxtho/' + suffix + '?lang=' + lang + '#usage-film';
       await page.goto(base + product);
       await expect(page.locator('#usage-film video')).toBeVisible();

@@ -1,39 +1,37 @@
 (function () {
   'use strict';
 
+  const ledgerScreen = {name:'ledger-s1-v2-hosted-en.jpg', hash:'97d5d6a94622009085c64a447c88c22de7e34af07e4bed1c8beaa15817d5e4f1', width:1108, height:695};
+
   const captures = [
     {
-      name: 'app-request-composer.png', hash: '5a15e31935b2bbfd22eed66b3dbb564126a6ead0cb8ab14363a73f5a58cc66b4',
-      width: 859, height: 179,
-      en: ['Ask Auxtho', 'In the App, choose Standard Review, High Assurance or Regulated Release, then type your request.'],
-      ko: ['업무 입력창', '앱에서 표준 검토, 고신뢰 검토, 규제용 릴리스 검토 중 하나를 고르고 평소 쓰는 말로 업무를 요청하세요.']
+      name: 'app-original-review-chat.jpg', hash: 'c99f4b6a16c5f36519497257acfec3b8d1401e3b559803bb06d0264bf83e0f7d', width: 1379, height: 1185,
+      en: ['Conversation', 'Review history', 'The blocked, pending and unavailable entries belong to earlier runs. The reviewer later approved saved version 2. Handoff shows the separate export status.', 'Open the report · Version 2'],
+      ko: ['업무 대화', '검토 이력', '전체 대화에 보이는 차단·대기·사용 불가는 이전 실행의 기록입니다. 이후 담당자가 저장판 2의 검토를 승인했습니다. 파일 반출 여부는 인계 화면에서 따로 확인할 수 있습니다.', '저장판 2 보고서 열기']
     },
     {
-      name: 'ledger-s1-v2-en.png', hash: '72f08805853a84f45848cd117cbb4d192732ce13bbc1525bcb798aad4c57116a',
-      width: 1379, height: 1185,
-      en: ['Cited rows', 'Open S1 to see the 12 entries from the August ledger that total £120,000.'],
-      ko: ['인용 원문', '인용 표시 S1을 열면 £120,000 합계에 쓰인 8월 원장 12행을 확인할 수 있습니다.']
+      name: 'review-editor-v2.png', hash: '9bd39f21501eeb01c46d1f37c93ed8d98dc2b704e4e083d1749ca459eed58170', width: 1379, height: 1185,
+      en: ['Report', 'August reconciliation · Version 2', 'The saved report shows £120,000 in each file. The difference is £0. Select S1 to inspect the calculation.', 'Open S1 · 12 rows'],
+      ko: ['보고서', '8월 원장 대조 · 저장판 2', '저장된 보고서에서 두 파일의 합계가 각각 £120,000이고 차이는 £0입니다. S1을 눌러 계산에 쓰인 원장을 확인하세요.', 'S1 원장 12행 열기']
     },
     {
-      name: 'app-02-document-review.jpg', hash: 'b92b7db995ea409cf1a65440c2fe7d5ecb9fac913d6822a854779c4fd3373831',
-      en: ['Document review', 'The request and the decision on the current version are visible here. Earlier holds remain in the conversation history.'],
-      ko: ['문서 검토', '업무 요청과 현재 판본의 검토 결정을 봅니다. 앞선 단계의 보류도 대화 이력에 남습니다.']
+      ledger: true,
+      en: ['Source rows', 'S1 · August ledger', 'Rows 01–12 total £120,000.00. The first entry contributes £10,000.00. The CSV header is excluded. Recalculate the total from the cited rows and reconcile it to the reported amount.', 'View reviewer handoff'],
+      ko: ['원장 12행', 'S1 · 8월 원장', '거래 01~12의 합계는 £120,000.00입니다. 그중 첫 거래가 £10,000.00입니다. 열 제목은 합산에서 제외합니다. 인용된 원본 행을 다시 합산해 보고서 금액과 대사하세요.', '검토자 인계 보기']
     },
     {
-      name: 'overview-seventeen-packets.png', hash: '8722bcf01e701a57f790adee9a744de5e7ab3078c6004657a3d0801455018800',
-      width: 1712, height: 980,
-      en: ['Overview', 'In this local App demo, three packets need review, two are blocked and two are ready for release. Nine releases were recorded on 11 December UTC.'],
-      ko: ['대시보드', '로컬 App 시연에서 검토 대기 3건, 차단 2건, 발행 준비 2건입니다. 12월 11일 UTC 기준 발행 기록은 9건입니다.']
-    },
-    {
-      name: 'app-03-evidence-repository.jpg', hash: 'cc5aed145995b1c849ee1d3a67ea258ab6ce98df75de78acb42578dac970d687',
-      en: ['Document library', 'Find the source file and check its approval status.'],
-      ko: ['자료함', '검토에 사용한 원본 파일을 찾아 승인 상태를 확인합니다.']
+      name: 'console-handoff-workspace.jpg', hash: 'a57da209b224b1f64ec7d6e2f87bf8d812ca6714023d4fbc34bf221140cfdbde', width: 1265, height: 712,
+      en: ['Handoff', 'August reconciliation · Version 2', 'The operator can see the recorded release approval for this version. Export stayed blocked because the final check could not reconstruct the source pack.', 'Read the case record'],
+      ko: ['검토자 인계', '8월 원장 대조 · 저장판 2', '운영자는 이 판본에 기록된 발행 승인을 확인할 수 있습니다. 최종 검사에서 원본 묶음을 재구성할 수 없어 파일 반출은 차단됐습니다.', '사례 기록 보기']
     }
   ];
 
   function imageUrl(screen) {
     return '/assets/product-access/' + screen.name + '?sha256=' + screen.hash;
+  }
+
+  function screenImage(screen, alt) {
+    return `<img src="${imageUrl(screen)}" width="${screen.width}" height="${screen.height}" loading="lazy" alt="${alt}">`;
   }
 
   function productTitle(ko) {
@@ -45,51 +43,80 @@
     return 'mailto:hello@auxtho.com?subject=' + encodeURIComponent(subject);
   }
 
-  function heroMarkup(ko) {
+  function reviewWalkthrough(ko) {
     const lang = ko ? 'ko' : 'en';
     const t = (k, e) => ko ? k : e;
-    const [first] = captures;
-    const primary = t('지금 체험 계정 신청', 'Request a trial account');
-    const metric = (id, value, label) =>
-      `<a href="/products/auxtho/?lang=${lang}#${id}"><b>${value}</b><span>${label}</span></a>`;
-    const linkItems = captures.map((screen, index) =>
-      `<a href="${imageUrl(screen)}" data-live-screen="${index}"${index === 0 ? ' aria-current="true"' : ''}>${screen[lang][0]}</a>`
+    const details = '/products/auxtho/?lang=' + lang;
+    const screens = captures.map(screen=>screen.ledger ? {...screen,...ledgerScreen} : screen);
+    const tabs = screens.map((screen, index) =>
+      `<a href="${imageUrl(screen)}" data-review-step="${index}" aria-controls="wf-screen-${index}"${index === 0 ? ' aria-current="step"' : ''}>${screen[lang][0]}</a>`
     ).join('');
-    return `<section class="pa-hero" aria-labelledby="pa-headline">
-      <div class="pa-hero-inner">
-        <div class="pa-copy">
-          <p class="pa-label">Auxtho <span aria-hidden="true">/</span> ${t('금융 문서 검토', 'Financial document review')}</p>
-          <h1 id="pa-headline">${t('<span class="pa-phrase">금융 문서에</span> <span class="pa-phrase">궁금한 점을</span> <span class="pa-phrase">물어보세요</span>', 'Ask about your financial documents')}</h1>
-          <p class="pa-lead">${t('Auxtho에 원본 대조와 보고서 초안 작성을 요청하세요. 담당자는 인용된 행을 확인하고, 검토한 판본에 결정을 남기고, 파일을 반출할 수 있는지 확인합니다.', 'Ask Auxtho to compare the source documents and prepare a draft. Your team can inspect the cited rows, record its decision on that version and see whether the file can be exported.')}</p>
-          <div class="pa-actions">
-            <a class="pa-main-link" href="${trialEmail(ko)}">${primary}<span aria-hidden="true">↗</span></a>
-            <a class="pa-film-link" href="/products/auxtho/?lang=${lang}#usage-film">${t('제품 영상 보기 · 90초', 'Watch the film · 90s')}</a>
-            <a class="pa-login" href="https://app.auxtho.com/">${t('기존 계정 로그인', 'Sign in to Auxtho')}<span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="pa-access">${t('체험할 업무를 <a href="mailto:hello@auxtho.com">hello@auxtho.com</a>으로 알려주세요. 신청을 검토한 뒤 승인된 분께 초대 메일을 보냅니다.', 'Tell us which workflow your team would like to try at <a href="mailto:hello@auxtho.com">hello@auxtho.com</a>. We review requests before sending invitations.')}</p>
+    const frames = screens.map((screen, index) => {
+      const [label, title, caption] = screen[lang];
+      const url = imageUrl(screen);
+      const product = screen.ledger ? t('운영 App · 영문 화면', 'Hosted App · English screen') :
+        index === 3 ? t('Auxtho 내부 운영 Console', 'Auxtho internal operator Console') : 'Auxtho App';
+      const zoom = index === 0 ? t('과거 이력을 포함한 전체 대화', 'Full conversation and history') : t('원본 크기로 보기', 'View full size');
+      const evidence = index === 0 ? `<div class="wf-request-focus">
+        <div class="wf-request-summary">
+          <p class="wf-eyebrow">${t('직원이 요청한 내용', 'From the original request')}</p>
+          <blockquote>${t('“인용한 합계가 일치하는지 밝혀주세요.”', '“State whether the cited totals reconcile.”')}</blockquote>
+          <p>${t('직원은 8월 원장 12행과 요약표 1행을 대조하고 각 합계의 근거 행을 인용해 달라고 요청했습니다.', 'The employee asked Auxtho to compare 12 ledger rows with one summary row and cite the source of each total.')}</p>
+          <p class="wf-recorded-status"><strong>${t('저장판 2', 'Saved version 2')}</strong> · ${t('담당자 검토 승인 기록됨', 'Reviewer approval recorded')}</p>
         </div>
-        <figure class="pa-gallery" data-active-screen="composer" aria-label="${t('실제 Auxtho 앱 화면', 'Actual Auxtho app screens')}">
-          <div class="pa-gallery-head"><span>Auxtho App</span><a data-open-screen href="${imageUrl(first)}" target="_blank" rel="noopener">${t('원본 크기로 보기', 'View full size')} ↗</a></div>
-          <a class="pa-image-link" data-open-screen href="${imageUrl(first)}" target="_blank" rel="noopener"><img data-live-image src="${imageUrl(first)}" width="${first.width}" height="${first.height}" fetchpriority="high" alt="${t('앱의 검토 모드와 자연어 업무 입력창', 'App composer with review modes and a natural-language input')}"></a>
-          <div class="pa-chat-example"><small>${t('업무 요청 예시', 'Example request')}</small>
-            <a href="/products/auxtho/?lang=${lang}#review-example"><span>${t('8월 요약표와 원장의 합계를 비교해 줘. 차이와 계산에 쓴 원장 행을 보여줘.', 'Compare the August summary with the ledger. Show the difference and the rows behind it.')}</span><strong>${t('저장된 검토 결과 보기', 'Open the saved review')} <span aria-hidden="true">→</span></strong></a>
-          </div>
-          <nav class="pa-picker" aria-label="${t('앱 화면 선택','Choose an app screen')}">${linkItems}</nav>
-          <figcaption><p data-live-caption aria-live="polite">${first[lang][1]}</p><small>${t('실제 앱 화면 · 합성 자료 · 내부 식별 정보 가림', 'Actual app screens · synthetic documents · internal identifiers hidden')}</small></figcaption>
-        </figure>
+        <a class="wf-request-piece" href="${url}" target="_blank" rel="noopener" aria-label="${zoom}">
+          <img src="${url}" width="${screen.width}" height="${screen.height}" loading="lazy" alt="${t('실제 App 대화에서 발췌한 직원의 원래 요청', 'The employee’s original message in the saved App conversation')}">
+        </a>
+      </div>` : `<div class="wf-stage"><div class="wf-plane">
+        <a class="wf-full-image" href="${url}" target="_blank" rel="noopener" aria-label="${zoom} · ${label}">${screenImage(screen,product+' · '+label+'. '+caption)}</a>
+        ${index === 1 ? `<a class="wf-s1" href="${imageUrl(screens[2])}" data-review-next="2" aria-label="${t('원장 합계 근거 S1 열기', 'Open the S1 ledger calculation')}"></a>` : ''}
+      </div></div>`;
+      return `<figure id="wf-screen-${index}" data-review-frame="${index}"${index ? ' hidden' : ''}>
+        ${evidence}
+        <figcaption><strong>${product} <span aria-hidden="true">/</span> ${title}</strong><p>${caption}</p><a class="wf-zoom" href="${url}" target="_blank" rel="noopener">${zoom} ↗</a></figcaption>
+      </figure>`;
+    }).join('');
+    const actions = screens.map((screen, index) => {
+      const next = screens[index + 1];
+      const href = next ? imageUrl(next) : details + '#gr-handoff-title';
+      return `<a class="wf-next" data-review-action="${index}" ${index ? 'hidden ' : ''}href="${href}"${next ? ' data-review-next="' + (index + 1) + '"' : ''}>${screen[lang][3]} <span aria-hidden="true">→</span></a>`;
+    }).join('');
+    return `<section id="august-review" class="wf-case" aria-labelledby="wf-case-title"><div class="wf-case-inner">
+      <p class="wf-eyebrow">${t('저장된 사례 · 합성 금융 문서', 'Saved case · Synthetic financial documents')}</p>
+      <h2 id="wf-case-title">${t('8월 원장과 요약표는 일치할까요?', 'Do the August ledger and summary agree?')}</h2>
+      <div class="wf-viewer" data-review-walkthrough>
+        <nav class="wf-tabs" aria-label="${t('저장된 검토의 업무 단계', 'Steps in the saved review')}">${tabs}</nav>
+        <div class="wf-frames" aria-live="polite">${frames}</div>
+        <div class="wf-controls"><small>${t('저장판 2의 대화·보고서·원장과 내부 Console 인계 기록입니다.', 'Saved version 2 in the App, with its reviewer handoff in the operator Console.')}</small>${actions}</div>
       </div>
-    </section>
-    <section class="ops-band" aria-label="${t('기록된 앱·Console 수치','Recorded App and Console counts')}">
-      <div class="ops-band-inner">
-        <p class="ops-snapshot">${t('로컬 합성 시연 기록','Recorded local demos')} · <time datetime="2026-12-11">${t('2026년 12월 11일 UTC','11 December 2026 UTC')}</time></p>
-        <div class="ops-metrics">
-        <p>App Overview <span>· ${t('합성 문서 묶음 17건','17 synthetic packets')}</span></p>
-        <div>${metric('app-priority',3,t('검토 대기','Priority'))}${metric('app-risk',2,t('차단','Risk'))}${metric('app-release',2,t('발행 준비','Release'))}${metric('app-today',9,t('오늘 발행','Today'))}</div>
-      </div><div class="ops-metrics">
-        <p>Operator Board <span>· ${t('합성 검사 22건','22 synthetic runs')}</span></p>
-        <div>${metric('integrity-case',2,t('무결성 이상','Integrity issue'))}${metric('blocked-checks',8,t('차단','Blocked'))}${metric('needs-review-case',4,t('담당자 검토','Needs review'))}${metric('assurance-case',3,t('품질 검토 표본','Assurance sample'))}${metric('ready-check',5,t('검토 준비','Ready'))}</div>
-      </div></div>
-    </section>`;
+    </div></section>`;
+  }
+
+  function heroMarkup(ko) {
+    const t = (k, e) => ko ? k : e;
+    const draft = imageUrl({name:'draft-review-workspace.png', hash:'69dfd46b83dcfbd5bd42ee9de930e49b855c1491a4c46d6a836b0bdca0de2596'});
+    return `<section class="pa-hero wf-hero" id="auxtho" aria-labelledby="pa-headline"><div class="wf-layout">
+      <div class="wf-intro">
+        <p class="pa-label">Auxtho <span aria-hidden="true">/</span> ${t('금융 문서 검토', 'Financial document review')}</p>
+        <h1 id="pa-headline">${t('금융 문서에<br>물어보세요', 'Ask about your financial documents')}</h1>
+        <p class="wf-lead">${t('검토 모드를 고르고 평소 쓰는 말로 요청하세요. 보고서에서 근거가 된 원문을 열고, 담당자가 어느 판본을 승인했는지 확인할 수 있습니다.', 'Choose a review mode and ask in plain language. Open the evidence behind a finding and see which version your reviewer approved.')}</p>
+        <div class="pa-actions">
+          <a class="pa-main-link" href="${trialEmail(ko)}">${t('체험 계정 신청', 'Request a trial account')} <span aria-hidden="true">↗</span></a>
+          <div class="wf-secondary-actions">
+            <a class="pa-film-link" href="#usage-film">${t('90초 영상 보기', 'Watch the 90-second film')}</a>
+            <a class="pa-login" href="https://app.auxtho.com/">${t('기존 계정 로그인', 'Sign in to Auxtho')} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="wf-draft">
+        <a class="wf-draft-image" href="${draft}" target="_blank" rel="noopener" aria-label="${t('새 업무의 App 화면을 원본 크기로 열기','Open the full-size App workspace')}"><img src="${draft}" width="1296" height="1220" fetchpriority="high" alt="${t('금융 민원 최종 답변 업무의 Draft 화면. 입력창에는 Standard Review가 선택돼 있고 High Assurance Review, Regulated Release Review와 Risk Officer Off가 표시됩니다.', 'Financial complaint final response in Draft. The message input shows Standard Review selected, High Assurance Review, Regulated Release Review and Risk Officer Off.')}"></a>
+        <figcaption><div><strong>${t('금융 민원 최종 답변 · 새 초안', 'Draft · Financial complaint final response')}</strong>
+          <span class="wf-modes-text" lang="en"><span>Standard Review</span> · <span>High Assurance Review</span> · <span>Regulated Release Review</span></span>
+          <small class="wf-risk" lang="en">Risk Officer Off</small></div>
+          <a href="${draft}" target="_blank" rel="noopener">${t('원본 크기로 보기', 'View full size')} ↗</a></figcaption>
+      </figure>
+    </div><a class="wf-case-link" href="#august-review">${t('저장된 8월 원장 검토 따라가기', 'Follow the saved August review')} <span aria-hidden="true">↓</span></a></section>
+    ${reviewWalkthrough(ko)}`;
   }
 
   function reviewModes(ko) {
@@ -107,25 +134,26 @@
   }
 
   const reviewImages = {
-    overviewQueue: ['overview-four-state.png', 'bee4d6d61f2564b234d8b808a7669cbe1bdeecf655b17ccf41438fe19785acd4', 1280, 154],
-    boardPosture: ['board-control-queues.png', '850f86894c2ca5246b6010edb4d63efda14fdb78ecb504c2930b32cbe7164bdb', 1360, 404],
-    calculations: ['report-findings-v2-en.jpg', 'b31b9c248b33bf10cf752564516bf46c4398bd6a046abe8e29fc66df04de5419', 870, 190],
-    rows: ['ledger-s1-v2-en.png', '72f08805853a84f45848cd117cbb4d192732ce13bbc1525bcb798aad4c57116a', 1379, 1185],
-    handoff: ['reviewer-handoff-v2-en.png', 'e0bf5e19247856892be35984b1909d63b0282d09fe682dcfc6100e268e77348f', 941, 392],
-    policy: ['policy-checks.png', '40583306e4fb6b8f05b402aa4c91c1bc22e004dbe377bacfb5731a3703df64c6', 323, 470],
-    help: ['ardamire-agent-help.jpg', '4df75fbff16a22cd42d79c70a281600b6d0f4bb93b594d0fa869f444893495ef', 389, 207],
-    entry: ['console-replay-entry.jpg', '3911058acb6e6d1b6733a5dc85009157b34147ff6431ec935f86b122dc868a9a', 1359, 629],
-    lab: ['console-replay-lab.jpg', 'd0078f339f23fa387eee092ea8bb78ec5c40a5935c3de94f636dd5b7a33ce1d2', 1346, 167],
-    conditions: ['console-replay-conditions.jpg', '87b3090366fc843d947bdc3ad4e1b9a1f6275316e6f132a1d02bb4670c7ad32a', 551, 96]
+    overviewQueue: {name:'overview-four-state.png', hash:'bee4d6d61f2564b234d8b808a7669cbe1bdeecf655b17ccf41438fe19785acd4', width:1280, height:154},
+    boardPosture: {name:'board-control-queues.png', hash:'850f86894c2ca5246b6010edb4d63efda14fdb78ecb504c2930b32cbe7164bdb', width:1360, height:404},
+    calculations: {name:'report-findings-v2-en.jpg', hash:'b31b9c248b33bf10cf752564516bf46c4398bd6a046abe8e29fc66df04de5419', width:870, height:190},
+    handoff: {name:'reviewer-handoff-v2-en.png', hash:'e0bf5e19247856892be35984b1909d63b0282d09fe682dcfc6100e268e77348f', width:941, height:392},
+    policy: {name:'policy-checks.png', hash:'40583306e4fb6b8f05b402aa4c91c1bc22e004dbe377bacfb5731a3703df64c6', width:323, height:470},
+    help: {name:'ardamire-agent-help.jpg', hash:'4df75fbff16a22cd42d79c70a281600b6d0f4bb93b594d0fa869f444893495ef', width:389, height:207},
+    entry: {name:'console-replay-entry.jpg', hash:'3911058acb6e6d1b6733a5dc85009157b34147ff6431ec935f86b122dc868a9a', width:1359, height:629},
+    lab: {name:'console-replay-lab.jpg', hash:'d0078f339f23fa387eee092ea8bb78ec5c40a5935c3de94f636dd5b7a33ce1d2', width:1346, height:167},
+    conditions: {name:'console-replay-conditions.jpg', hash:'87b3090366fc843d947bdc3ad4e1b9a1f6275316e6f132a1d02bb4670c7ad32a', width:551, height:96}
   };
 
   function reviewImage(key, alt, caption, ko) {
-    const [name, hash, width, height] = reviewImages[key];
-    const url = '/assets/product-access/' + name + '?sha256=' + hash;
+    const lang = ko ? 'ko' : 'en';
+    const rows = key === 'rows';
+    const screen = rows ? ledgerScreen : reviewImages[key];
+    const url = imageUrl(screen);
     const label = ko ? '원본 크기로 보기' : 'View full size';
-    return `<figure class="gr-image gr-${key}"><a href="${url}" target="_blank" rel="noopener" aria-label="${alt} — ${label}">
-      <img src="${url}" alt="${alt}" width="${width}" height="${height}" loading="lazy"></a>
-      <figcaption>${caption} <a href="${url}" target="_blank" rel="noopener">${label} ↗</a></figcaption></figure>`;
+    return `<figure class="gr-image gr-${key}"${rows ? ' id="current-ledger"' : ''}><a href="${url}" target="_blank" rel="noopener" aria-label="${alt} — ${label}">
+      ${screenImage(screen,alt)}</a>
+      <figcaption>${rows ? (ko ? '운영 App · 영문 화면' : 'Hosted App · English screen') + ' · ' : ''}${caption} <a href="${url}" target="_blank" rel="noopener">${label} ↗</a></figcaption></figure>`;
   }
 
   function usageFilm(ko) {
@@ -218,12 +246,12 @@
     const lang = ko ? 'ko' : 'en';
     const mas = 'https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions';
     return `<section id="review-example" class="gr-detail" aria-labelledby="gr-case-title"><div class="gr-wrap">
-      <p class="gr-meta">${t('실제 앱 · 2026년 12월 11일 확인 · 합성 금융 자료', 'Live app screens · observed 11 December 2026 · synthetic financial documents')}</p>
+      <p class="gr-meta">${t('8월 합성 금융 문서 · 저장된 보고서 판본 2', 'August synthetic financial documents · Saved report version 2')}</p>
       <h2 id="gr-case-title">${t('보고서의 £120,000은 어디에서 왔을까요?', 'Where did the £120,000 in the report come from?')}</h2>
       <p class="gr-deck">${t('8월 원장 12행(S1)과 요약표 한 행(S2)의 합계는 각각 £120,000이었고 차이는 £0이었습니다. 검토자는 보고서의 문장을 열어 계산에 쓰인 원장 행을 직접 읽을 수 있습니다.', 'The August ledger has 12 entries (S1). The summary has one row (S2). Each source totals £120,000. The difference was £0. A reviewer could open the finding and read the ledger rows used in the calculation.')}</p>
       <div class="gr-proof-pair">
         ${reviewImage('calculations', t('요약표와 원장 합계 및 차이 £0', 'The two totals and the £0 difference'), t('계산 화면은 근거 자료의 합계가 일치한다고 표시합니다.', 'The calculation establishes that the two source totals agree.'), ko)}
-        ${reviewImage('rows', t('보고서 문장과 인용한 원장 12행', 'The report statement and all 12 cited ledger entries'), t('거래가 각각 유효한지, 원장에서 빠진 거래가 있는지는 추가 근거가 필요합니다.', 'Individual transaction validity and the completeness of the ledger still need separate evidence.'), ko)}
+        ${reviewImage('rows', t('8월 원장. 첫 거래 £10,000.00을 포함한 12행의 합계 £120,000.00', 'August ledger. Twelve entries total £120,000.00, including £10,000.00 from the first entry.'), t('원장 01~12행을 합산합니다. 각 거래의 타당성과 원장의 완전성은 별도 검토 대상입니다.', 'The calculation uses ledger entries 01–12. Reviewers assess transaction validity and ledger completeness separately.'), ko)}
       </div>
       <nav class="gr-links" aria-label="${t('사례와 체험', 'Walkthrough and trial access')}"><a href="#gr-handoff-title">${t('같은 판본의 발행 승인 기록과 반출 차단 사유 보기', 'See the release approval and export hold for this version')} ↓</a>
         <a href="#walkthrough">${t('10월 7일 별도 사례에서 승인본 저장 과정 보기', 'Watch the separate 7 October example of an approved file being saved')} ↗</a>
@@ -231,7 +259,7 @@
 
       ${usageFilm(ko)}
       <section class="gr-film" aria-labelledby="gr-handoff-title">
-        <p class="gr-meta">Reviewer Handoff</p><h3 id="gr-handoff-title">${t('이 판본을 지금 내보낼 수 있을까요?', 'Can this version be exported?')}</h3>
+        <p class="gr-meta">Reviewer Handoff · ${t('Auxtho 내부 운영 Console', 'Auxtho internal operator Console')}</p><h3 id="gr-handoff-title">${t('이 판본을 지금 내보낼 수 있을까요?', 'Can this version be exported?')}</h3>
         <p>${t('이 판본에는 발행 승인 기록이 있습니다. 기록의 무결성과 근거·정책의 일치도 확인됐습니다. 최종 반출 검사에 필요한 근거 묶음의 재구성 결과를 확인할 수 없어 이 판본의 반출은 차단됐습니다.', 'The handoff shows a recorded release approval for this version. The record passed its integrity check, and the evidence and policy matched. Export stayed locked because the evidence reconstruction required for the final check was unavailable.')}</p>
         ${reviewImage('handoff',t('같은 판본의 검토 기록과 반출 차단 사유', 'Reviewer handoff with the recorded decision and the reason export remains blocked'),t('영상에 등장하는 저장판 2의 운영 Console 화면입니다.', 'The hosted Console for saved version 2 shown in the film.'),ko)}
       </section>
@@ -251,6 +279,7 @@
         </article>
       </div>
 
+      ${reviewModes(ko)}
       ${consoleReplay(ko)}
       <details class="gr-disclosure" id="review-controls"><summary>${t('어떤 기능이 검토와 발행을 뒷받침하나요?', 'What supports the review behind the scenes?')}</summary>
         <dl>
@@ -270,27 +299,55 @@
   }
 
 
+  function homeNavigation(ko) {
+    const lang = ko ? 'ko' : 'en';
+    const sections = [
+      ['auxtho', 'Auxtho', 'Auxtho'],
+      ['software', '우리 제품', 'Our products'],
+      ['technology', '기술·연구', 'Technology &amp; research'],
+      ['company-resources', '회사·자료', 'Company &amp; resources'],
+      ['contact', '연락처', 'Contact']
+    ];
+    return sections.map(([id, korean, english]) =>
+      `<a href="/?lang=${lang}#${id}">${ko ? korean : english}</a>`
+    ).join('');
+  }
+
+  function reviewResources(ko) {
+    const t = (k, e) => ko ? k : e;
+    const aux = '/products/auxtho/?lang=' + (ko ? 'ko' : 'en');
+    return `<section id="auxtho-workflow" class="pa-products home-review" aria-label="${t('Auxtho 업무 흐름', 'The Auxtho workflow')}">
+      ${usageFilm(ko)}
+      <div class="gr-home-flow wf-more">
+        <h2>${t('검토 과정을 더 보세요', 'Explore the review')}</h2>
+        <nav class="pa-use-links" aria-label="${t('검토 영상과 사례', 'Film and case record')}">
+          <a href="${aux}#review-example">${t('8월 원장 대조 기록', 'August reconciliation record')} ↗</a>
+          <a href="${aux}#workflow-guidance">${t('Policy Checks와 Ardamire Agent', 'Policy Checks &amp; Ardamire Agent')} ↗</a>
+          <a href="${aux}#console-replay">Replay Entry &amp; Lab ↗</a>
+        </nav>
+        <details class="wf-results"><summary>${t('운영 보드의 합성 시험 결과', 'Recorded operational checks')}</summary>
+          <p><time datetime="2026-12-11">${t('2026년 12월 11일 UTC', '11 December 2026 UTC')}</time> · ${t('별도 로컬 합성 시험', 'Separate local synthetic tests')}</p>
+          <nav class="pa-use-links"><a href="${aux}#app-today">App Overview · ${t('발행 기록 9건', '9 releases recorded')} ↗</a><a href="${aux}#blocked-checks">Operator Board · ${t('검사 8건 차단', '8 checks blocked')} ↗</a></nav>
+        </details>
+        <a id="auxtho-insurance" href="${aux}&amp;audience=insurance#auxtho-insurance">${t('보험 심사 예시', 'Insurance review example')} ↗</a>
+      </div>
+    </section>`;
+  }
+
   function productsMarkup(ko) {
     const t = (k, e) => ko ? k : e;
     const lang = ko ? 'ko' : 'en';
-    const aux = '/products/auxtho/?lang=' + lang;
     const journal = '/assets/portfolio-20261009/moirion-mac-write-20261009.jpg?sha256=8d35eb4ecc299b7064815f813be6a6be3a74443b6c0ff526d0a75b0029ac3e4c';
-    return `<section id="software" class="pa-products" aria-label="${t('제품','Products')}">
+    return `<section id="software" class="pa-products home-catalogue" aria-labelledby="home-products-title">
       <span id="product" class="as-anchor" aria-hidden="true"></span>
-      <article id="auxtho-workflow" class="gr-home-flow">
-        <h2>${t('요청한 뒤에는 어떤 일이 일어날까요?', 'What happens after you ask?')}</h2>
-        <ol class="gr-steps">
-          <li><h3>${t('자료와 검토 방식 선택', 'Set the review depth')}</h3><p>${t('검토할 자료를 고르고, 내부 참고용 답변이 필요한지 대외 발행용 보고서가 필요한지에 맞춰 모드를 선택합니다.', 'Select the documents and choose a mode for the job, from an internal working answer to a report intended for release.')}</p></li>
-          <li><h3>${t('근거와 쟁점 확인', 'Check the evidence')}</h3><p>${t('담당자는 보고서의 인용 표시에서 원장 행이나 약관 문구를 열고, 근거가 부족하거나 충돌하는 부분을 판단합니다.', 'Open the cited rows or passages behind a finding. The reviewer can see what the sources establish and what still needs a decision.')}</p></li>
-          <li><h3>${t('판본의 발행 상태 확인', 'Check the release status')}</h3><p>${t('담당자의 결정은 검토한 판본에 기록됩니다. Policy checks에서 발행 승인, 파일 저장, 검증이 어디까지 진행됐는지 확인하세요.', 'The decision stays with the version your team reviewed. Open Policy checks to see the release approval, file storage and verification status.')}</p></li>
-        </ol>
-        ${reviewModes(ko)}
-        <p class="gr-help-link">${t('다음에 무엇을 해야 할지 막히면 Ardamire Agent를 열어보세요.', 'When you’re unsure what to do next, open Ardamire Agent.')} <a href="${aux}#workflow-guidance">${t('실제 안내와 발행 상태 보기', 'See the guide and release status')} ↗</a></p>
-        <nav class="pa-use-links" aria-label="${t('업무 사례와 실제 화면','Examples and app screens')}"><a href="${aux}#usage-film">${t('실제 앱으로 보는 문서 검토 · 90초', 'Watch the document review · 90s')} ↗</a><a href="${aux}#review-example">${t('원장 12행으로 계산 근거 확인', 'Follow a total back to 12 ledger rows')} ↗</a><a href="${aux}#console-replay">${t('Console에서 검토 기록과 재실행 비교', 'Explore Replay Entry and Lab')} ↗</a><a id="auxtho-insurance" href="${aux}&amp;audience=insurance#auxtho-insurance">${t('보험 심사 예시', 'Insurance review example')} ↗</a></nav>
+      <h2 id="home-products-title">${t('우리 제품', 'Our products')}</h2>
+      <article class="home-aux-entry">
+        <h3><a href="/products/auxtho/?lang=${lang}">Auxtho ↗</a></h3>
+        <p>${t('금융 문서를 검토하고, 담당자의 결정과 발행 기록을 확인합니다.', 'Review financial documents and follow each version through approval and release.')}</p>
       </article>
       <article class="pa-journal">
         <div><p class="pa-label">Moirion <span aria-hidden="true">/</span> ${t('개인을 위한 일기', 'Personal journal')}</p>
-          <h2>${t('기억하고 싶은 날을 다시 펼쳐보세요', 'Come back to a day you want to remember')}</h2>
+          <h3>${t('기억하고 싶은 날을 다시 펼쳐보세요', 'Come back to a day you want to remember')}</h3>
           <p>${t('날짜로 일기를 찾고, 원하는 기록 하나를 골라 AI와 이야기하세요. 대화하면서 내가 처음 쓴 글을 다시 읽을 수 있습니다.', 'Find an entry by date and choose one to talk through with AI. Your original words stay on hand as you read and reflect.')}</p>
           <a href="https://moirion.com/?lang=${lang}#iphone-beta">${t('Moirion 출시 안내', 'See Moirion release details')} ↗</a>
           <small>${t('iPhone은 한국·미국 무료 출시 예정으로 App Store 심사 중입니다. Mac은 출시 준비 중입니다.', 'A free iPhone launch is planned for South Korea and the US. The iPhone app is in App Store review. The Mac release is in preparation.')}</small>
@@ -300,44 +357,142 @@
     </section>`;
   }
 
-  function bindScreenPicker(root, ko) {
-    const picker = root.querySelector('.pa-picker');
-    const img = root.querySelector('[data-live-image]');
-    const caption = root.querySelector('[data-live-caption]');
-    const fullSize = root.querySelectorAll('[data-open-screen]');
-    const lang = ko ? 'ko' : 'en';
-    picker.addEventListener('click', event => {
-      const link = event.target.closest('[data-live-screen]');
+  function bindReviewWalkthrough(root) {
+    const viewer = root.querySelector('[data-review-walkthrough]');
+    if (!viewer) return;
+    const steps = Array.from(viewer.querySelectorAll('[data-review-step]'));
+    const frames = Array.from(viewer.querySelectorAll('[data-review-frame]'));
+    const actions = Array.from(viewer.querySelectorAll('[data-review-action]'));
+    const show = index => {
+      for (const [i, tab] of steps.entries()) {
+        if (i === index) tab.setAttribute('aria-current', 'step');
+        else tab.removeAttribute('aria-current');
+        frames[i].hidden = i !== index;
+        actions[i].hidden = i !== index;
+      }
+    };
+    const openLinkedFrame = () => {
+      const index = frames.findIndex(frame => '#' + frame.id === location.hash);
+      if (index < 0) return;
+      show(index);
+      frames[index].scrollIntoView({block:'start', behavior:'instant'});
+    };
+    openLinkedFrame();
+    window.addEventListener('hashchange', openLinkedFrame);
+    viewer.addEventListener('click', event => {
+      const link = event.target.closest('[data-review-step], [data-review-next]');
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const screen = captures[Number(link.dataset.liveScreen)];
-      if (!screen) return;
+      const index = Number(link.dataset.reviewStep ?? link.dataset.reviewNext);
+      if (!steps[index]) return;
       event.preventDefault();
-      img.src = imageUrl(screen);
-      img.width = screen.width || 2112;
-      img.height = screen.height || 1363;
-      picker.closest('.pa-gallery').dataset.activeScreen = screen === captures[0] ? 'composer' : 'capture';
-      img.alt = 'Auxtho — ' + screen[lang][0];
-      caption.textContent = screen[lang][1];
-      for (const target of fullSize) target.href = img.src;
-      for (const target of picker.querySelectorAll('[data-live-screen]')) target.removeAttribute('aria-current');
-      link.setAttribute('aria-current', 'true');
+      show(index);
+      steps[index].focus({preventScroll:true});
+    });
+    viewer.querySelector('.wf-tabs').addEventListener('keydown', event => {
+      const current = steps.indexOf(event.target);
+      if (current < 0) return;
+      const last = steps.length - 1;
+      const next = {ArrowRight:(current+1)%steps.length, ArrowLeft:(current+last)%steps.length, Home:0, End:last}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      show(next);
+      steps[next].focus({preventScroll:true});
     });
   }
 
-  function markup(ko) {
-    const t=(k,e)=>ko?k:e, lang=ko?'ko':'en';
-    const product=(audience='',hash='auxtho-workflow')=>`/products/auxtho/?lang=${lang}${audience?'&audience='+audience:''}#${hash}`;
+  function safeguards(ko) {
+    const t = (k, e) => ko ? k : e;
+    const lang = ko ? 'ko' : 'en';
+    return `<section class="as-home as-connected" id="security" aria-labelledby="as-connected-title"><div class="as-wrap">
+      <div class="as-section-head"><h2 id="as-connected-title">${t('Auxtho 보안 옵션', 'Security options for Auxtho')}</h2></div>
+      <div class="as-defense-pair"><article class="as-defense-item"><h3 class="as-defense-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-defense-panel">Ardamire<span>Defense Layer</span><i aria-hidden="true">+</i></button></h3><div class="as-defense-panel" id="as-defense-panel" hidden><div class="as-defense-inner"><p class="as-row-headline">${t('AI가 할 수 있는 일과, 해도 되는 일은 다릅니다.','What AI can do isn’t always what it’s allowed to do.')}</p><p>${t('허용된 작업은 이어가고, 권한 밖 행동은 제한합니다. 문제가 생기면 기록된 근거를 따라갑니다.','Keep actions within authorised boundaries, let approved work continue, and follow the evidence when something goes wrong.')}</p><a class="as-secondary" href="/products/ardamire/?lang=${lang}">${t('Defense Layer 알아보기','Explore Defense Layer')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="/products/ardamire/?lang=${lang}"><img src="/assets/portfolio-20261009/ardamire-console-redacted.png?sha256=adfbb9d12f1f5c1b4d47ee158a0dee209bbe08546ee8bfb536ef21d79c3b794b" alt="${t('공개된 Ardamire Console 화면','Published Ardamire Console screen')}" loading="lazy"></a><p class="as-source-note">${t('Auxtho의 지정 처리 경로를 대상으로 한 자체 시험 화면','First-party test screen from identified Auxtho processing paths')}</p></div></div></article><article class="as-defense-item"><h3 class="as-defense-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-whitecell-panel">Ardamire<span>WhiteCell</span><i aria-hidden="true">+</i></button></h3><div class="as-defense-panel" id="as-whitecell-panel" hidden><div class="as-defense-inner"><p class="as-row-headline">${t('위험 신호는, 결론이 아닙니다.','A warning is not a verdict.')}</p><p>${t('위험 신호와 조사 근거를 연결하도록 설계한 AI 방어 구조입니다. 관찰한 사실과 추정을 구분하고, 사람의 대응 판단을 중심에 둡니다.','An AI defence architecture designed to connect risk signals with evidence for investigation. It distinguishes observations from inferences and puts human response decisions at the centre.')}</p><a class="as-secondary" href="/whitecell/?lang=${lang}">${t('WhiteCell 알아보기','Explore WhiteCell')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a class="as-workflow-visual as-defense-visual" href="/whitecell/?lang=${lang}"><span class="as-visual-caption">${t('구조 개요','ARCHITECTURE OVERVIEW')}</span><span class="as-record-step"><small>01</small><b>${t('위험 신호 관찰','Observe warning signs')}</b></span><span class="as-record-step"><small>02</small><b>${t('사실과 추정 구분','Separate observations from inferences')}</b></span><span class="as-record-step"><small>03</small><b>${t('조사와 대응 준비','Prepare investigation and response')}</b></span></a><p class="as-source-note">${t('방어 구조 설계 · 검증 범위는 상세에서 확인','Defence architecture design · see the test scope in detail')}</p></div></div></article></div>
+    </div></section>`;
+  }
+
+  function fileVerification(ko) {
+    const t = (k, e) => ko ? k : e;
+    const lang = ko ? 'ko' : 'en';
     const poster='/assets/portfolio-20261009/video-poster.png?sha256=ab0a9da8695a942fb458aa79dfee4bea848600e77df50bfa7f3a9ca33ee1970d';
     const video='/assets/portfolio-20261009/walkthrough.mp4?sha256=2a2e109cc822ae0e5113b11104a3415363e4280fd58b3fe0e73b8ba871500492';
-    return productsMarkup(ko) + `<section class="as-home as-connected" aria-labelledby="as-connected-title"><div class="as-wrap"><div class="as-section-head"><p class="as-kicker">03 / ${t('제품을 뒷받침하는 기술','THE TECHNOLOGY BEHIND OUR PRODUCTS')}</p><h2 id="as-connected-title">${t('보안과 실행의 기반','Security and execution')}</h2></div>
-    <div class="as-defense-pair" id="security"><article class="as-defense-item"><h3 class="as-defense-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-defense-panel">Ardamire<span>Defense Layer</span><i aria-hidden="true">+</i></button></h3><div class="as-defense-panel" id="as-defense-panel" hidden><div class="as-defense-inner"><p class="as-row-headline">${t('AI가 할 수 있는 일과, 해도 되는 일은 다릅니다.','What AI can do isn’t always what it’s allowed to do.')}</p><p>${t('허용된 작업은 이어가고, 권한 밖 행동은 제한합니다. 문제가 생기면 기록된 근거를 따라갑니다.','Keep actions within authorised boundaries, let approved work continue, and follow the evidence when something goes wrong.')}</p><a class="as-secondary" href="/products/ardamire/?lang=${lang}">${t('Defense Layer 알아보기','Explore Defense Layer')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="/products/ardamire/?lang=${lang}"><img src="/assets/portfolio-20261009/ardamire-console-redacted.png?sha256=adfbb9d12f1f5c1b4d47ee158a0dee209bbe08546ee8bfb536ef21d79c3b794b" alt="${t('공개된 Ardamire Console 화면','Published Ardamire Console screen')}" loading="lazy"></a><p class="as-source-note">${t('Auxtho의 지정 처리 경로를 대상으로 한 자체 시험 화면','First-party test screen from identified Auxtho processing paths')}</p></div></div></article><article class="as-defense-item"><h3 class="as-defense-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-whitecell-panel">Ardamire<span>WhiteCell</span><i aria-hidden="true">+</i></button></h3><div class="as-defense-panel" id="as-whitecell-panel" hidden><div class="as-defense-inner"><p class="as-row-headline">${t('위험 신호는, 결론이 아닙니다.','A warning is not a verdict.')}</p><p>${t('위험 신호와 조사 근거를 연결하도록 설계한 AI 방어 구조입니다. 관찰한 사실과 추정을 구분하고, 사람의 대응 판단을 중심에 둡니다.','An AI defence architecture designed to connect risk signals with evidence for investigation. It distinguishes observations from inferences and puts human response decisions at the centre.')}</p><a class="as-secondary" href="/whitecell/?lang=${lang}">${t('WhiteCell 알아보기','Explore WhiteCell')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a class="as-workflow-visual as-defense-visual" href="/whitecell/?lang=${lang}"><span class="as-visual-caption">${t('구조 개요','ARCHITECTURE OVERVIEW')}</span><span class="as-record-step"><small>01</small><b>${t('위험 신호 관찰','Observe warning signs')}</b></span><span class="as-record-step"><small>02</small><b>${t('사실과 추정 구분','Separate observations from inferences')}</b></span><span class="as-record-step"><small>03</small><b>${t('조사와 대응 준비','Prepare investigation and response')}</b></span></a><p class="as-source-note">${t('방어 구조 설계 · 검증 범위는 상세에서 확인','Defence architecture design · see the test scope in detail')}</p></div></div></article></div>
-    <div id="technology"><article class="as-product-row as-metdol-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-metdol-panel">Metdol<span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-metdol-panel" hidden><div class="as-row-copy"><p class="as-kicker">04 / ${t('컴퓨터를 연결하는 AI 작업','AI WORK ACROSS COMPUTERS')}</p><p class="as-row-headline">${t('컴퓨터는 여러 대. 지시는 한곳에서.','Multiple computers. One place to direct the work.')}</p><p>${t('지시는 한곳에서, 작업은 연결된 컴퓨터에서. 사용할 모델과 도구를 정해 일을 맡기고, 돌아온 결과와 실행 기록을 확인합니다.','Direct the work from one place. Run it on a connected computer with the models and tools you choose, then inspect the result and execution record.')}</p><a class="as-secondary" href="/products/metdol/?lang=${lang}">${t('Metdol 알아보기','Explore Metdol')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('핵심 실행은 터미널 기반 · 연결 시험 범위는 상세에서 확인','Core execution is terminal-based · see the connection test scope in detail')}</small></div><a class="as-row-visual" href="/products/metdol/?lang=${lang}"><img src="/assets/portfolio-20261009/metdol-phone.png?sha256=682fc33a3a82405e2858408306469b9bec91531a7a829b9007a4df1b47db8603" alt="${t('공개된 Metdol 모바일 화면','Published Metdol mobile screen')}" loading="lazy"></a></div></article>
-    <article class="as-product-row as-agentrunner-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-agentrunner-panel">Agent Runner<small class="as-research-badge">${t('연구 제품','RESEARCH PRODUCT')}</small><span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-agentrunner-panel" hidden><div class="as-row-copy"><p class="as-kicker">05 / ${t('AI 팀의 작업 공간','A WORKSPACE FOR AI TEAMS')}</p><p class="as-row-headline">${t('여러 AI의 작업을, 하나의 브리핑으로.','An AI team’s work. One briefing.')}</p><p>${t('AI에게 작업과 검토를 나눠 맡기고, 결과를 하나의 브리핑으로 모읍니다. 사람은 파일과 남은 쟁점을 확인해 다음 결정을 내립니다.','Assign work and reviews across an AI team, then bring the results into one briefing. People inspect the files and unresolved questions before deciding what happens next.')}</p><a class="as-secondary" href="/products/agent-runner/?lang=${lang}">${t('Agent Runner 알아보기','Explore Agent Runner')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('Mac 로컬 개발본에서 확인한 작업·검토 기록','Work and review records from a Mac local development build')}</small><div data-as-record-slot></div></div><a class="as-row-visual" href="/products/agent-runner/?lang=${lang}"><img src="/assets/portfolio-20261009/agent-runner-office.png?sha256=7a492606d9777507db1b861ca853cb980efd88a2deb141fda651bb765f775cda" alt="${t('Agent Runner 연구 제품의 공개된 오피스 화면','Published office view of the Agent Runner research product')}" loading="lazy"></a></div></article></div></div></section>
-    <section class="as-home as-proof" id="practice" aria-labelledby="as-proof-title"><div class="as-wrap as-proof-layout"><div><p class="as-kicker">04 / ${t('근거와 판단의 기록','EVIDENCE AND DECISIONS')}</p><h2 id="as-proof-title">${t('인용한 원문부터,<br> 승인한 파일까지','From the cited source<br> to the approved file')}</h2><p>${t('보고서의 문장과 인용한 원문을 나란히 확인하고, JSON과 PDF를 각각 승인해 저장한 자체 시험입니다.','A recorded Auxtho test: inspect a report statement beside its cited source, then separately approve and save the JSON and PDF files.')}</p><a class="as-secondary" href="/products/auxtho/?lang=${lang}#verification">${t('실제 화면과 검증 범위 보기','See the screens and test scope')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div><div class="as-video" id="walkthrough"><video controls playsinline preload="none" poster="${poster}" aria-label="${t('2026년 10월 7일 자체 합성시험 영상','Synthetic test recorded on 7 October 2026')}"><source src="${video}" type="video/mp4"></video><p class="as-source-note">${t('2026-10-07 가상 자료를 사용한 자체 시험 · 약 30초·무음. 저장된 파일을 검증한 사례이며, 외부 수신자에게 전달됐는지는 검증하지 않았습니다.','7 October 2026 · Auxtho-controlled test using synthetic data · about 30 seconds, silent. Verifies saved files; delivery to an external recipient was not tested.')}</p></div></div></section>
-    <div data-as-charter-slot></div><section class="as-home as-direction" id="auxtho-network" aria-labelledby="as-direction-title"><div class="as-wrap as-direction-inner"><div><p class="as-kicker">${t('장기 개발 방향','LONG-TERM DIRECTION')}</p><h2 id="as-direction-title">${t('조직을 건너도,<br> 문서의 이력이 이어지도록','Towards a shared document history across organisations')}</h2><p>${t('다른 기관의 Auxtho 사용자에게 문서를 보내면 보낸 판본과 수신 확인이 연결되도록 설계하고 있습니다. 수신자는 QR로 발급 기록을 찾아 받은 PDF가 그 판본과 일치하는지 대조할 수 있게 됩니다.','We are designing a handoff that connects the version sent through Auxtho with the recipient’s acknowledgement. A QR code would lead to the issuance record so the recipient could check the received PDF against the issued copy.')}</p><a href="${product('','auxtho-network')}">${t('은행 A에서 B·C로 이어지는 가상 사례 보기','Explore the fictional bank-to-bank example')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div><div class="as-branch-sketch" aria-hidden="true"><span>A</span><i><svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg><br><svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 3 10 10M3 13h10V3"/></svg></i><div><span>B <small>v2</small></span><span>C <small>v1</small></span></div></div></div></section>`;
+        return `<section class="as-home as-proof" id="practice" aria-label="${t('발행 파일 검증', 'Issued file verification')}"><details class="home-file-proof"><summary>${t('별도 사례 · 10월 7일 발행 파일 검증 보기', 'Separate case · Verify an issued file from 7 October')}</summary><div class="as-wrap as-proof-layout"><div><p class="as-kicker">${t('근거와 판단의 기록','EVIDENCE AND DECISIONS')}</p><h2 id="as-proof-title">${t('인용한 원문부터,<br> 승인한 파일까지','From the cited source<br> to the approved file')}</h2><p>${t('보고서의 문장과 인용한 원문을 나란히 확인하고, JSON과 PDF를 각각 승인해 저장한 자체 시험입니다.','In this recorded Auxtho test, reviewers inspect a report statement beside its cited source, then separately approve and save the JSON and PDF files.')}</p><a class="as-secondary" href="/products/auxtho/?lang=${lang}#verification">${t('실제 화면과 검증 범위 보기','See the screens and test scope')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div><div class="as-video" id="walkthrough"><video controls playsinline preload="none" poster="${poster}" aria-label="${t('2026년 10월 7일 자체 합성시험 영상','Synthetic test recorded on 7 October 2026')}"><source src="${video}" type="video/mp4"></video><p class="as-source-note">${t('2026-10-07 가상 자료를 사용한 자체 시험 · 약 30초·무음. 저장된 파일을 검증한 사례이며, 외부 수신자에게 전달됐는지는 검증하지 않았습니다.','7 October 2026 · Auxtho-controlled test using synthetic data · about 30 seconds, silent. Verifies saved files; delivery to an external recipient was not tested.')}</p></div></div></details></section>`;
+  }
+
+  function bindTrustFilm(root) {
+    const button = root.querySelector('[data-trust-film-play]');
+    const film = root.querySelector('#document-trust-film');
+    if (!button || !film) return;
+    const showPoster = () => { film.hidden = true; button.hidden = false; };
+    button.addEventListener('click', () => {
+      button.hidden = true;
+      film.hidden = false;
+      film.focus({preventScroll:true});
+      film.play().catch(() => film.focus({preventScroll:true}));
+    });
+    film.addEventListener('ended', () => {
+      const focused = document.activeElement === film;
+      showPoster();
+      if (focused) button.focus({preventScroll:true});
+    });
+    showPoster();
+  }
+
+  function documentHistory(ko) {
+    const t = (k, e) => ko ? k : e;
+    const lang = ko ? 'ko' : 'en';
+    return `<section class="as-home as-direction" id="auxtho-network" aria-labelledby="as-direction-title">
+      <div class="as-wrap as-direction-inner"><div>
+        <p class="as-kicker">${t('개발 중 · 금융기관 간 문서 신뢰 인프라','In development · Inter-organizational Document Trust Infrastructure')}</p>
+        <h2 id="as-direction-title">${t('조직 간 공유되는 문서 이력을 향하여','Towards a shared document history across organisations')}</h2>
+        <p>${t('A은행이 AI를 활용해 보고서를 작성할 때, 문서를 만든 목적과 각 판본을 작성·수정한 사람, 검토하고 발행을 승인한 사람까지 기록으로 잇는 기능을 개발하고 있습니다. B은행은 QR 코드나 검증 코드로 받은 파일이 A은행이 발행한 판본과 일치하는지 확인할 수 있게 됩니다.','Bank A could prepare an AI-assisted report and record why it was needed, who wrote or revised each version, and who reviewed and approved it for issue. Bank B could scan a QR code or enter a verification code to check its copy against the version Bank A issued.')}</p>
+        <p>${t('두 기관이 모두 Auxtho를 쓰면 누가 어느 판본을 보냈고 누가 수신을 확인했는지가 이어집니다. 권한이 있는 담당자는 문제가 생기기 전에도 문서가 누구를 거쳐 왔고 어느 기관이 마지막으로 수신을 확인했는지 살펴볼 수 있게 됩니다. 받은 문서를 검증하는 경험이 다음 기관의 참여로 이어지면, 은행·보험사·감독기관 간의 후속 전달도 같은 기록에 쌓여 문서가 쓰이는 동안 그 경로를 따라갈 수 있습니다.','If both institutions use Auxtho, each transfer would link the person who sent that version to the person who confirmed receipt. Before a decision is challenged, authorised staff could trace the document’s path to the last institution to acknowledge receipt. A document could introduce the next bank, insurer or regulator to Auxtho through verification. If they joined, their onward handoffs could extend that history over the life of the document.')}</p>
+        <a href="/products/auxtho/?lang=${lang}#auxtho-network">${t('은행 A에서 B·C로 이어지는 가상 사례 보기','Explore the fictional bank-to-bank example')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      </div>
+      <figure class="trust-motion">
+        <button type="button" class="trust-play" data-trust-film-play aria-controls="document-trust-film" hidden>
+          <img src="/assets/product-access/trust-network-poster.png?sha256=15c6e60cb17e60a1e739615255e826e62e798ad9fb472ef34fd39e7a6d4f18c0" width="1200" height="900" loading="lazy" alt="">
+          <span><b aria-hidden="true">▶</b> ${t('애니메이션 재생', 'Play animation')}</span>
+        </button>
+        <video id="document-trust-film" width="1200" height="900" controls playsinline muted preload="metadata" tabindex="0"
+          poster="/assets/product-access/trust-network-poster.png?sha256=15c6e60cb17e60a1e739615255e826e62e798ad9fb472ef34fd39e7a6d4f18c0"
+          aria-label="${t('가상 기관 간 문서 전달 과정. 24초 무음 애니메이션', 'Document handoffs between fictional institutions. Silent 24-second animation')}" aria-describedby="trust-motion-caption">
+          <source src="/assets/product-access/trust-network-loop.mp4?sha256=163633bed8a0aea35e738c297fc54cfac276dea8135ae6b70fab3f871e9be4ca" type="video/mp4">
+        </video>
+        <figcaption id="trust-motion-caption">
+          <strong>${t('가상 기관 간 전달 예시 · 24초', 'Illustrative handoffs · 24 seconds')}</strong>
+          ${t('B은행의 파일 대조와 수신 확인을 따로 보여줍니다. 마지막에는 보험사 D가 판본 2를, 감독기관 E가 판본 1을 수신 확인합니다.', 'Bank B checks the file and then acknowledges receipt. The paths end with insurer D acknowledging version 2 and regulator E acknowledging version 1.')}
+        </figcaption>
+      </figure>
+    </div></section>`;
+  }
+
+  function research(ko) {
+    const t = (k, e) => ko ? k : e;
+    const lang = ko ? 'ko' : 'en';
+    return `<section class="as-home as-connected" id="technology" aria-labelledby="home-research-title"><div class="as-wrap">
+      <div class="as-section-head"><h2 id="home-research-title">${t('기술·연구', 'Technology &amp; research')}</h2></div>
+      <article class="as-product-row as-metdol-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-metdol-panel">Metdol<span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-metdol-panel" hidden><div class="as-row-copy"><p class="as-kicker">${t('컴퓨터를 연결하는 AI 작업','AI WORK ACROSS COMPUTERS')}</p><p class="as-row-headline">${t('컴퓨터는 여러 대. 지시는 한곳에서.','Multiple computers. One place to direct the work.')}</p><p>${t('지시는 한곳에서, 작업은 연결된 컴퓨터에서. 사용할 모델과 도구를 정해 일을 맡기고, 돌아온 결과와 실행 기록을 확인합니다.','Direct the work from one place. Run it on a connected computer with the models and tools you choose, then inspect the result and execution record.')}</p><a class="as-secondary" href="/products/metdol/?lang=${lang}">${t('Metdol 알아보기','Explore Metdol')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('핵심 실행은 터미널 기반 · 연결 시험 범위는 상세에서 확인','Core execution is terminal-based · see the connection test scope in detail')}</small></div><a class="as-row-visual" href="/products/metdol/?lang=${lang}"><img src="/assets/portfolio-20261009/metdol-phone.png?sha256=682fc33a3a82405e2858408306469b9bec91531a7a829b9007a4df1b47db8603" alt="${t('공개된 Metdol 모바일 화면','Published Metdol mobile screen')}" loading="lazy"></a></div></article>
+      <article class="as-product-row as-agentrunner-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-agentrunner-panel">Agent Runner<small class="as-research-badge">${t('연구 제품','RESEARCH PRODUCT')}</small><span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-agentrunner-panel" hidden><div class="as-row-copy"><p class="as-kicker">${t('AI 팀의 작업 공간','A WORKSPACE FOR AI TEAMS')}</p><p class="as-row-headline">${t('여러 AI의 작업을, 하나의 브리핑으로.','An AI team’s work. One briefing.')}</p><p>${t('AI에게 작업과 검토를 나눠 맡기고, 결과를 하나의 브리핑으로 모읍니다. 사람은 파일과 남은 쟁점을 확인해 다음 결정을 내립니다.','Assign work and reviews across an AI team, then bring the results into one briefing. People inspect the files and unresolved questions before deciding what happens next.')}</p><a class="as-secondary" href="/products/agent-runner/?lang=${lang}">${t('Agent Runner 알아보기','Explore Agent Runner')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('Mac 로컬 개발본에서 확인한 작업·검토 기록','Work and review records from a Mac local development build')}</small><div data-as-record-slot></div></div><a class="as-row-visual" href="/products/agent-runner/?lang=${lang}"><img src="/assets/portfolio-20261009/agent-runner-office.png?sha256=7a492606d9777507db1b861ca853cb980efd88a2deb141fda651bb765f775cda" alt="${t('Agent Runner 연구 제품의 공개된 오피스 화면','Published office view of the Agent Runner research product')}" loading="lazy"></a></div></article>
+    </div></section>`;
+  }
+
+  function companyResources(ko) {
+    const lang = ko ? 'ko' : 'en';
+    return `<section class="home-resources" id="company-resources" aria-labelledby="home-resources-title">
+      <div class="as-wrap"><h2 id="home-resources-title">${ko ? '회사·자료' : 'Company &amp; resources'}</h2></div>
+      <div data-as-charter-slot></div>
+      <nav class="home-reading-links" aria-label="${ko ? '공개 자료' : 'Public resources'}">
+        <a href="/charter/defense/?lang=${lang}">${ko ? '방어 구조 헌장' : 'Defense architecture charter'} ↗</a>
+        <a href="/products/agent-runner/development-record-2026-10-18/?lang=${lang}">${ko ? 'Agent Runner 개발 기록' : 'Agent Runner development record'} ↗</a>
+      </nav>
+    </section>`;
+  }
+
+  function markup(ko) {
+    return reviewResources(ko) + safeguards(ko) + fileVerification(ko) + documentHistory(ko)
+      + productsMarkup(ko) + research(ko) + companyResources(ko);
   }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {markup, heroMarkup, detailStory, productTitle};
+    module.exports = {markup, heroMarkup, homeNavigation, detailStory, productTitle};
     return;
   }
   const main = document.querySelector('#main');
@@ -345,7 +500,44 @@
   const route = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
   if (main && route === '/products/auxtho') {
     const ko = document.documentElement.lang.startsWith('ko');
+    function foldRecords() {
+      const filmLabel = main.querySelector('#walkthrough .eyebrow');
+      if (filmLabel) filmLabel.textContent = ko ? '2026년 10월 7일 · JSON·PDF 승인 및 저장 시험' : '7 October 2026 · JSON and PDF approval and storage test';
+      const fold = (first, children, label, id) => {
+        if (!first || !children.length || document.getElementById(id)) return;
+        const details = document.createElement('details');
+        details.id = id;
+        details.className = 'gr-disclosure product-history';
+        const summary = document.createElement('summary');
+        summary.textContent = label;
+        first.before(details);
+        details.append(summary, ...children);
+      };
+      const archive = main.querySelector('#actual-evidence');
+      const gallery = archive?.querySelector('.workbench');
+      if (gallery) {
+        archive.querySelector(':scope > h2').textContent = ko ? '제품 검증 기록' : 'Product verification records';
+        const intro = archive.querySelector(':scope > .detail-intro');
+        intro.textContent = '';
+        const current = document.createElement('a');
+        current.href = '#current-ledger';
+        current.textContent = ko ? '저장판 2의 최신 S1 원장 화면 보기' : 'View the current S1 ledger screen for saved version 2';
+        intro.append(current);
+        fold(gallery,[gallery],ko ? '10월 7일 검증 기록 열기 · 근거(S2)·버전·JSON·PDF' : '7 October verification record · Evidence (S2), version, JSON and PDF','october-screens');
+      }
+      const scenario = main.querySelector('.av-compliance-view');
+      if (scenario) fold(scenario.firstElementChild,Array.from(scenario.children),
+        ko ? '금융 규제 검토 예시 열기 · 싱가포르 MAS' : 'Explore a regulatory review example · Singapore MAS','mas-workflow-example');
+      const openTarget = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        const details = target?.closest('details.product-history');
+        if (details) details.open = true;
+      };
+      openTarget();
+      window.addEventListener('hashchange',openTarget);
+    }
     const addStory = () => {
+      foldRecords();
       document.title = productTitle(ko);
       for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) {
         meta.content = document.title;
@@ -371,7 +563,9 @@
   const fragment = document.createRange().createContextualFragment(heroMarkup(ko) + markup(ko));
   main.replaceChildren(fragment, contact);
   main.classList.add('as-home-page');
-  bindScreenPicker(main, ko);
+  for (const nav of document.querySelectorAll('.desktop-nav, #mobile-menu')) nav.innerHTML = homeNavigation(ko);
+  bindReviewWalkthrough(main);
+  bindTrustFilm(main);
   const readingSlot=main.querySelector('[data-as-charter-slot]'),recordSlot=main.querySelector('[data-as-record-slot]');
   if(reading)readingSlot.replaceWith(reading);else readingSlot.remove();
   if(record)recordSlot.replaceWith(record);else recordSlot.remove();

@@ -149,6 +149,9 @@ test('public pages render with packaged styles and images without CSP or same-or
     // Exercise the real disclosure UI before checking its populated images.
     // A closed dialog is not a broken image and must not be scrolled blindly.
     if (item.path === '/products/auxtho/') {
+      const archive = page.locator('#october-screens');
+      await archive.locator(':scope > summary').click();
+      await expect(archive.locator('#evidence-panel img')).toBeVisible();
       await page.locator('[data-av-family="insurance"]').click();
       await page.locator('[data-ai-result-open]').click();
       await expect(page.locator('.ai-window')).toBeVisible();
@@ -163,6 +166,11 @@ test('public pages render with packaged styles and images without CSP or same-or
           || (portfolio && !portfolio.open && !element.hasAttribute('src'));
       });
       if (inactivePlaceholder) continue;
+      const step = await image.evaluate(el => el.closest('[data-review-frame][hidden]')?.dataset.reviewFrame);
+      if (step !== undefined) {
+        await page.locator('[data-review-step="' + step + '"]').click();
+        await expect(image).toBeVisible();
+      }
       const panelId = await image.evaluate(element => element.closest('.as-row-content,.as-defense-panel')?.id || null);
       if (panelId) {
         const toggle = page.locator(`[data-as-toggle][aria-controls="${panelId}"]`);
