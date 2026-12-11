@@ -78,6 +78,26 @@ for (const [suffix, family, lang, other] of [
   });
 }
 
+test('the previous homepage never renders while the new homepage script is loading', async ({ page }) => {
+  let releaseScript;
+  const scriptReady = new Promise(resolve => { releaseScript = resolve; });
+  await page.route(/\/assets\/auxtho-overview-20261026\/home\.[a-f0-9]+\.js$/, async route => {
+    await scriptReady;
+    await route.continue();
+  });
+  await page.goto(base + '/?lang=ko', { waitUntil: 'commit' });
+  try {
+    // The shared portfolio script sets the locale before the product homepage loads.
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+    await expect(page.locator('main .hero')).toHaveCount(0);
+    await expect(page.locator('#auxtho #pa-headline')).toBeVisible();
+  } finally {
+    releaseScript();
+  }
+  await expect(page.locator('#auxtho #pa-headline')).toContainText('금융 문서에');
+  await expect(page.locator('[data-research-record] a')).toHaveAttribute('href', /lang=ko/);
+});
+
 test('desktop disclosures can be closed by click, keyboard and Escape', async ({ page }) => {
   await page.setViewportSize({ width: 1360, height: 900 });
   await page.goto(base + '/?lang=en');

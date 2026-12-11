@@ -74,6 +74,8 @@ c.nav=security.nav;
 c.technologyIntro=security.technologyIntro;
 const id=location.pathname.split('/').filter(Boolean)[1];
 const current=products.find(p=>p.id===id);
+const firstSection=document.querySelector('#main').firstElementChild;
+const hasReviewHomepage=!current&&firstSection?.id==='auxtho'&&firstSection.classList.contains('wf-hero');
 function displayCopy(value){return String(value).replace(/[.,](?=\s*<br\s*\/?>)/gi,'').replace(/[.,](?=(?:\s|<[^>]+>)*$)/g,'');}
 function headingCopy(value){return String(value).replace(/\.(?=\s|<|$)/g,'');}
 const headingEsc=s=>headingCopy(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -95,9 +97,11 @@ document.querySelector('.skip-link').textContent=lang==='ko'?'본문으로 이�
 document.querySelector('.brand').href=url();
 if(lang==='ko'){document.querySelector('.brand').setAttribute('aria-label','Auxtho 회사 홈');document.querySelector('.desktop-nav').setAttribute('aria-label','주 메뉴');}
 
-const navHtml=c.nav.map((t,i)=>'<a href="'+url('',['#software','#security','#technology','#practice','#contact'][i])+'">'+esc(t)+'</a>').join('');
-document.querySelector('.desktop-nav').innerHTML=navHtml;
-document.querySelector('.mobile-menu').innerHTML=navHtml;
+if(!hasReviewHomepage){
+ const navHtml=c.nav.map((t,i)=>'<a href="'+url('',['#software','#security','#technology','#practice','#contact'][i])+'">'+esc(t)+'</a>').join('');
+ document.querySelector('.desktop-nav').innerHTML=navHtml;
+ document.querySelector('.mobile-menu').innerHTML=navHtml;
+}
 const langLink=document.querySelector('.language-link');
 langLink.href=location.pathname+'?lang='+other+location.hash;
 langLink.textContent=c.language;
@@ -308,7 +312,9 @@ dialog.querySelector('.dialog-close').textContent=c.close+' ×';dialog.querySele
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 }
-if(current)renderDetail(current);else renderHome();
+if(current)renderDetail(current);
+else if(hasReviewHomepage)document.querySelector('#main > #contact').outerHTML=contact();
+else renderHome();
 bindImageDialog();
 document.querySelector('.site-footer').id='company-footer';
 const footerLiteral=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
