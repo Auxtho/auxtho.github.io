@@ -21,8 +21,8 @@
     },
     {
       name: 'console-handoff-workspace.jpg', hash: 'a57da209b224b1f64ec7d6e2f87bf8d812ca6714023d4fbc34bf221140cfdbde', width: 1265, height: 712,
-      en: ['Handoff', 'August reconciliation · Version 2', 'The operator can see the recorded release approval for this version. Export stayed blocked because the final check could not reconstruct the source pack.', 'Read the case record'],
-      ko: ['검토자 인계', '8월 원장 대조 · 저장판 2', '운영자는 이 판본에 기록된 발행 승인을 확인할 수 있습니다. 최종 검사에서 원본 묶음을 재구성할 수 없어 파일 반출은 차단됐습니다.', '사례 기록 보기']
+      en: ['Handoff', 'August reconciliation · Version 2', 'Release approval was recorded for this version. Export was blocked because the system could not reconstruct the source documents needed for the final check.', 'Read the case record'],
+      ko: ['검토자 인계', '8월 원장 대조 · 저장판 2', '이 판본의 발행 승인이 기록됐습니다. 최종 확인에 필요한 원본 자료를 다시 구성할 수 없어 파일 반출이 차단됐습니다.', '사례 기록 보기']
     }
   ];
 
@@ -83,7 +83,7 @@
     }).join('');
     return `<section id="august-review" class="wf-case" aria-labelledby="wf-case-title"><div class="wf-case-inner">
       <p class="wf-eyebrow">${t('저장된 사례 · 합성 금융 문서', 'Saved case · Synthetic financial documents')}</p>
-      <h2 id="wf-case-title">${t('8월 원장과 요약표는 일치할까요?', 'Do the August ledger and summary agree?')}</h2>
+      <h2 id="wf-case-title">${t('8월 원장 합계와 요약표 합계가 일치하나요?', 'Does the August ledger total match the summary total?')}</h2>
       <div class="wf-viewer" data-review-walkthrough>
         <nav class="wf-tabs" aria-label="${t('저장된 검토의 업무 단계', 'Steps in the saved review')}">${tabs}</nav>
         <div class="wf-frames" aria-live="polite">${frames}</div>
@@ -259,7 +259,7 @@
       ${usageFilm(ko)}
       <section class="gr-film" aria-labelledby="gr-handoff-title">
         <p class="gr-meta">Reviewer Handoff · ${t('Auxtho 내부 운영 Console', 'Auxtho internal operator Console')}</p><h3 id="gr-handoff-title">${t('이 판본을 지금 내보낼 수 있을까요?', 'Can this version be exported?')}</h3>
-        <p>${t('이 판본에는 발행 승인 기록이 있습니다. 기록의 무결성과 근거·정책의 일치도 확인됐습니다. 최종 반출 검사에 필요한 근거 묶음의 재구성 결과를 확인할 수 없어 이 판본의 반출은 차단됐습니다.', 'The handoff shows a recorded release approval for this version. The record passed its integrity check, and the evidence and policy matched. Export stayed locked because the evidence reconstruction required for the final check was unavailable.')}</p>
+        <p>${t('이 판본의 발행 승인이 기록됐습니다. 최종 확인에 필요한 원본 자료를 다시 구성할 수 없어 파일 반출이 차단됐습니다. 기록의 무결성과 근거·정책의 일치도 확인됐습니다.', 'Release approval was recorded for this version. Export was blocked because the system could not reconstruct the source documents needed for the final check. The record passed its integrity check, and the evidence and policy matched.')}</p>
         ${reviewImage('handoff',t('같은 판본의 검토 기록과 반출 차단 사유', 'Reviewer handoff with the recorded decision and the reason export remains blocked'),t('영상에 등장하는 저장판 2의 운영 Console 화면입니다.', 'The hosted Console for saved version 2 shown in the film.'),ko)}
       </section>
       ${operationsEvidence(ko)}

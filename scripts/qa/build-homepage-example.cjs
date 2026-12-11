@@ -56,8 +56,8 @@ function selectedTranslations() {
   const keys = [
     'chat.enterprise_title', 'chat.mode_selector', 'chat.tier_express', 'chat.tier_standard', 'chat.tier_ultra',
     'chat.risk_officer', 'chat.risk_officer_off', 'chat.risk_toggle_title', 'chat.send_message', 'chat.input_label',
-    'chat.placeholder_express', 'chat.new_packet_nudge', 'chat.start_new_packet',
-    'governed_header.plane', 'governed_header.customer_review', 'governed_header.status', 'governed_header.workflow',
+    'chat.placeholder_express',
+    'governed_header.customer_review', 'governed_header.status', 'governed_header.workflow',
   ];
   return Object.fromEntries(['en', 'ko'].map(lang => {
     const source = JSON.parse(fs.readFileSync(path.join(app, 'src/locales', lang + '.json'), 'utf8'));
