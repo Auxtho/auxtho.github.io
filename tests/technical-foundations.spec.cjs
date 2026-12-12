@@ -852,8 +852,12 @@ test('company portfolio and all five product pages are bilingual, indexable and 
 test('full menu restores the same reading position on Back and clears it after explicit close', async ({ page }) => {
   await page.emulateMedia({ reducedMotion:'reduce' });
   for(const width of [1440,390]) for(const lang of ['en','ko']) {
+    // Set the next viewport on a fresh document. Resizing the previous product
+    // page can otherwise start a lazy image load just as the next visit begins.
+    await page.goto('about:blank');
     await page.setViewportSize({width,height:844});
     await openWithoutRuntimeErrors(page,'/products/auxtho/?lang='+lang+'#top');
+    await page.waitForLoadState('networkidle');
     await page.evaluate(()=>history.replaceState({unrelatedState:'keep'},''));
     const historyLength=await page.evaluate(()=>history.length);
     const trigger=page.locator('.am-menu-trigger'), menu=page.locator('dialog.am-menu');
@@ -878,14 +882,18 @@ test('full menu restores the same reading position on Back and clears it after e
     await expect.poll(async()=>Math.abs(await menu.evaluate(e=>e.scrollTop)-before)).toBeLessThanOrEqual(2);
     expect(await page.evaluate(()=>history.state.unrelatedState)).toBe('keep');
     await expect(record).toBeFocused();
+    await page.waitForLoadState('networkidle');
     await page.keyboard.press('Escape');
     await expect(menu).not.toBeVisible();
     await expect(trigger).toBeFocused();
     await record.evaluate(e=>location.assign(e.href));
     await expect(page).toHaveURL(/development-record-2026-10-18/);
-    await page.goBack();
+    await page.goBack({waitUntil:'networkidle'});
     await expect(trigger).toHaveAttribute('aria-expanded','false');
     await expect(menu).not.toBeVisible();
+    const overview = page.locator('.gr-overviewQueue img');
+    await overview.scrollIntoViewIfNeeded();
+    await expect.poll(()=>overview.evaluate(el=>el.complete && el.naturalWidth>0)).toBe(true);
   }
 });
 
