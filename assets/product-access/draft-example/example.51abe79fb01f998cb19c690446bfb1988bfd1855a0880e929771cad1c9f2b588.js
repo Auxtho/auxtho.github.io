@@ -2,453 +2,19 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 24:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-
-
-function checkDCE() {
-  /* global __REACT_DEVTOOLS_GLOBAL_HOOK__ */
-  if (
-    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === 'undefined' ||
-    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== 'function'
-  ) {
-    return;
-  }
-  if (false) {}
-  try {
-    // Verify that the code above has been dead code eliminated (DCE'd).
-    __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(checkDCE);
-  } catch (err) {
-    // DevTools shouldn't crash React, no matter what.
-    // We should still report in case we break this code.
-    console.error(err);
-  }
-}
-
-if (true) {
-  // DCE check should happen before ReactDOM bundle executes so that
-  // DevTools can report bad minification during injection.
-  checkDCE();
-  module.exports = __webpack_require__(213);
-} else {}
-
-
-/***/ }),
-
-/***/ 46:
+/***/ 273:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(231);
+  module.exports = __webpack_require__(873);
 } else {}
 
 
 /***/ }),
 
-/***/ 92:
-/***/ ((__unused_webpack_module, exports) => {
-
-/**
- * @license React
- * react-jsx-runtime.production.js
- *
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-
-var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"),
-  REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
-function jsxProd(type, config, maybeKey) {
-  var key = null;
-  void 0 !== maybeKey && (key = "" + maybeKey);
-  void 0 !== config.key && (key = "" + config.key);
-  if ("key" in config) {
-    maybeKey = {};
-    for (var propName in config)
-      "key" !== propName && (maybeKey[propName] = config[propName]);
-  } else maybeKey = config;
-  config = maybeKey.ref;
-  return {
-    $$typeof: REACT_ELEMENT_TYPE,
-    type: type,
-    key: key,
-    ref: void 0 !== config ? config : null,
-    props: maybeKey
-  };
-}
-exports.Fragment = REACT_FRAGMENT_TYPE;
-exports.jsx = jsxProd;
-exports.jsxs = jsxProd;
-
-
-/***/ }),
-
-/***/ 94:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-
-
-if (true) {
-  module.exports = __webpack_require__(92);
-} else {}
-
-
-/***/ }),
-
-/***/ 207:
-/***/ ((__unused_webpack_module, exports) => {
-
-/**
- * @license React
- * scheduler.production.js
- *
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-
-function push(heap, node) {
-  var index = heap.length;
-  heap.push(node);
-  a: for (; 0 < index; ) {
-    var parentIndex = (index - 1) >>> 1,
-      parent = heap[parentIndex];
-    if (0 < compare(parent, node))
-      (heap[parentIndex] = node), (heap[index] = parent), (index = parentIndex);
-    else break a;
-  }
-}
-function peek(heap) {
-  return 0 === heap.length ? null : heap[0];
-}
-function pop(heap) {
-  if (0 === heap.length) return null;
-  var first = heap[0],
-    last = heap.pop();
-  if (last !== first) {
-    heap[0] = last;
-    a: for (
-      var index = 0, length = heap.length, halfLength = length >>> 1;
-      index < halfLength;
-
-    ) {
-      var leftIndex = 2 * (index + 1) - 1,
-        left = heap[leftIndex],
-        rightIndex = leftIndex + 1,
-        right = heap[rightIndex];
-      if (0 > compare(left, last))
-        rightIndex < length && 0 > compare(right, left)
-          ? ((heap[index] = right),
-            (heap[rightIndex] = last),
-            (index = rightIndex))
-          : ((heap[index] = left),
-            (heap[leftIndex] = last),
-            (index = leftIndex));
-      else if (rightIndex < length && 0 > compare(right, last))
-        (heap[index] = right), (heap[rightIndex] = last), (index = rightIndex);
-      else break a;
-    }
-  }
-  return first;
-}
-function compare(a, b) {
-  var diff = a.sortIndex - b.sortIndex;
-  return 0 !== diff ? diff : a.id - b.id;
-}
-exports.unstable_now = void 0;
-if ("object" === typeof performance && "function" === typeof performance.now) {
-  var localPerformance = performance;
-  exports.unstable_now = function () {
-    return localPerformance.now();
-  };
-} else {
-  var localDate = Date,
-    initialTime = localDate.now();
-  exports.unstable_now = function () {
-    return localDate.now() - initialTime;
-  };
-}
-var taskQueue = [],
-  timerQueue = [],
-  taskIdCounter = 1,
-  currentTask = null,
-  currentPriorityLevel = 3,
-  isPerformingWork = !1,
-  isHostCallbackScheduled = !1,
-  isHostTimeoutScheduled = !1,
-  needsPaint = !1,
-  localSetTimeout = "function" === typeof setTimeout ? setTimeout : null,
-  localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null,
-  localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
-function advanceTimers(currentTime) {
-  for (var timer = peek(timerQueue); null !== timer; ) {
-    if (null === timer.callback) pop(timerQueue);
-    else if (timer.startTime <= currentTime)
-      pop(timerQueue),
-        (timer.sortIndex = timer.expirationTime),
-        push(taskQueue, timer);
-    else break;
-    timer = peek(timerQueue);
-  }
-}
-function handleTimeout(currentTime) {
-  isHostTimeoutScheduled = !1;
-  advanceTimers(currentTime);
-  if (!isHostCallbackScheduled)
-    if (null !== peek(taskQueue))
-      (isHostCallbackScheduled = !0),
-        isMessageLoopRunning ||
-          ((isMessageLoopRunning = !0), schedulePerformWorkUntilDeadline());
-    else {
-      var firstTimer = peek(timerQueue);
-      null !== firstTimer &&
-        requestHostTimeout(handleTimeout, firstTimer.startTime - currentTime);
-    }
-}
-var isMessageLoopRunning = !1,
-  taskTimeoutID = -1,
-  frameInterval = 5,
-  startTime = -1;
-function shouldYieldToHost() {
-  return needsPaint
-    ? !0
-    : exports.unstable_now() - startTime < frameInterval
-      ? !1
-      : !0;
-}
-function performWorkUntilDeadline() {
-  needsPaint = !1;
-  if (isMessageLoopRunning) {
-    var currentTime = exports.unstable_now();
-    startTime = currentTime;
-    var hasMoreWork = !0;
-    try {
-      a: {
-        isHostCallbackScheduled = !1;
-        isHostTimeoutScheduled &&
-          ((isHostTimeoutScheduled = !1),
-          localClearTimeout(taskTimeoutID),
-          (taskTimeoutID = -1));
-        isPerformingWork = !0;
-        var previousPriorityLevel = currentPriorityLevel;
-        try {
-          b: {
-            advanceTimers(currentTime);
-            for (
-              currentTask = peek(taskQueue);
-              null !== currentTask &&
-              !(
-                currentTask.expirationTime > currentTime && shouldYieldToHost()
-              );
-
-            ) {
-              var callback = currentTask.callback;
-              if ("function" === typeof callback) {
-                currentTask.callback = null;
-                currentPriorityLevel = currentTask.priorityLevel;
-                var continuationCallback = callback(
-                  currentTask.expirationTime <= currentTime
-                );
-                currentTime = exports.unstable_now();
-                if ("function" === typeof continuationCallback) {
-                  currentTask.callback = continuationCallback;
-                  advanceTimers(currentTime);
-                  hasMoreWork = !0;
-                  break b;
-                }
-                currentTask === peek(taskQueue) && pop(taskQueue);
-                advanceTimers(currentTime);
-              } else pop(taskQueue);
-              currentTask = peek(taskQueue);
-            }
-            if (null !== currentTask) hasMoreWork = !0;
-            else {
-              var firstTimer = peek(timerQueue);
-              null !== firstTimer &&
-                requestHostTimeout(
-                  handleTimeout,
-                  firstTimer.startTime - currentTime
-                );
-              hasMoreWork = !1;
-            }
-          }
-          break a;
-        } finally {
-          (currentTask = null),
-            (currentPriorityLevel = previousPriorityLevel),
-            (isPerformingWork = !1);
-        }
-        hasMoreWork = void 0;
-      }
-    } finally {
-      hasMoreWork
-        ? schedulePerformWorkUntilDeadline()
-        : (isMessageLoopRunning = !1);
-    }
-  }
-}
-var schedulePerformWorkUntilDeadline;
-if ("function" === typeof localSetImmediate)
-  schedulePerformWorkUntilDeadline = function () {
-    localSetImmediate(performWorkUntilDeadline);
-  };
-else if ("undefined" !== typeof MessageChannel) {
-  var channel = new MessageChannel(),
-    port = channel.port2;
-  channel.port1.onmessage = performWorkUntilDeadline;
-  schedulePerformWorkUntilDeadline = function () {
-    port.postMessage(null);
-  };
-} else
-  schedulePerformWorkUntilDeadline = function () {
-    localSetTimeout(performWorkUntilDeadline, 0);
-  };
-function requestHostTimeout(callback, ms) {
-  taskTimeoutID = localSetTimeout(function () {
-    callback(exports.unstable_now());
-  }, ms);
-}
-exports.unstable_IdlePriority = 5;
-exports.unstable_ImmediatePriority = 1;
-exports.unstable_LowPriority = 4;
-exports.unstable_NormalPriority = 3;
-exports.unstable_Profiling = null;
-exports.unstable_UserBlockingPriority = 2;
-exports.unstable_cancelCallback = function (task) {
-  task.callback = null;
-};
-exports.unstable_forceFrameRate = function (fps) {
-  0 > fps || 125 < fps
-    ? console.error(
-        "forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"
-      )
-    : (frameInterval = 0 < fps ? Math.floor(1e3 / fps) : 5);
-};
-exports.unstable_getCurrentPriorityLevel = function () {
-  return currentPriorityLevel;
-};
-exports.unstable_next = function (eventHandler) {
-  switch (currentPriorityLevel) {
-    case 1:
-    case 2:
-    case 3:
-      var priorityLevel = 3;
-      break;
-    default:
-      priorityLevel = currentPriorityLevel;
-  }
-  var previousPriorityLevel = currentPriorityLevel;
-  currentPriorityLevel = priorityLevel;
-  try {
-    return eventHandler();
-  } finally {
-    currentPriorityLevel = previousPriorityLevel;
-  }
-};
-exports.unstable_requestPaint = function () {
-  needsPaint = !0;
-};
-exports.unstable_runWithPriority = function (priorityLevel, eventHandler) {
-  switch (priorityLevel) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-      break;
-    default:
-      priorityLevel = 3;
-  }
-  var previousPriorityLevel = currentPriorityLevel;
-  currentPriorityLevel = priorityLevel;
-  try {
-    return eventHandler();
-  } finally {
-    currentPriorityLevel = previousPriorityLevel;
-  }
-};
-exports.unstable_scheduleCallback = function (
-  priorityLevel,
-  callback,
-  options
-) {
-  var currentTime = exports.unstable_now();
-  "object" === typeof options && null !== options
-    ? ((options = options.delay),
-      (options =
-        "number" === typeof options && 0 < options
-          ? currentTime + options
-          : currentTime))
-    : (options = currentTime);
-  switch (priorityLevel) {
-    case 1:
-      var timeout = -1;
-      break;
-    case 2:
-      timeout = 250;
-      break;
-    case 5:
-      timeout = 1073741823;
-      break;
-    case 4:
-      timeout = 1e4;
-      break;
-    default:
-      timeout = 5e3;
-  }
-  timeout = options + timeout;
-  priorityLevel = {
-    id: taskIdCounter++,
-    callback: callback,
-    priorityLevel: priorityLevel,
-    startTime: options,
-    expirationTime: timeout,
-    sortIndex: -1
-  };
-  options > currentTime
-    ? ((priorityLevel.sortIndex = options),
-      push(timerQueue, priorityLevel),
-      null === peek(taskQueue) &&
-        priorityLevel === peek(timerQueue) &&
-        (isHostTimeoutScheduled
-          ? (localClearTimeout(taskTimeoutID), (taskTimeoutID = -1))
-          : (isHostTimeoutScheduled = !0),
-        requestHostTimeout(handleTimeout, options - currentTime)))
-    : ((priorityLevel.sortIndex = timeout),
-      push(taskQueue, priorityLevel),
-      isHostCallbackScheduled ||
-        isPerformingWork ||
-        ((isHostCallbackScheduled = !0),
-        isMessageLoopRunning ||
-          ((isMessageLoopRunning = !0), schedulePerformWorkUntilDeadline())));
-  return priorityLevel;
-};
-exports.unstable_shouldYield = shouldYieldToHost;
-exports.unstable_wrapCallback = function (callback) {
-  var parentPriorityLevel = currentPriorityLevel;
-  return function () {
-    var previousPriorityLevel = currentPriorityLevel;
-    currentPriorityLevel = parentPriorityLevel;
-    try {
-      return callback.apply(this, arguments);
-    } finally {
-      currentPriorityLevel = previousPriorityLevel;
-    }
-  };
-};
-
-
-/***/ }),
-
-/***/ 213:
+/***/ 290:
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 var __webpack_unused_export__;
@@ -466,9 +32,9 @@ var __webpack_unused_export__;
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
 
-var Scheduler = __webpack_require__(964),
-  React = __webpack_require__(46),
-  ReactDOM = __webpack_require__(775);
+var Scheduler = __webpack_require__(355),
+  React = __webpack_require__(501),
+  ReactDOM = __webpack_require__(500);
 function formatProdErrorMessage(code) {
   var url = "https://react.dev/errors/" + code;
   if (1 < arguments.length) {
@@ -16505,7 +16071,19 @@ __webpack_unused_export__ = "19.2.3";
 
 /***/ }),
 
-/***/ 231:
+/***/ 355:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+
+if (true) {
+  module.exports = __webpack_require__(674);
+} else {}
+
+
+/***/ }),
+
+/***/ 418:
 /***/ ((__unused_webpack_module, exports) => {
 
 /**
@@ -17054,7 +16632,87 @@ exports.version = "19.2.3";
 
 /***/ }),
 
-/***/ 519:
+/***/ 477:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+
+function checkDCE() {
+  /* global __REACT_DEVTOOLS_GLOBAL_HOOK__ */
+  if (
+    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === 'undefined' ||
+    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== 'function'
+  ) {
+    return;
+  }
+  if (false) {}
+  try {
+    // Verify that the code above has been dead code eliminated (DCE'd).
+    __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(checkDCE);
+  } catch (err) {
+    // DevTools shouldn't crash React, no matter what.
+    // We should still report in case we break this code.
+    console.error(err);
+  }
+}
+
+if (true) {
+  // DCE check should happen before ReactDOM bundle executes so that
+  // DevTools can report bad minification during injection.
+  checkDCE();
+  module.exports = __webpack_require__(290);
+} else {}
+
+
+/***/ }),
+
+/***/ 500:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+
+function checkDCE() {
+  /* global __REACT_DEVTOOLS_GLOBAL_HOOK__ */
+  if (
+    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === 'undefined' ||
+    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== 'function'
+  ) {
+    return;
+  }
+  if (false) {}
+  try {
+    // Verify that the code above has been dead code eliminated (DCE'd).
+    __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(checkDCE);
+  } catch (err) {
+    // DevTools shouldn't crash React, no matter what.
+    // We should still report in case we break this code.
+    console.error(err);
+  }
+}
+
+if (true) {
+  // DCE check should happen before ReactDOM bundle executes so that
+  // DevTools can report bad minification during injection.
+  checkDCE();
+  module.exports = __webpack_require__(618);
+} else {}
+
+
+/***/ }),
+
+/***/ 501:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+
+if (true) {
+  module.exports = __webpack_require__(418);
+} else {}
+
+
+/***/ }),
+
+/***/ 618:
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 /**
@@ -17068,7 +16726,7 @@ exports.version = "19.2.3";
  */
 
 
-var React = __webpack_require__(46);
+var React = __webpack_require__(501);
 function formatProdErrorMessage(code) {
   var url = "https://react.dev/errors/" + code;
   if (1 < arguments.length) {
@@ -17271,48 +16929,390 @@ exports.version = "19.2.3";
 
 /***/ }),
 
-/***/ 775:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 674:
+/***/ ((__unused_webpack_module, exports) => {
+
+/**
+ * @license React
+ * scheduler.production.js
+ *
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
 
 
-
-function checkDCE() {
-  /* global __REACT_DEVTOOLS_GLOBAL_HOOK__ */
-  if (
-    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === 'undefined' ||
-    typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== 'function'
-  ) {
-    return;
-  }
-  if (false) {}
-  try {
-    // Verify that the code above has been dead code eliminated (DCE'd).
-    __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(checkDCE);
-  } catch (err) {
-    // DevTools shouldn't crash React, no matter what.
-    // We should still report in case we break this code.
-    console.error(err);
+function push(heap, node) {
+  var index = heap.length;
+  heap.push(node);
+  a: for (; 0 < index; ) {
+    var parentIndex = (index - 1) >>> 1,
+      parent = heap[parentIndex];
+    if (0 < compare(parent, node))
+      (heap[parentIndex] = node), (heap[index] = parent), (index = parentIndex);
+    else break a;
   }
 }
+function peek(heap) {
+  return 0 === heap.length ? null : heap[0];
+}
+function pop(heap) {
+  if (0 === heap.length) return null;
+  var first = heap[0],
+    last = heap.pop();
+  if (last !== first) {
+    heap[0] = last;
+    a: for (
+      var index = 0, length = heap.length, halfLength = length >>> 1;
+      index < halfLength;
 
-if (true) {
-  // DCE check should happen before ReactDOM bundle executes so that
-  // DevTools can report bad minification during injection.
-  checkDCE();
-  module.exports = __webpack_require__(519);
-} else {}
+    ) {
+      var leftIndex = 2 * (index + 1) - 1,
+        left = heap[leftIndex],
+        rightIndex = leftIndex + 1,
+        right = heap[rightIndex];
+      if (0 > compare(left, last))
+        rightIndex < length && 0 > compare(right, left)
+          ? ((heap[index] = right),
+            (heap[rightIndex] = last),
+            (index = rightIndex))
+          : ((heap[index] = left),
+            (heap[leftIndex] = last),
+            (index = leftIndex));
+      else if (rightIndex < length && 0 > compare(right, last))
+        (heap[index] = right), (heap[rightIndex] = last), (index = rightIndex);
+      else break a;
+    }
+  }
+  return first;
+}
+function compare(a, b) {
+  var diff = a.sortIndex - b.sortIndex;
+  return 0 !== diff ? diff : a.id - b.id;
+}
+exports.unstable_now = void 0;
+if ("object" === typeof performance && "function" === typeof performance.now) {
+  var localPerformance = performance;
+  exports.unstable_now = function () {
+    return localPerformance.now();
+  };
+} else {
+  var localDate = Date,
+    initialTime = localDate.now();
+  exports.unstable_now = function () {
+    return localDate.now() - initialTime;
+  };
+}
+var taskQueue = [],
+  timerQueue = [],
+  taskIdCounter = 1,
+  currentTask = null,
+  currentPriorityLevel = 3,
+  isPerformingWork = !1,
+  isHostCallbackScheduled = !1,
+  isHostTimeoutScheduled = !1,
+  needsPaint = !1,
+  localSetTimeout = "function" === typeof setTimeout ? setTimeout : null,
+  localClearTimeout = "function" === typeof clearTimeout ? clearTimeout : null,
+  localSetImmediate = "undefined" !== typeof setImmediate ? setImmediate : null;
+function advanceTimers(currentTime) {
+  for (var timer = peek(timerQueue); null !== timer; ) {
+    if (null === timer.callback) pop(timerQueue);
+    else if (timer.startTime <= currentTime)
+      pop(timerQueue),
+        (timer.sortIndex = timer.expirationTime),
+        push(taskQueue, timer);
+    else break;
+    timer = peek(timerQueue);
+  }
+}
+function handleTimeout(currentTime) {
+  isHostTimeoutScheduled = !1;
+  advanceTimers(currentTime);
+  if (!isHostCallbackScheduled)
+    if (null !== peek(taskQueue))
+      (isHostCallbackScheduled = !0),
+        isMessageLoopRunning ||
+          ((isMessageLoopRunning = !0), schedulePerformWorkUntilDeadline());
+    else {
+      var firstTimer = peek(timerQueue);
+      null !== firstTimer &&
+        requestHostTimeout(handleTimeout, firstTimer.startTime - currentTime);
+    }
+}
+var isMessageLoopRunning = !1,
+  taskTimeoutID = -1,
+  frameInterval = 5,
+  startTime = -1;
+function shouldYieldToHost() {
+  return needsPaint
+    ? !0
+    : exports.unstable_now() - startTime < frameInterval
+      ? !1
+      : !0;
+}
+function performWorkUntilDeadline() {
+  needsPaint = !1;
+  if (isMessageLoopRunning) {
+    var currentTime = exports.unstable_now();
+    startTime = currentTime;
+    var hasMoreWork = !0;
+    try {
+      a: {
+        isHostCallbackScheduled = !1;
+        isHostTimeoutScheduled &&
+          ((isHostTimeoutScheduled = !1),
+          localClearTimeout(taskTimeoutID),
+          (taskTimeoutID = -1));
+        isPerformingWork = !0;
+        var previousPriorityLevel = currentPriorityLevel;
+        try {
+          b: {
+            advanceTimers(currentTime);
+            for (
+              currentTask = peek(taskQueue);
+              null !== currentTask &&
+              !(
+                currentTask.expirationTime > currentTime && shouldYieldToHost()
+              );
+
+            ) {
+              var callback = currentTask.callback;
+              if ("function" === typeof callback) {
+                currentTask.callback = null;
+                currentPriorityLevel = currentTask.priorityLevel;
+                var continuationCallback = callback(
+                  currentTask.expirationTime <= currentTime
+                );
+                currentTime = exports.unstable_now();
+                if ("function" === typeof continuationCallback) {
+                  currentTask.callback = continuationCallback;
+                  advanceTimers(currentTime);
+                  hasMoreWork = !0;
+                  break b;
+                }
+                currentTask === peek(taskQueue) && pop(taskQueue);
+                advanceTimers(currentTime);
+              } else pop(taskQueue);
+              currentTask = peek(taskQueue);
+            }
+            if (null !== currentTask) hasMoreWork = !0;
+            else {
+              var firstTimer = peek(timerQueue);
+              null !== firstTimer &&
+                requestHostTimeout(
+                  handleTimeout,
+                  firstTimer.startTime - currentTime
+                );
+              hasMoreWork = !1;
+            }
+          }
+          break a;
+        } finally {
+          (currentTask = null),
+            (currentPriorityLevel = previousPriorityLevel),
+            (isPerformingWork = !1);
+        }
+        hasMoreWork = void 0;
+      }
+    } finally {
+      hasMoreWork
+        ? schedulePerformWorkUntilDeadline()
+        : (isMessageLoopRunning = !1);
+    }
+  }
+}
+var schedulePerformWorkUntilDeadline;
+if ("function" === typeof localSetImmediate)
+  schedulePerformWorkUntilDeadline = function () {
+    localSetImmediate(performWorkUntilDeadline);
+  };
+else if ("undefined" !== typeof MessageChannel) {
+  var channel = new MessageChannel(),
+    port = channel.port2;
+  channel.port1.onmessage = performWorkUntilDeadline;
+  schedulePerformWorkUntilDeadline = function () {
+    port.postMessage(null);
+  };
+} else
+  schedulePerformWorkUntilDeadline = function () {
+    localSetTimeout(performWorkUntilDeadline, 0);
+  };
+function requestHostTimeout(callback, ms) {
+  taskTimeoutID = localSetTimeout(function () {
+    callback(exports.unstable_now());
+  }, ms);
+}
+exports.unstable_IdlePriority = 5;
+exports.unstable_ImmediatePriority = 1;
+exports.unstable_LowPriority = 4;
+exports.unstable_NormalPriority = 3;
+exports.unstable_Profiling = null;
+exports.unstable_UserBlockingPriority = 2;
+exports.unstable_cancelCallback = function (task) {
+  task.callback = null;
+};
+exports.unstable_forceFrameRate = function (fps) {
+  0 > fps || 125 < fps
+    ? console.error(
+        "forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"
+      )
+    : (frameInterval = 0 < fps ? Math.floor(1e3 / fps) : 5);
+};
+exports.unstable_getCurrentPriorityLevel = function () {
+  return currentPriorityLevel;
+};
+exports.unstable_next = function (eventHandler) {
+  switch (currentPriorityLevel) {
+    case 1:
+    case 2:
+    case 3:
+      var priorityLevel = 3;
+      break;
+    default:
+      priorityLevel = currentPriorityLevel;
+  }
+  var previousPriorityLevel = currentPriorityLevel;
+  currentPriorityLevel = priorityLevel;
+  try {
+    return eventHandler();
+  } finally {
+    currentPriorityLevel = previousPriorityLevel;
+  }
+};
+exports.unstable_requestPaint = function () {
+  needsPaint = !0;
+};
+exports.unstable_runWithPriority = function (priorityLevel, eventHandler) {
+  switch (priorityLevel) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+      break;
+    default:
+      priorityLevel = 3;
+  }
+  var previousPriorityLevel = currentPriorityLevel;
+  currentPriorityLevel = priorityLevel;
+  try {
+    return eventHandler();
+  } finally {
+    currentPriorityLevel = previousPriorityLevel;
+  }
+};
+exports.unstable_scheduleCallback = function (
+  priorityLevel,
+  callback,
+  options
+) {
+  var currentTime = exports.unstable_now();
+  "object" === typeof options && null !== options
+    ? ((options = options.delay),
+      (options =
+        "number" === typeof options && 0 < options
+          ? currentTime + options
+          : currentTime))
+    : (options = currentTime);
+  switch (priorityLevel) {
+    case 1:
+      var timeout = -1;
+      break;
+    case 2:
+      timeout = 250;
+      break;
+    case 5:
+      timeout = 1073741823;
+      break;
+    case 4:
+      timeout = 1e4;
+      break;
+    default:
+      timeout = 5e3;
+  }
+  timeout = options + timeout;
+  priorityLevel = {
+    id: taskIdCounter++,
+    callback: callback,
+    priorityLevel: priorityLevel,
+    startTime: options,
+    expirationTime: timeout,
+    sortIndex: -1
+  };
+  options > currentTime
+    ? ((priorityLevel.sortIndex = options),
+      push(timerQueue, priorityLevel),
+      null === peek(taskQueue) &&
+        priorityLevel === peek(timerQueue) &&
+        (isHostTimeoutScheduled
+          ? (localClearTimeout(taskTimeoutID), (taskTimeoutID = -1))
+          : (isHostTimeoutScheduled = !0),
+        requestHostTimeout(handleTimeout, options - currentTime)))
+    : ((priorityLevel.sortIndex = timeout),
+      push(taskQueue, priorityLevel),
+      isHostCallbackScheduled ||
+        isPerformingWork ||
+        ((isHostCallbackScheduled = !0),
+        isMessageLoopRunning ||
+          ((isMessageLoopRunning = !0), schedulePerformWorkUntilDeadline())));
+  return priorityLevel;
+};
+exports.unstable_shouldYield = shouldYieldToHost;
+exports.unstable_wrapCallback = function (callback) {
+  var parentPriorityLevel = currentPriorityLevel;
+  return function () {
+    var previousPriorityLevel = currentPriorityLevel;
+    currentPriorityLevel = parentPriorityLevel;
+    try {
+      return callback.apply(this, arguments);
+    } finally {
+      currentPriorityLevel = previousPriorityLevel;
+    }
+  };
+};
 
 
 /***/ }),
 
-/***/ 964:
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+/***/ 873:
+/***/ ((__unused_webpack_module, exports) => {
+
+/**
+ * @license React
+ * react-jsx-runtime.production.js
+ *
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
 
 
-
-if (true) {
-  module.exports = __webpack_require__(207);
-} else {}
+var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"),
+  REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
+function jsxProd(type, config, maybeKey) {
+  var key = null;
+  void 0 !== maybeKey && (key = "" + maybeKey);
+  void 0 !== config.key && (key = "" + config.key);
+  if ("key" in config) {
+    maybeKey = {};
+    for (var propName in config)
+      "key" !== propName && (maybeKey[propName] = config[propName]);
+  } else maybeKey = config;
+  config = maybeKey.ref;
+  return {
+    $$typeof: REACT_ELEMENT_TYPE,
+    type: type,
+    key: key,
+    ref: void 0 !== config ? config : null,
+    props: maybeKey
+  };
+}
+exports.Fragment = REACT_FRAGMENT_TYPE;
+exports.jsx = jsxProd;
+exports.jsxs = jsxProd;
 
 
 /***/ })
@@ -17346,15 +17346,15 @@ if (true) {
 /************************************************************************/
 var __webpack_exports__ = {};
 
-// EXTERNAL MODULE: ../../../../../Auxtho-financial/auxtho-fe/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(94);
-// EXTERNAL MODULE: ../../../../../Auxtho-financial/auxtho-fe/node_modules/react/index.js
-var react = __webpack_require__(46);
-// EXTERNAL MODULE: ../../../../../Auxtho-financial/auxtho-fe/node_modules/react-dom/index.js
-var react_dom = __webpack_require__(775);
-// EXTERNAL MODULE: ../../../../../Auxtho-financial/auxtho-fe/node_modules/react-dom/client.js
-var client = __webpack_require__(24);
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/shared/src/utils.js
+// EXTERNAL MODULE: ../../../../../../Auxtho-financial/auxtho-fe/node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(273);
+// EXTERNAL MODULE: ../../../../../../Auxtho-financial/auxtho-fe/node_modules/react/index.js
+var react = __webpack_require__(501);
+// EXTERNAL MODULE: ../../../../../../Auxtho-financial/auxtho-fe/node_modules/react-dom/index.js
+var react_dom = __webpack_require__(500);
+// EXTERNAL MODULE: ../../../../../../Auxtho-financial/auxtho-fe/node_modules/react-dom/client.js
+var client = __webpack_require__(477);
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17385,7 +17385,7 @@ const hasA11yProp = (props) => {
 
 //# sourceMappingURL=utils.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/defaultAttributes.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/defaultAttributes.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17408,7 +17408,7 @@ var defaultAttributes = {
 
 //# sourceMappingURL=defaultAttributes.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/Icon.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/Icon.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17453,7 +17453,7 @@ const Icon = (0,react.forwardRef)(
 
 //# sourceMappingURL=Icon.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/createLucideIcon.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/createLucideIcon.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17485,7 +17485,7 @@ const createLucideIcon = (iconName, iconNode) => {
 
 //# sourceMappingURL=createLucideIcon.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/shield-check.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/shield-check.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17510,7 +17510,7 @@ const ShieldCheck = createLucideIcon("shield-check", __iconNode);
 
 //# sourceMappingURL=shield-check.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/user.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/user.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17529,7 +17529,7 @@ const User = createLucideIcon("user", user_iconNode);
 
 //# sourceMappingURL=user.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/rocket.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/rocket.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17562,7 +17562,7 @@ const Rocket = createLucideIcon("rocket", rocket_iconNode);
 
 //# sourceMappingURL=rocket.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/file-text.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/file-text.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17590,7 +17590,7 @@ const FileText = createLucideIcon("file-text", file_text_iconNode);
 
 //# sourceMappingURL=file-text.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/x.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/x.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17609,7 +17609,7 @@ const X = createLucideIcon("x", x_iconNode);
 
 //# sourceMappingURL=x.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/shield-alert.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/shield-alert.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17635,7 +17635,7 @@ const ShieldAlert = createLucideIcon("shield-alert", shield_alert_iconNode);
 
 //# sourceMappingURL=shield-alert.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/loader-circle.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/loader-circle.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17651,7 +17651,7 @@ const LoaderCircle = createLucideIcon("loader-circle", loader_circle_iconNode);
 
 //# sourceMappingURL=loader-circle.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/sparkles.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/sparkles.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17678,7 +17678,7 @@ const Sparkles = createLucideIcon("sparkles", sparkles_iconNode);
 
 //# sourceMappingURL=sparkles.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/send.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/send.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17703,7 +17703,7 @@ const Send = createLucideIcon("send", send_iconNode);
 
 //# sourceMappingURL=send.js.map
 
-;// ../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/circle-stop.js
+;// ../../../../../../Auxtho-financial/auxtho-fe/node_modules/lucide-react/dist/esm/icons/circle-stop.js
 /**
  * @license lucide-react v0.562.0 - ISC
  *
@@ -17847,16 +17847,13 @@ function DraftExample() {
         setInput('');
         inputRef.current?.focus();
     };
-    return (0,jsx_runtime.jsxs)("section", { className: "draft-example", "aria-label": ko ? 'Auxtho 업무 체험' : 'Try Auxtho', children: [(0,jsx_runtime.jsxs)("dl", { className: "draft-status", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: ko ? '업무 영역' : 'Work area' }), (0,jsx_runtime.jsxs)("dd", { children: [(0,jsx_runtime.jsx)(ShieldCheck, { size: 12, "aria-hidden": "true" }), t('governed_header.customer_review')] })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: t('governed_header.status') }), (0,jsx_runtime.jsx)("dd", { children: (0,jsx_runtime.jsx)("span", { children: t('governed_header.draft') }) })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: t('governed_header.workflow') }), (0,jsx_runtime.jsx)("dd", { children: ko ? '8월 원장 합계 대사' : 'August ledger total reconciliation' })] })] }), (0,jsx_runtime.jsx)("div", { className: "draft-messages", role: "log", "aria-label": ko ? '예제 대화' : 'Example conversation', children: turn === null ? (0,jsx_runtime.jsxs)("div", { className: "draft-empty", children: [(0,jsx_runtime.jsx)(ShieldCheck, { size: 38, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("strong", { children: t('chat.enterprise_title') })] }) :
+    return (0,jsx_runtime.jsxs)("section", { className: "draft-example", "aria-label": ko ? 'Auxtho 업무 체험' : 'Try Auxtho', children: [(0,jsx_runtime.jsxs)("dl", { className: "draft-status", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: ko ? '업무 영역' : 'Work area' }), (0,jsx_runtime.jsxs)("dd", { children: [(0,jsx_runtime.jsx)(ShieldCheck, { size: 12, "aria-hidden": "true" }), ko ? '금융 문서 검토' : 'Financial review'] })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: t('governed_header.status') }), (0,jsx_runtime.jsx)("dd", { children: (0,jsx_runtime.jsx)("span", { children: t('governed_header.draft') }) })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: t('governed_header.workflow') }), (0,jsx_runtime.jsx)("dd", { children: ko ? '8월 원장' : 'August ledger' })] })] }), (0,jsx_runtime.jsx)("div", { className: "draft-messages", role: "log", "aria-label": ko ? '예제 대화' : 'Example conversation', children: turn === null ? (0,jsx_runtime.jsxs)("div", { className: "draft-empty", children: [(0,jsx_runtime.jsx)(ShieldCheck, { size: 38, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("strong", { children: t('chat.enterprise_title') })] }) :
                     (0,jsx_runtime.jsxs)("div", { className: "draft-turn", children: [(0,jsx_runtime.jsxs)("div", { className: "draft-message draft-user", children: [(0,jsx_runtime.jsx)("span", { className: "draft-avatar", "aria-hidden": "true", children: (0,jsx_runtime.jsx)(User, { size: 16 }) }), (0,jsx_runtime.jsxs)("p", { className: "draft-question", dir: "auto", children: [(0,jsx_runtime.jsx)("span", { className: "sr-only", children: ko ? '나: ' : 'You: ' }), turn.question] })] }), (0,jsx_runtime.jsxs)("div", { className: "draft-message draft-assistant", children: [(0,jsx_runtime.jsx)("span", { className: "draft-avatar", "aria-hidden": "true", children: (0,jsx_runtime.jsx)(Rocket, { size: 17 }) }), (0,jsx_runtime.jsxs)("div", { className: "draft-result", children: [(0,jsx_runtime.jsx)("span", { className: "sr-only", children: "Auxtho: " }), turn.supported ? (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("strong", { children: ko ? '두 합계가 일치합니다.' : 'The totals match.' }), (0,jsx_runtime.jsxs)("dl", { className: "draft-totals", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: ko ? '원장' : 'Ledger' }), (0,jsx_runtime.jsx)("dd", { children: pounds.format(fixture_namespaceObject.W.mC / 100) })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: ko ? '요약표' : 'Summary' }), (0,jsx_runtime.jsx)("dd", { children: pounds.format(fixture_namespaceObject.z.m / 100) })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { children: ko ? '차이' : 'Difference' }), (0,jsx_runtime.jsx)("dd", { children: pounds.format((fixture_namespaceObject.W.mC - fixture_namespaceObject.z.m) / 100) })] })] }), (0,jsx_runtime.jsxs)("p", { className: "draft-sources", children: [(0,jsx_runtime.jsxs)("span", { children: [ko ? `8월 GBP 원장 ${fixture_namespaceObject.W.Ge}행` : `August GBP ledger: ${fixture_namespaceObject.W.Ge} rows`, ' ', (0,jsx_runtime.jsx)("button", { className: "draft-source-token", type: "button", "aria-label": ko ? 'S1 근거 열기' : 'Open evidence S1', "aria-haspopup": "dialog", onClick: () => evidenceRef.current?.showModal(), children: "S1" })] }), (0,jsx_runtime.jsx)("span", { children: ko ? `요약표 ${fixture_namespaceObject.z.G}행 [S2]` : `Summary: ${fixture_namespaceObject.z.G} row [S2]` })] })] }) : (ko ? '이 예제에서는 8월 원장과 요약표의 합계 일치 여부만 확인할 수 있습니다.'
-                                                : 'This example only compares the totals in the August ledger and summary.')] })] })] }) }), (0,jsx_runtime.jsxs)("div", { className: "draft-prompt", children: [(0,jsx_runtime.jsx)("span", { children: ko ? '직접 입력하거나 아래 예제 질문을 선택하세요. 합성 자료를 사용하는 체험입니다.' : 'Type a question or choose the example below. This demo uses synthetic documents.' }), (0,jsx_runtime.jsx)("button", { type: "button", onClick: () => { setInput(question); inputRef.current?.focus(); }, children: question })] }), (0,jsx_runtime.jsx)("div", { className: "draft-composer", ref: composerRef, onCompositionStart: () => { composing.current = true; }, onCompositionEnd: () => { composing.current = false; }, children: (0,jsx_runtime.jsx)(ChatInputHub, { activeTier: "tier2", isUltraStrict: false, effectiveRiskOfficer: false, riskOfficerEnabled: false, shouldShowNewPacketNudge: true, nudgeLabel: ko ? '질문과 답변을 지우고 다시 시작합니다.' : 'Clear the question and answer to start again.', startNewPacketLabel: ko ? '다시 시작' : 'Start again', input: input, isStreaming: false, hasUser: true, placeholder: t('chat.placeholder_express'), createSessionPending: false, onTierChange: noop, onRiskOfficerToggle: noop, onStartNewPacket: resetExample, onSubmit: submit, onInputChange: setInput, onStop: noop, t: t, chatFormRef: formRef, chatInputRef: inputRef }) }), (0,jsx_runtime.jsxs)("dialog", { ref: evidenceRef, className: "draft-evidence", "aria-labelledby": "draft-evidence-title", onClose: () => setShowOriginal(true), children: [(0,jsx_runtime.jsxs)("header", { children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("p", { children: ko ? '합성 근거 · 저장판 2' : 'Synthetic evidence · saved version 2' }), (0,jsx_runtime.jsxs)("h2", { id: "draft-evidence-title", children: ["ledger.csv ", (0,jsx_runtime.jsx)("span", { children: "S1" })] })] }), (0,jsx_runtime.jsxs)("div", { className: "draft-evidence-actions", children: [(0,jsx_runtime.jsxs)("button", { type: "button", className: "draft-original-toggle", onClick: () => {
+                                                : 'This example only compares the totals in the August ledger and summary.')] })] })] }) }), (0,jsx_runtime.jsxs)("div", { className: "draft-prompt", children: [(0,jsx_runtime.jsx)("span", { className: "draft-budget-note", children: ko ? '아래 질문을 선택한 뒤 전송 버튼을 누르세요.' : 'Select the example question, then press Send.' }), (0,jsx_runtime.jsx)("button", { type: "button", onClick: () => { setInput(question); inputRef.current?.focus(); }, children: question })] }), (0,jsx_runtime.jsx)("div", { className: "draft-composer", ref: composerRef, onCompositionStart: () => { composing.current = true; }, onCompositionEnd: () => { composing.current = false; }, children: (0,jsx_runtime.jsx)(ChatInputHub, { activeTier: "tier2", isUltraStrict: false, effectiveRiskOfficer: false, riskOfficerEnabled: false, shouldShowNewPacketNudge: true, nudgeLabel: ko ? '질문과 답변을 지웁니다.' : 'Clear the question and answer.', startNewPacketLabel: ko ? '다시 시작' : 'Start again', input: input, isStreaming: false, hasUser: true, placeholder: ko ? '8월 원장 합계에 대해 물어보세요' : 'Ask about the August totals', createSessionPending: false, onTierChange: noop, onRiskOfficerToggle: noop, onStartNewPacket: resetExample, onSubmit: submit, onInputChange: setInput, onStop: noop, t: t, chatFormRef: formRef, chatInputRef: inputRef }) }), (0,jsx_runtime.jsxs)("dialog", { ref: evidenceRef, className: "draft-evidence", "aria-labelledby": "draft-evidence-title", onClose: () => setShowOriginal(true), children: [(0,jsx_runtime.jsxs)("header", { children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("p", { children: ko ? '합성 자료 · 저장된 보고서 버전 2' : 'Synthetic evidence · saved version 2' }), (0,jsx_runtime.jsxs)("h2", { id: "draft-evidence-title", children: ["ledger.csv ", (0,jsx_runtime.jsx)("span", { children: "S1" })] })] }), (0,jsx_runtime.jsxs)("div", { className: "draft-evidence-actions", children: [(0,jsx_runtime.jsxs)("button", { type: "button", className: "draft-original-toggle", onClick: () => {
                                             setShowOriginal(current => !current);
                                             evidenceScrollRef.current?.scrollTo({ top: 0 });
                                         }, children: [(0,jsx_runtime.jsx)(FileText, { size: 16, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("span", { children: showOriginal ? (ko ? '합계 보기' : 'View calculation') : (ko ? '원본 열기' : 'Open original') })] }), (0,jsx_runtime.jsxs)("button", { type: "button", onClick: () => evidenceRef.current?.close(), children: [(0,jsx_runtime.jsx)(X, { size: 18, "aria-hidden": "true" }), (0,jsx_runtime.jsx)("span", { children: ko ? '닫기' : 'Close' })] })] })] }), (0,jsx_runtime.jsxs)("div", { ref: evidenceScrollRef, className: "draft-evidence-body", tabIndex: 0, role: "region", "aria-label": ko ? 'S1 원장 합계와 근거 행' : 'S1 ledger total and source rows', children: [(0,jsx_runtime.jsx)(CsvCalculationEvidence, { source: fixture_namespaceObject.W.MX, locale: lang, showOriginal: showOriginal }), !showOriginal && (0,jsx_runtime.jsx)("p", { className: "draft-source-note", children: ko ? '원본 CSV에서 월·통화·금액을 대조하세요.'
-                                    : 'Check the period, currency and amounts against the original CSV.' })] }), (0,jsx_runtime.jsx)("footer", { className: "draft-evidence-footer", children: (0,jsx_runtime.jsx)("a", { className: "draft-recording", href: "#wf-screen-2", onClick: () => {
-                                evidenceRef.current?.close();
-                                document.querySelector('#august-review [data-review-step="2"]')?.click();
-                            }, children: ko ? '저장된 사례에서 S1 보기' : 'View S1 in the saved case' }) })] })] });
+                                    : 'Check the period, currency and amounts against the original CSV.' })] }), (0,jsx_runtime.jsx)("footer", { className: "draft-evidence-footer", children: (0,jsx_runtime.jsx)("a", { className: "draft-recording", href: '/products/auxtho/?lang=' + lang + '#review-example', target: "_blank", rel: "noopener", onClick: () => evidenceRef.current?.close(), children: ko ? '8월 검토 사례 보기' : 'View the August case record' }) })] })] });
 }
 const placeholder = document.querySelector('#auxtho [data-example-mount]');
 const stylesheet = document.currentScript?.dataset.exampleStyles;

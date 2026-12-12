@@ -75,7 +75,8 @@ function article(page, lang) {
   return {doc,toc:tocHtml,html};
 }
 function header(lang) {
-  const home = read('index.html');
+  // The long-form pages retain the product navigation independently of the landing page.
+  const home = read('products/auxtho/index.html');
   let html = home.slice(home.indexOf('<a class="skip-link"'), home.indexOf('<main'));
   const nav = render('/',lang).nav;
   html = html.replace(/(<nav class="desktop-nav"[^>]*>)[\s\S]*?<\/nav>/, '$1' + nav + '</nav>')
@@ -113,7 +114,7 @@ function build() {
   write(clientPath,client);write(linkPath,linkBytes);
   for(const page of routes) write(page.route.slice(1)+'index.html',renderPage(page,'/'+clientPath));
   const css='/'+assetDirectory+'/styles.css?sha256='+digest(fs.readFileSync(path.join(root,assetDirectory,'styles.css')));
-  for(const [file,route] of [['index.html','/'],...['auxtho','moirion','ardamire','metdol','agent-runner'].map(id=>['products/'+id+'/index.html','/products/'+id+'/']),['whitecell/index.html','/whitecell/']]) {
+  for(const [file,route] of [...['auxtho','moirion','ardamire','metdol','agent-runner'].map(id=>['products/'+id+'/index.html','/products/'+id+'/']),['whitecell/index.html','/whitecell/']]) {
     let html=read(file);
     html=html.replace(/<link rel="stylesheet" href="\/assets\/publications-20261018\/styles\.css\?sha256=[a-f0-9]{64}">\n?/g,'')
       .replace(/<script src="\/assets\/publications-20261018\/links\.[a-f0-9]{64}\.js" defer><\/script>\n?/g,'')

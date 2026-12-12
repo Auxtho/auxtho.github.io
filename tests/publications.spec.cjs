@@ -248,7 +248,7 @@ test('Home leads with the company charter after the walkthrough while defense re
   for(const route of ['/products/ardamire/','/whitecell/'])assert.ok(publicationLinks(route,lang).includes('/charter/defense/?lang='+lang));
  }
  const home=read('index.html');
- assert.ok(home.indexOf('id="walkthrough"')<home.indexOf('id="publication-links"'));
+ assert.ok(home.includes('id="usage-film"')&&home.indexOf('id="usage-film"')<home.indexOf('id="publication-links"'));
  assert.ok(home.indexOf('id="publication-links"')<home.indexOf('id="contact"'));
 });
 test('Common footers gain one language-correct charter link and preserve all existing links',()=>{
@@ -258,7 +258,11 @@ test('Common footers gain one language-correct charter link and preserve all exi
   const info=all(parse5.parseFragment(footer),n=>attr(n,'class')==='footer-information')[0];
   assert.deepEqual(all(info,n=>n.tagName==='a').map(n=>[text(n),attr(n,'href')]),[...contract.company.informationLinks,[lang==='ko'?'AI 헌장':'AI Charter','/charter/?lang='+lang]]);
   assert.equal(decorateFooter(footer,lang),footer);
-  assert.ok(read(route.slice(1)+'index.html').includes(decorateFooter(render(route,'en').footer,'en')));
+  if(route==='/'){
+   const landing=read('index.html');
+   assert.ok(landing.includes('href="/charter/?lang=en" data-link="/charter/|"'));
+   for(const target of ['privacy.html','terms.html','evidence-notes.html'])assert.ok(landing.split('<footer>')[1].includes('href="https://auxtho.com/'+target+'"'));
+  }else assert.ok(read(route.slice(1)+'index.html').includes(decorateFooter(render(route,'en').footer,'en')));
  }
  for(const page of routes)for(const lang of ['en','ko'])assert.equal(all(parse5.parseFragment(shell(page,lang)),n=>n.tagName==='a'&&attr(n,'data-company-charter')!==undefined).length,1);
 });
@@ -279,7 +283,9 @@ test('Home dated AgentRunner record sits beside its own product and preserves ex
   assert.ok(link.includes('datetime="2026-10-18"'));
   assert.ok(link.includes('/products/agent-runner/development-record-2026-10-18/?lang='+lang));
  }
- assert.ok(read('index.html').includes(researchRecordLink('en')));
+ const tech=read('index.html').split('id="technology"')[1].split('</section>')[0];
+ assert.equal(tech.split('data-research-record').length,2);
+ assert.ok(tech.includes('href="/products/agent-runner/development-record-2026-10-18/?lang=en"'));
 });
 test('Added footer and record links stay singular and correct on repeated EN/KO refreshes',()=>{
  for(const route of ['/', '/products/auxtho/', '/products/moirion/', '/products/metdol/', '/products/ardamire/', '/products/agent-runner/']){

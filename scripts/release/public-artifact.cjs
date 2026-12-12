@@ -11,6 +11,11 @@ const STYLESHEET_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.css)\?sha256=([0-9
 const IMAGE_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.(?:png|svg|jpg))\?sha256=([0-9a-f]{64})$/;
 const MEDIA_URL_PATTERN = /^(\/assets\/[A-Za-z0-9._/-]+\.(?:mp4|vtt))\?sha256=([0-9a-f]{64})$/;
 const ALLOWED_ASSET_EXTENSIONS = new Set(['.css', '.js', '.json', '.jpg', '.mp4', '.pdf', '.png', '.svg', '.vtt']);
+// The homepage uses one self-hosted font, pinned by path and SHA-256 below.
+function isApprovedAssetType(relative) {
+  return ALLOWED_ASSET_EXTENSIONS.has(path.posix.extname(relative))
+    || relative === 'assets/auxtho-overview-20261026/geist-latin.woff2';
+}
 const REVIEWED_PUBLIC_JPEG_SHA256 = Object.freeze({
   "assets/product-access/ledger-s1-v2-hosted-en.jpg": "97d5d6a94622009085c64a447c88c22de7e34af07e4bed1c8beaa15817d5e4f1",
   "assets/product-access/app-original-review-chat.jpg": "c99f4b6a16c5f36519497257acfec3b8d1401e3b559803bb06d0264bf83e0f7d",
@@ -85,8 +90,15 @@ const REVIEWED_PORTFOLIO_FILES_SHA256 = Object.freeze({
   "assets/whitecell-20261015/introduction-link.f17aeb18fa071b0c9ee4ec5a0ebf604ec7b2d03f2049e4741d08b0bddcc6a041.js": "f17aeb18fa071b0c9ee4ec5a0ebf604ec7b2d03f2049e4741d08b0bddcc6a041"
 });
 const REVIEWED_WORKFLOW_FILES_SHA256 = Object.freeze({
-  "assets/product-access/draft-example/example.f3483380cea3e63856ec80243260cac1e12c827c385518cbb6cf9fbc106093a0.js": "f3483380cea3e63856ec80243260cac1e12c827c385518cbb6cf9fbc106093a0",
-  "assets/product-access/draft-example/example.e131966bddff194babdc79edcb4932daf49c33cbffb630c10ebbd2122f677ebc.css": "e131966bddff194babdc79edcb4932daf49c33cbffb630c10ebbd2122f677ebc",
+  "assets/auxtho-overview-20261026/financial-review.css": "ade19e33df33dd3116926151cbb023c1ec5ca7fc917087f729c91ccba58550a7",
+  "assets/auxtho-overview-20261026/geist-latin.woff2": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608",
+  "assets/auxtho-overview-20261026/review-film-v4.en.vtt": "c01a5a1f0538a31dec6c7a864cc683a550e64f6dff69952df9677aba6c82a952",
+  "assets/auxtho-overview-20261026/review-film-v4.ko.vtt": "9c819ad679afcc0a2b8532a47e834623c44ffc0407fb9cb7802ae9a8223c734d",
+  "assets/auxtho-overview-20261026/review.37fc2f38762cd661c0a725dfc78a82c7608ec8f4fc2eebe7546185dd452d44fe.js": "37fc2f38762cd661c0a725dfc78a82c7608ec8f4fc2eebe7546185dd452d44fe",
+  "assets/auxtho-overview-20261026/sg-regulatory-archive-en.png": "e494e74aacd8dfbc54349c6ddccce229312e23cb97012f4946ac7ee4346015a9",
+  "assets/product-access/draft-example/example.51abe79fb01f998cb19c690446bfb1988bfd1855a0880e929771cad1c9f2b588.js": "51abe79fb01f998cb19c690446bfb1988bfd1855a0880e929771cad1c9f2b588",
+  "assets/product-access/draft-example/example.a963857c5daafb7a5b2978295eced7b13693477b51f27ced931b2ac509e24462.css": "a963857c5daafb7a5b2978295eced7b13693477b51f27ced931b2ac509e24462",
+
   "assets/auxtho-insurance-preview/insurance-demo-policy-v1.pdf": "fedaeb2bed5219f9769658cdd82b2a2b399488a57d6ec500d20275c8f35fca8a",
   "assets/auxtho-insurance-preview/policy-clause-deny.png": "e6a82cb5071605561335fd14b72eec49ab158be934398ec1a02c8bde5174daa0",
   "assets/auxtho-insurance-preview/policy-clause-pay.png": "0e590680af2f184ce384364b597e7c337e8339f7706c6e896a4e1226a6bd5d24",
@@ -131,7 +143,7 @@ const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
   '404.html': 'f6f0a0ffd811c8a26891eee8779de6459cfda3903482c749dcc9ddf76f8b4d3c',
   'evidence-notes.html': 'a9506efe6548d4971002ce1d0e40fad5ba4491ce4e3bdd2c367958253993484d',
   'demo/singapore-source-review/index.html': '013b4d04c570a51b4a02fa7381286a36552c6205e4020420de87b1409934ecc0',
-  "index.html": "73fe314e177b4facc01f9ae15df337cf7f5855fc0598211fa19c1bb3a1a48a7c",
+  "index.html": "2067bd1f394191ad5d2604187fb2d60abd422627f3dd35d20d1b2f64bdaac661",
   "products/auxtho/index.html": "b98cf3417703c7963395c5d41dc884175b4083024575324fe107ae097c81cf90",
   "products/moirion/index.html": "cd0cfdccd7ef453d628bea603a904f901e0b93259a90db69f757ef5a107b7ae8",
   "products/agent-runner/index.html": "42edf1c8d6f48f33b5e8669490ea5f26a9c2ba3c3f75fff6e1510d9388827208",
@@ -516,7 +528,7 @@ function readPublicSourcePaths(sourceRoot) {
     const relative = decodeURIComponent(publicPath.slice(1));
     if (value !== publicPathFromRelative(relative)) fail(`public file manifest path is not canonical: ${value}`);
     if (!isReviewedPublicSourcePath(relative)) fail(`public file path is outside reviewed namespaces: ${value}`);
-    if (relative.startsWith('assets/') && !ALLOWED_ASSET_EXTENSIONS.has(path.posix.extname(relative))) {
+    if (relative.startsWith('assets/') && !isApprovedAssetType(relative)) {
       fail(`unreviewed public asset type in manifest: ${value}`);
     }
     if (relative === 'assets/release-manifest.json') fail('generated release manifest must not be source-approved');
@@ -645,7 +657,7 @@ function stageExplicitPublicFiles(sourceRoot, outputRoot, options = {}) {
     }
     if (relative === 'assets/ld-org.json') fail('assets/ld-org.json remains retired while legal identity is unresolved');
     if (relative === 'assets/release-manifest.json') fail('source must not pre-populate generated release manifest');
-    if (isAsset && !ALLOWED_ASSET_EXTENSIONS.has(path.posix.extname(relative))) {
+    if (isAsset && !isApprovedAssetType(relative)) {
       fail(`unreviewed public asset type: ${relative}`);
     }
     if (!approvedPublicFiles.has(relative)) fail(`unreviewed public source path: ${relative}`);

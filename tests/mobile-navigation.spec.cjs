@@ -9,11 +9,17 @@ const js=fs.readFileSync(path.join(root,'assets/portfolio-20261009/app.7e0452655
 const css=fs.readFileSync(path.join(root,'assets/portfolio-20261009/styles.css'),'utf8');
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 
-test('All six routes share one sticky navigation wrapper without preview-only markers',()=>{
+test('The responsive homepage and five sticky product menus have no preview-only markers',()=>{
  for(const file of ['index.html',...['auxtho','moirion','ardamire','metdol','agent-runner'].map(x=>'products/'+x+'/index.html')]){
   const html=fs.readFileSync(path.join(root,file),'utf8');
+  if(file==='index.html'){
+   assert.equal((html.match(/id="navlinks"/g)||[]).length,1);
+   assert.match(html,/<header id="home"><nav class="wrap">/);
+   assert.match(html,/id="menu" aria-expanded="false" aria-controls="navlinks"/);
+  }else{
   assert.equal((html.match(/class="site-navigation"/g)||[]).length,1);
   assert.match(html,/<div class="site-navigation">[\s\S]*?<\/header>\s*<nav id="mobile-menu"[\s\S]*?<\/nav>\s*<\/div>/);
+  }
   assert.match(html,/index,follow/);
   assert.doesNotMatch(html,/noindex|LOCAL DESIGN PREVIEW/);
  }

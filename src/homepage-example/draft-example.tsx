@@ -62,9 +62,9 @@ function DraftExample() {
 
   return <section className="draft-example" aria-label={ko ? 'Auxtho 업무 체험' : 'Try Auxtho'}>
     <dl className="draft-status">
-      <div><dt>{ko ? '업무 영역' : 'Work area'}</dt><dd><ShieldCheck size={12} aria-hidden="true" />{t('governed_header.customer_review')}</dd></div>
+      <div><dt>{ko ? '업무 영역' : 'Work area'}</dt><dd><ShieldCheck size={12} aria-hidden="true" />{ko ? '금융 문서 검토' : 'Financial review'}</dd></div>
       <div><dt>{t('governed_header.status')}</dt><dd><span>{t('governed_header.draft')}</span></dd></div>
-      <div><dt>{t('governed_header.workflow')}</dt><dd>{ko ? '8월 원장 합계 대사' : 'August ledger total reconciliation'}</dd></div>
+      <div><dt>{t('governed_header.workflow')}</dt><dd>{ko ? '8월 원장' : 'August ledger'}</dd></div>
     </dl>
     <div className="draft-messages" role="log" aria-label={ko ? '예제 대화' : 'Example conversation'}>
       {turn === null ? <div className="draft-empty"><ShieldCheck size={38} aria-hidden="true" /><strong>{t('chat.enterprise_title')}</strong></div> :
@@ -98,23 +98,23 @@ function DraftExample() {
         </div>}
     </div>
     <div className="draft-prompt">
-      <span>{ko ? '직접 입력하거나 아래 예제 질문을 선택하세요. 합성 자료를 사용하는 체험입니다.' : 'Type a question or choose the example below. This demo uses synthetic documents.'}</span>
+      <span className="draft-budget-note">{ko ? '아래 질문을 선택한 뒤 전송 버튼을 누르세요.' : 'Select the example question, then press Send.'}</span>
       <button type="button" onClick={() => {setInput(question); inputRef.current?.focus();}}>{question}</button>
     </div>
     <div className="draft-composer" ref={composerRef}
       onCompositionStart={() => {composing.current = true;}}
       onCompositionEnd={() => {composing.current = false;}}>
       <ChatInputHub activeTier="tier2" isUltraStrict={false} effectiveRiskOfficer={false} riskOfficerEnabled={false}
-        shouldShowNewPacketNudge nudgeLabel={ko ? '질문과 답변을 지우고 다시 시작합니다.' : 'Clear the question and answer to start again.'}
+        shouldShowNewPacketNudge nudgeLabel={ko ? '질문과 답변을 지웁니다.' : 'Clear the question and answer.'}
         startNewPacketLabel={ko ? '다시 시작' : 'Start again'} input={input}
-        isStreaming={false} hasUser={true} placeholder={t('chat.placeholder_express')}
+        isStreaming={false} hasUser={true} placeholder={ko ? '8월 원장 합계에 대해 물어보세요' : 'Ask about the August totals'}
         createSessionPending={false} onTierChange={noop} onRiskOfficerToggle={noop} onStartNewPacket={resetExample}
         onSubmit={submit} onInputChange={setInput} onStop={noop} t={t} chatFormRef={formRef} chatInputRef={inputRef} />
     </div>
     <dialog ref={evidenceRef} className="draft-evidence" aria-labelledby="draft-evidence-title" onClose={() => setShowOriginal(true)}>
       <header>
         <div>
-          <p>{ko ? '합성 근거 · 저장판 2' : 'Synthetic evidence · saved version 2'}</p>
+          <p>{ko ? '합성 자료 · 저장된 보고서 버전 2' : 'Synthetic evidence · saved version 2'}</p>
           <h2 id="draft-evidence-title">ledger.csv <span>S1</span></h2>
         </div>
         <div className="draft-evidence-actions">
@@ -135,11 +135,8 @@ function DraftExample() {
           : 'Check the period, currency and amounts against the original CSV.'}</p>}
       </div>
       <footer className="draft-evidence-footer">
-        <a className="draft-recording" href="#wf-screen-2" onClick={() => {
-          evidenceRef.current?.close();
-          document.querySelector<HTMLElement>('#august-review [data-review-step="2"]')?.click();
-        }}>
-          {ko ? '저장된 사례에서 S1 보기' : 'View S1 in the saved case'}
+        <a className="draft-recording" href={'/products/auxtho/?lang=' + lang + '#review-example'} target="_blank" rel="noopener" onClick={() => evidenceRef.current?.close()}>
+          {ko ? '8월 검토 사례 보기' : 'View the August case record'}
         </a>
       </footer>
     </dialog>

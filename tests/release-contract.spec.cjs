@@ -956,15 +956,15 @@ test('every HTML script reference is query-free and bound to exact SHA-256 bytes
   }
   const homeSources=findScriptSources(fs.readFileSync(path.join(root,'index.html'),'utf8'));
   const detailSources=findScriptSources(fs.readFileSync(path.join(root,'products/auxtho/index.html'),'utf8'));
-  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/home.5c044730d1e4258eb9587ccc765b9d58c1adb94e844bd07c3bf8154964304e9c.js'));
+  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/review.37fc2f38762cd661c0a725dfc78a82c7608ec8f4fc2eebe7546185dd452d44fe.js'));
   assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'), 'Full walkthrough belongs to the product detail');
   assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'));
   assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'), 'Full walkthrough belongs to the product detail');
   assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'));
-  assert.equal(referenced.size, 10);
+  assert.equal(referenced.size, 11);
   assert.equal(homeSources.filter(source => source.startsWith('/assets/product-access/draft-example/')).length, 1);
   assert.ok(!detailSources.some(source => source.startsWith('/assets/product-access/draft-example/')));
-  assert.ok(homeSources.some(s=>/\/auxtho-overview-20261026\/menu\.[a-f0-9]{64}\.js$/.test(s)), "Shared full menu must be present");
+  assert.ok(detailSources.some(s=>/\/auxtho-overview-20261026\/menu\.[a-f0-9]{64}\.js$/.test(s)), "Shared full menu must be present");
   assert.ok(referenced.has('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'), 'Reviewed product workflow script must be present');
   assert.ok(referenced.has('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'), 'Reviewed product workflow script must be present');
 
@@ -1034,7 +1034,9 @@ test('every candidate-rendered film and caption URL carries the exact SHA-256 of
   assert.ok(referenced.has('/assets/product-access/review-film-v4.en.vtt?sha256=8064b0769ac7e4306105ea4c46a0ce17079683dafe91c8591c1afbd60e7ede87'));
   assert.ok(referenced.has('/assets/product-access/review-film-v4.ko.vtt?sha256=08eaa5e25ccec1051d7d5683afd1d959431ace0293a0e5037dfb2735dabecd36'));
   assert.ok(referenced.has('/assets/product-access/trust-network-loop.mp4?sha256=163633bed8a0aea35e738c297fc54cfac276dea8135ae6b70fab3f871e9be4ca'));
-  assert.equal(referenced.size, 8);
+  assert.ok(referenced.has('/assets/auxtho-overview-20261026/review-film-v4.en.vtt?sha256=c01a5a1f0538a31dec6c7a864cc683a550e64f6dff69952df9677aba6c82a952'));
+  assert.ok(referenced.has('/assets/auxtho-overview-20261026/review-film-v4.ko.vtt?sha256=9c819ad679afcc0a2b8532a47e834623c44ffc0407fb9cb7802ae9a8223c734d'));
+  assert.equal(referenced.size, 10);
 });
 
 test('public notice separates public information from signed commercial scope', () => {
