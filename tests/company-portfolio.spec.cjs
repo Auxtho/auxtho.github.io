@@ -51,7 +51,10 @@ test('Ardamire indexable HTML contains the same recorded integration as runtime 
 });
 
 test('JavaScript parses; private evidence not served',()=>{new vm.Script(fs.readFileSync(appPath,'utf8'));assert.ok(!fs.existsSync(path.join(root,'CLAIM_SCOPE_PRIVATE.json')));});
-test('Public HTML is indexable, canonical and uses exact-byte resources',()=>{for(const file of ['index.html',...['auxtho','moirion','agent-runner','ardamire','metdol'].map(x=>'products/'+x+'/index.html')]){const html=fs.readFileSync(path.join(root,file),'utf8');assert.match(html,/index,follow/);assert.doesNotMatch(html,/LOCAL DESIGN PREVIEW|Local preview|noindex,nofollow/);assert.match(html,/href="\/assets\/portfolio-20261009\/styles\.css\?sha256=[0-9a-f]{64}"/);assert.match(html,/src="\/assets\/portfolio-20261009\/app\.[0-9a-f]{64}\.js"/);assert.ok(html.includes('href="https://auxtho.com/'+file.replace(/index\.html$/,'')+'"'));}});
+test('Public HTML is indexable, canonical and uses exact-byte resources',()=>{for(const file of ['index.html',...['auxtho','moirion','agent-runner','ardamire','metdol'].map(x=>'products/'+x+'/index.html')]){const html=fs.readFileSync(path.join(root,file),'utf8');assert.match(html,/index,follow/);assert.doesNotMatch(html,/LOCAL DESIGN PREVIEW|Local preview|noindex,nofollow/);if(file==='index.html'){
+  assert.match(html,/href="\/assets\/auxtho-overview-20261026\/financial-review\.css\?sha256=[0-9a-f]{64}"/);
+  assert.match(html,/src="\/assets\/auxtho-overview-20261026\/review\.[0-9a-f]{64}\.js"/);
+ }else{assert.match(html,/href="\/assets\/portfolio-20261009\/styles\.css\?sha256=[0-9a-f]{64}"/);assert.match(html,/src="\/assets\/portfolio-20261009\/app\.[0-9a-f]{64}\.js"/);}assert.ok(html.includes('href="https://auxtho.com/'+file.replace(/index\.html$/,'')+'"'));}});
 test('Existing approved video preserved byte-for-byte',()=>{const sum=crypto.createHash('sha256').update(fs.readFileSync(path.join(assetRoot,'walkthrough.mp4'))).digest('hex');assert.equal(sum,'2a2e109cc822ae0e5113b11104a3415363e4280fd58b3fe0e73b8ba871500492');});
 test('All portfolio and proof imagery exists',()=>{for(const file of ['source.png','version.png','json.png','pdf.png','video-poster.png','logo-white.svg','metdol-phone.png'])assert.ok(fs.statSync(path.join(assetRoot,file)).size>0);});
 test('No copied reference footage, remote fonts, outbound submission handler or external SDK',()=>{const css=fs.readFileSync(path.join(assetRoot,'styles.css'),'utf8'),js=fs.readFileSync(appPath,'utf8');assert.doesNotMatch(css,/@import|https?:/);assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|\.submit\(|localStorage/);});
@@ -103,7 +106,13 @@ test('All public HTML headings follow the main-site punctuation convention',()=>
   if(/^h[1-6]$/.test(node.tagName||'')||cls.split(/\s+/).includes('hero-heading')){
    const text=n=>n.nodeName==='#text'?n.value:n.tagName==='br'?'\n':(n.childNodes||[]).map(text).join('');
    const headingText = relative === '/charter/index.html' ? text(node).replace(/^A\.O\.I\. (?=Anchor of Intellect|지성의 닻)/, '') : text(node);
-   assert.doesNotMatch(headingText,/\.(?=\s|$)/,relative);headings++;
+   const pairedHeadings=[
+    'AI-assisted financial work. Decisions you can explain.',
+    'The totals matched. Was the report exported?',
+    'All three statements cited sources. Why did two need further review?'
+   ];
+   if(relative!=='/index.html'||!pairedHeadings.includes(headingText))assert.doesNotMatch(headingText,/\.(?=\s|$)/,relative);
+   headings++;
   }
   for(const child of node.childNodes||[])inspect(child,relative);
  }

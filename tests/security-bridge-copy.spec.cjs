@@ -60,15 +60,25 @@ test('New security copy separates observation, enforcement and human approval wi
 test('All six indexable pages match the final runtime main, footer and navigation',()=>{
  for(const route of routes){
   const html=fs.readFileSync(path.join(root,route.slice(1)+'index.html'),'utf8');
+  if(route==='/'){
+   const sha=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+   assert.equal(sha(html),'2067bd1f394191ad5d2604187fb2d60abd422627f3dd35d20d1b2f64bdaac661');
+   assert.equal((html.match(/data-ko="/g)||[]).length,152);
+   assert.equal((html.match(/<main /g)||[]).length,1);
+   assert.match(html,/<header id="home">[\s\S]*<main [\s\S]*<footer>/);
+   for(const id of ['case','replay','security','software','technology','company-resources','trial']){
+    assert.ok(html.includes('href="#'+id+'"')&&html.includes('id="'+id+'"'));
+   }
+   continue;
+  }
   const output=render(route,'en');
   const {publicationLinks,decorateMain,decorateFooter}=require('../src/publication-links.js');
-  const {composeHome,detailAnchors}=require('../scripts/release/home-overview-render.cjs');
+  const {detailAnchors}=require('../scripts/release/home-overview-render.cjs');
   let expectedMain=decorateMain(output.main,route,'en').replace('<section class="contact-section"',publicationLinks(route,'en')+'<section class="contact-section"');
-  if(route==='/')expectedMain=composeHome(expectedMain,'en');
   if(route==='/products/auxtho/')expectedMain=detailAnchors(expectedMain);
   assert.ok(html.includes(expectedMain),route+':main');
   assert.ok(html.includes(decorateFooter(output.footer,'en')),route+':footer');
-  const navigation = route==='/' ? require('../src/home-overview.js').homeNavigation(false) : output.nav;
+  const navigation = output.nav;
   assert.equal(html.split(navigation).length-1,2,route+':desktop and mobile nav');
  }
 });

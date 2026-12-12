@@ -75,3 +75,23 @@
   .draft-totals { grid-template-columns: minmax(0, 1fr); gap: 3px; }
   .draft-totals > div { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
 }
+
+.draft-status dt{font-size:10px}
+.draft-status dd{font-size:12px}
+.draft-example .draft-prompt{gap:4px}
+.draft-prompt>span:not(.draft-budget-note){display:none}
+.draft-prompt .draft-budget-note{color:#b8bfcc}
+.draft-messages:has(.draft-totals) + .draft-prompt {display:none}
+.draft-messages:has(.draft-totals) {padding-block:6px}
+.draft-example .draft-messages:has(.draft-turn) {align-items:center}
+.draft-messages .draft-turn{align-self:center}
+.draft-composer [role=group] {flex-wrap:wrap;row-gap:2px}
+.draft-composer [role=group] button:disabled, .draft-composer [role=group]>div{display:none}
+.draft-composer [role=group]>button[aria-pressed=true] {font-size:12px;color:#d2ebff!important;width:auto;min-height:34px; padding:5px 12px!important}
+.draft-composer [role=group]>button[aria-pressed=true] svg{position:static!important;transform:none!important}
+.draft-source-token {min-height:38px}
+@media(max-width:420px){.draft-status{padding:11px 12px;gap:5px}.draft-status dt{font-size:9px}.draft-status dd{font-size:11px}.draft-example .draft-prompt{padding-inline:12px}.draft-message{gap:4px}.draft-avatar{display:none}.draft-messages{padding-block:8px}.draft-question{max-width:100%}.draft-turn{gap:6px}.draft-result,.draft-question{font-size:14px;padding:8px}.draft-totals dd{font-size:14px}}
+
+:host { display: block; font-family: "Example Geist", "Malgun Gothic", Arial, sans-serif; }
+.draft-example { min-height: 504px; }
+@media(max-width:540px){.draft-example {min-height:558px}}

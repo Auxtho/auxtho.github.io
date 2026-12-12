@@ -810,6 +810,12 @@ test('portfolio resource readback uses reduced motion without skipping populated
         await expect(page.locator('dialog.ai-page-dialog')).not.toBeVisible();
       }
     }
+    if (route==='/') {
+      await expect(page.locator('#navlinks a')).toHaveCount(8);
+      await expect(page.locator('#navlinks')).toBeVisible();
+      await expect(page.locator('#language')).toBeVisible();
+      continue;
+    }
     const trigger=page.locator('.am-menu-trigger');
     await trigger.click();
     const menu=page.locator('dialog.am-menu');
@@ -847,7 +853,7 @@ test('full menu restores the same reading position on Back and clears it after e
   await page.emulateMedia({ reducedMotion:'reduce' });
   for(const width of [1440,390]) for(const lang of ['en','ko']) {
     await page.setViewportSize({width,height:844});
-    await openWithoutRuntimeErrors(page,'/?lang='+lang+'#top');
+    await openWithoutRuntimeErrors(page,'/products/auxtho/?lang='+lang+'#top');
     await page.evaluate(()=>history.replaceState({unrelatedState:'keep'},''));
     const historyLength=await page.evaluate(()=>history.length);
     const trigger=page.locator('.am-menu-trigger'), menu=page.locator('dialog.am-menu');
@@ -883,40 +889,40 @@ test('full menu restores the same reading position on Back and clears it after e
   }
 });
 
-test('menu contact actions close at the current hash and preserve section Back navigation', async ({ page }) => {
+test('responsive home menu and current hash preserve navigation, locale and keyboard controls',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const width of [1440,390]) for(const lang of ['en','ko']) {
+  for(const width of [1440,390])for(const lang of ['en','ko']){
     await page.setViewportSize({width,height:900});
-    await openWithoutRuntimeErrors(page,'/?lang='+lang+'#contact');
+    await page.goto('about:blank');
+    await openWithoutRuntimeErrors(page,'/?lang='+lang+'&ref=review#home');
     await page.evaluate(()=>history.replaceState({unrelatedState:'keep'},''));
-    const trigger=page.locator('.am-menu-trigger'),menu=page.locator('dialog.am-menu');
-    for(const selector of ['.am-nav-extra a[href="/?lang='+lang+'#contact"]','.am-head-actions .am-contact']) {
-      if(width<760&&selector.startsWith('.am-head-actions')) {
-        await expect(menu.locator(selector)).toBeHidden();
-        continue;
-      }
-      const historyLength=await page.evaluate(()=>history.length);
+    const menu=page.locator('#navlinks'),trigger=page.locator('#menu');
+    if(width<760){
       await trigger.click();
       await expect(menu).toBeVisible();
-      await menu.locator(selector).click();
-      await expect(menu).not.toBeVisible();
-      await expect(trigger).toHaveAttribute('aria-expanded','false');
-      await expect(page.locator('#contact h2')).toBeInViewport();
-      expect(await page.evaluate(()=>history.length)).toBe(historyLength);
-      expect(await page.evaluate(()=>history.state.unrelatedState)).toBe('keep');
+      await trigger.press('Escape');
+      await expect(menu).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await trigger.click();
     }
-    await page.goto('about:blank');
-    await openWithoutRuntimeErrors(page,'/?lang='+lang+'#top');
-    await trigger.click();
-    const contact=menu.locator('.am-nav-extra a[href="/?lang='+lang+'#contact"]');
+    const contact=menu.locator('a[href="#trial"]');
     await contact.click();
-    await expect(page).toHaveURL(new RegExp('/\\?lang='+lang+'#contact$'));
-    await expect(menu).not.toBeVisible();
-    await expect(page.locator('#contact h2')).toBeInViewport();
+    await expect(page.locator('#trial h2')).toBeInViewport();
+    await expect(trigger).toHaveAttribute('aria-expanded','false');
+    const count=await page.evaluate(()=>history.length);
+    if(width<760)await trigger.click();
+    await contact.click();
+    expect(await page.evaluate(()=>history.length)).toBe(count);
     await page.goBack();
-    await expect(menu).toBeVisible();
-    await expect(menu.locator('a[href="/?lang='+lang+'#contact"]:visible').first()).toBeFocused();
-    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(baseUrl+'/?lang='+lang+'&ref=review#home');
+    expect(await page.evaluate(()=>history.state.unrelatedState)).toBe('keep');
+    if(width<760)await trigger.click();
+    await menu.locator('a[href="#replay"]').click();
+    await page.locator('#language').click();
+    const other=lang==='en'?'ko':'en';
+    await expect(page).toHaveURL(baseUrl+'/?lang='+other+'&ref=review#replay');
+    await expect(page.locator('html')).toHaveAttribute('lang',other);
+    await expect(page.locator('#replay h2')).toBeInViewport();
   }
 });
 
@@ -924,43 +930,26 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await page.setViewportSize({width:1440,height:900});
   await openWithoutRuntimeErrors(page,'/?lang=en#software');
   const products=page.locator('#software');
-  await expect(products.locator(':scope > article')).toHaveCount(2);
-  await expect(products.locator('.home-aux-entry a')).toHaveAttribute('href','/products/auxtho/?lang=en');
-  await expect(page.locator('#auxtho-workflow #usage-film video')).toBeVisible();
-  await expect(page.locator('#auxtho-workflow a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
-  await expect(products.locator('.pa-journal a[href="https://moirion.com/?lang=en#iphone-beta"]')).toBeVisible();
-  await expect(products.locator('.pa-journal figure img')).toHaveAttribute('alt',/Moirion/);
-  await page.locator('.am-menu-trigger').click();
-  for(const id of ['auxtho','moirion']){
-    await expect(page.locator('.am-primary-list a[href="/products/'+id+'/?lang=en"]')).toBeVisible();
+  await expect(products.locator('article.product-line')).toHaveCount(2);
+  await expect(products.locator('#aux-name a')).toHaveAttribute('href','/products/auxtho/?lang=en');
+  await expect(page.locator('#usage-film video')).toBeVisible();
+  await expect(page.locator('#case a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
+  await expect(products.locator('#moirion')).toHaveAttribute('href','https://moirion.com/?lang=en#iphone-beta');
+  await expect(products.locator('img[alt*="Moirion"]')).toBeVisible();
+  await expect(page.locator('#technology .product-line')).toHaveCount(2);
+  for(const id of ['auxtho','moirion','agent-runner','metdol','ardamire','whitecell']){
+    const href=(id==='whitecell'?'/whitecell/':'/products/'+id+'/')+'?lang=en';
+    const link=page.locator('main a[href="'+href+'"]').first();
+    await link.focus();
+    await expect(link).toBeVisible();
+    await expect(link).toBeFocused();
   }
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#technology .as-product-row')).toHaveCount(2);
-  for (const id of ['agentrunner','metdol']) {
-    const row=page.locator(`.as-${id}-row`);
-    const toggle=row.locator('[data-as-toggle]');
-    const panel=page.locator('#'+await toggle.getAttribute('aria-controls'));
-    await toggle.focus();
-    await expect(toggle).toHaveAttribute('aria-expanded','true');
-    await expect(panel).toHaveAttribute('aria-hidden','false');
-    const destination=id==='agentrunner'?'agent-runner':id;
-    const href=`/products/${destination}/?lang=en`;
-    await expect(panel.locator('a.as-secondary').first()).toHaveAttribute('href',href);
-    await page.keyboard.press('Escape');
-    await expect(toggle).toHaveAttribute('aria-expanded','false');
-    await expect(toggle).toBeFocused();
-  }
-  const securityItems=page.locator('#security .as-defense-item');
-  await expect(securityItems).toHaveCount(2);
-  for (const [panelId,href] of [['as-defense-panel','/products/ardamire/?lang=en'],['as-whitecell-panel','/whitecell/?lang=en']]) {
-    const toggle=page.locator(`[data-as-toggle][aria-controls="${panelId}"]`);
-    await toggle.focus();
-    await expect(toggle).toHaveAttribute('aria-expanded','true');
-    const panel=page.locator('#'+panelId);
-    await expect(panel).toHaveAttribute('aria-hidden','false');
-    await expect(panel.locator('a.as-secondary')).toHaveAttribute('href',href);
-    await page.keyboard.press('Escape');
-    await expect(toggle).toHaveAttribute('aria-expanded','false');
+  await expect(page.locator('#security article')).toHaveCount(2);
+  for(const item of await page.locator('#security article').all()){
+    await item.locator('summary').click();
+    await expect(item.locator('details a')).toHaveAttribute('href',await item.locator('h3 a').getAttribute('href'));
+    await item.locator('summary').press('Escape');
+    await expect(item.locator('details')).not.toHaveAttribute('open','');
   }
   await openWithoutRuntimeErrors(page,'/products/moirion/?lang=en');
   for (const kind of ['mac','iphone']) {

@@ -19,29 +19,37 @@ for (const suffix of ['', 'index.html']) {
     test('homepage actions, film and date on /' + suffix + ' in ' + lang, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(base + '/' + suffix + '?lang=' + lang);
-      const viewer = page.locator('[data-review-walkthrough]');
-      const hero = page.locator('.pa-hero');
+      const hero = page.locator('#auxtho');
       await expect(hero.locator('.homepage-example input')).toBeVisible();
-      await expect(hero.locator('.pa-actions a').nth(0)).toHaveAttribute('href',/^mailto:hello@auxtho\.com/);
-      await expect(hero.locator('.pa-actions a').nth(1)).toHaveAttribute('href','#usage-film');
-      await hero.locator('.pa-film-link').click();
+      await expect(hero.locator('.actions .cta')).toHaveAttribute('href','#trial');
+      await hero.locator('.actions .cta').click();
+      await expect(page.locator('#mail')).toBeInViewport();
+      await expect(page.locator('#mail')).toHaveAttribute('href',/^mailto:hello@auxtho\.com/);
+      await hero.locator('.actions [href="#usage-film"]').click();
       await expect(page.locator('#usage-film video')).toBeInViewport();
-      await expect(hero.locator('.pa-actions a').nth(2)).toHaveAttribute('href','https://app.auxtho.com/');
-      await hero.locator('[href="#august-review"]').click();
-      const first = viewer.locator('[data-review-frame="0"]');
-      await expect(first.locator('.wf-recorded-status')).toContainText(lang==='ko'?'담당자 검토 승인':'Reviewer approval recorded');
-      await expect(first.locator('.wf-zoom')).toHaveAttribute('href',/app-original-review-chat\.jpg/);
-      await viewer.locator('[data-review-action="0"]').click();
-      await expect(viewer.locator('[data-review-frame="1"]')).toContainText('£120,000');
-      await viewer.locator('.wf-s1').click();
-      await expect(viewer.locator('[data-review-step="2"]')).toHaveAttribute('aria-current','step');
-      await viewer.locator('[data-review-action="2"]').click();
-      await expect(viewer.locator('[data-review-frame="3"]')).toContainText(lang==='ko'?'차단':'blocked');
-      const snapshot = page.locator('.wf-results');
-      await expect(snapshot.locator('summary')).toBeVisible();
+      await expect(page.locator('footer [href="https://app.auxtho.com/"]')).toBeVisible();
+      await hero.locator('[href="#case"]').click();
+      const viewer = page.locator('#financialRecord');
+      await expect(viewer).toContainText(lang==='ko'?'버전 2를 승인':'approved version 2');
+      await expect(viewer).toContainText('£120,000');
+      await expect(viewer).toContainText(lang==='ko'?'차단':'blocked');
+      for (const [id,image] of [['showChat','app-original-review-chat.jpg'],['showReport','review-editor-v2.png'],['showRows','ledger-s1-v2-hosted-en.jpg'],['showHandoff','console-handoff-workspace.jpg']]) {
+        await viewer.locator('#'+id).click();
+        await expect(page.locator('#capture[open] img')).toHaveAttribute('src',new RegExp(image));
+        await page.keyboard.press('Escape');
+      }
+      const snapshot = page.locator('details').filter({has:page.locator('#board')});
       await snapshot.locator('summary').click();
-      await expect(snapshot.locator('time')).toHaveAttribute('datetime','2026-12-11');
-      await expect(snapshot.locator('a')).toHaveCount(2);
+      await expect(snapshot).toContainText(lang==='ko'?'2026년 12월 11일':'11 December 2026');
+      await expect(snapshot.locator('#overview,#board')).toHaveCount(2);
+      await page.locator('#regulatory').click();
+      await expect(page.locator('#regulatoryRecord')).toBeVisible();
+      await expect(viewer).toBeHidden();
+      await page.locator('#showReg').click();
+      await expect(page.locator('#capture[open] img')).toHaveAttribute('src',/frozen-demo/);
+      await page.keyboard.press('Escape');
+      await page.locator('#financial').click();
+      await expect(viewer).toBeVisible();
       const product = '/products/auxtho/' + suffix + '?lang=' + lang + '#usage-film';
       await page.goto(base + product);
       await expect(page.locator('#usage-film video')).toBeVisible();
@@ -72,7 +80,7 @@ for (const [lang, width, question] of [
     const input = demo.locator('input');
     const reset = demo.getByRole('button', {name: lang === 'ko' ? '다시 시작' : 'Start again'});
     await expect(demo.locator('.draft-status')).toContainText(lang === 'ko' ? '업무 영역' : 'Work area');
-    await expect(demo.locator('.draft-status')).toContainText(lang === 'ko' ? '8월 원장 합계 대사' : 'August ledger total reconciliation');
+    await expect(demo.locator('.draft-status')).toContainText(lang === 'ko' ? '8월 원장' : 'August ledger');
     await expect(input).toBeVisible();
     await expect(page.locator('#auxtho .wf-draft-image')).toHaveCount(0);
     const requests = [];
@@ -97,8 +105,9 @@ for (const [lang, width, question] of [
     const rows = evidence.locator('mark[data-row-id]');
     await expect(rows).toHaveCount(12);
     await expect(rows.last()).toHaveAttribute('data-row-id', 'ROW-12');
-    await evidence.locator('a[href="#wf-screen-2"]').click();
-    await expect(page.locator('[data-review-step="2"]')).toHaveAttribute('aria-current','step');
+    await expect(evidence.locator('a.draft-recording')).toHaveAttribute('href','/products/auxtho/?lang='+lang+'#review-example');
+    await expect(evidence.locator('a.draft-recording')).toHaveAttribute('rel','noopener');
+    await page.keyboard.press('Escape');
     await reset.click();
     await expect(input).toHaveValue('');
     await expect(demo.locator('.draft-result')).toHaveCount(0);
@@ -134,48 +143,42 @@ for (const [suffix, family, lang, other] of [
   });
 }
 
-test('the previous homepage never renders while the new homepage script is loading', async ({ page }) => {
+test('only the reviewed V4 landing page is present before its script loads', async ({ page }) => {
   let releaseScript;
-  const scriptReady = new Promise(resolve => { releaseScript = resolve; });
-  await page.route(/\/assets\/auxtho-overview-20261026\/home\.[a-f0-9]+\.js$/, async route => {
-    await scriptReady;
+  const ready = new Promise(resolve=>{ releaseScript=resolve; });
+  await page.route(/\/assets\/auxtho-overview-20261026\/review\.[a-f0-9]+\.js$/, async route=>{
+    await ready;
     await route.continue();
   });
-  await page.goto(base + '/?lang=ko', { waitUntil: 'commit' });
+  await page.goto(base+'/?lang=ko',{waitUntil:'commit'});
   try {
-    // The shared portfolio script sets the locale before the product homepage loads.
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
-    await expect(page.locator('main .hero')).toHaveCount(0);
     await expect(page.locator('#auxtho #pa-headline')).toBeVisible();
     await expect(page.locator('#auxtho [data-example-mount]')).toBeVisible();
-    await expect(page.locator('#auxtho .wf-draft img')).toHaveCount(0);
-  } finally {
-    releaseScript();
-  }
-  await expect(page.locator('#auxtho #pa-headline')).toContainText('금융 문서에');
-  await expect(page.locator('[data-research-record] a')).toHaveAttribute('href', /lang=ko/);
+    await expect(page.locator('.wf-draft img,.wf-hero,.pa-hero,iframe')).toHaveCount(0);
+    await expect(page.locator('main h1')).toHaveCount(1);
+  } finally { releaseScript(); }
+  await expect(page.locator('#pa-headline')).toContainText('AI와 함께하는 금융 업무');
+  await expect(page.locator('[data-research-record] a')).toHaveAttribute('href',/lang=ko/);
 });
 
-test('desktop disclosures can be closed by click, keyboard and Escape', async ({ page }) => {
-  await page.setViewportSize({ width: 1360, height: 900 });
-  await page.goto(base + '/?lang=en');
-  for (const id of ['as-defense-panel','as-whitecell-panel','as-metdol-panel','as-agentrunner-panel']) {
-    const button = page.locator('button[aria-controls="' + id + '"]');
-    await page.mouse.move(1, 1);
-    await button.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-    const box = await button.boundingBox();
-    const actionPoint = { position: { x: Math.floor(box.width * 0.9), y: Math.floor(box.height / 2) } };
-    await button.hover(actionPoint);
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await button.click(actionPoint);
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#' + id)).toHaveAttribute('aria-hidden', 'true');
-    await button.press('Enter');
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await button.press('Space');
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await button.press('Enter');
-    await button.press('Escape');
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
+test('review, security and history disclosures close by click, keyboard and Escape', async ({ page }) => {
+  await page.setViewportSize({width:1360,height:900});
+  await page.goto(base+'/?lang=en');
+  const folds=page.locator('#security details,#console-replay,#auxtho-network details,#budget');
+  await expect(folds).toHaveCount(5);
+  for(const fold of await folds.all()){
+    const toggle=fold.locator('summary');
+    await toggle.click();
+    await expect(fold).toHaveAttribute('open','');
+    await toggle.click();
+    await expect(fold).not.toHaveAttribute('open','');
+    await toggle.press('Enter');
+    await expect(fold).toHaveAttribute('open','');
+    await toggle.press('Space');
+    await expect(fold).not.toHaveAttribute('open','');
+    await toggle.press('Enter');
+    await toggle.press('Escape');
+    await expect(fold).not.toHaveAttribute('open','');
+    await expect(toggle).toBeFocused();
   }
 });
