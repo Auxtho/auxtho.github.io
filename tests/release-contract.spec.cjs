@@ -125,7 +125,7 @@ function createSourceFixture(targetRoot) {
     'CNAME', 'robots.txt', 'sitemap.xml', 'lineage/isp/index.html',
     'proof/release-core/index.html', 'proof/release-core/transcript/index.html',
     'proof/singapore-source-review/index.html',
-    'security/ardamire/index.html', 'proof/workflow-overview/index.html', 'products', 'capabilities', 'demo', 'assets', 'whitecell', 'charter',
+    'security/ardamire', 'proof/workflow-overview/index.html', 'products', 'capabilities', 'demo', 'assets', 'whitecell', 'charter',
     'package.json', 'scripts/release/BOOTSTRAP.md', 'scripts/release/public-files.json',
   ]) copy(relative, targetRoot);
 }
@@ -941,6 +941,7 @@ test('every HTML script reference is query-free and bound to exact SHA-256 bytes
   const htmlFiles = [
     '404.html', 'index.html', 'products/auxtho/index.html', 'privacy.html', 'terms.html',
     'story.html', 'lineage/isp/index.html', 'security/ardamire/index.html',
+    'security/ardamire/cases/index.html', 'security/ardamire/records/index.html', 'whitecell/index.html',
     ...CAPABILITY_HTML_FILES,
   ];
   const referenced = new Set();
@@ -956,16 +957,28 @@ test('every HTML script reference is query-free and bound to exact SHA-256 bytes
   }
   const homeSources=findScriptSources(fs.readFileSync(path.join(root,'index.html'),'utf8'));
   const detailSources=findScriptSources(fs.readFileSync(path.join(root,'products/auxtho/index.html'),'utf8'));
-  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/review.37fc2f38762cd661c0a725dfc78a82c7608ec8f4fc2eebe7546185dd452d44fe.js'));
-  assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'), 'Full walkthrough belongs to the product detail');
-  assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'));
+  assert.ok(homeSources.includes('/assets/auxtho-overview-20261026/review.79db3969f23145b66ea7d34051f1c61656f21e2282fd6286176cd9e8e564b02a.js'));
+  assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/flow.7b4b33b5e955e55fd8b349d3d8b03b13de9db37499a7c9671da4f557af309d04.js'), 'Full walkthrough belongs to the product detail');
+  assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/flow.7b4b33b5e955e55fd8b349d3d8b03b13de9db37499a7c9671da4f557af309d04.js'));
   assert.ok(!homeSources.includes('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'), 'Full walkthrough belongs to the product detail');
   assert.ok(detailSources.includes('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'));
-  assert.equal(referenced.size, 11);
+  // The original 10 shared resources plus five exact scripts for the joint page,
+  // the active scenario comparison and the archived motion exhibit.
+  const defenceScripts = [
+    "/assets/ardamire-motion.cda2fde1fd14e8c4f11e2cb8f85fefb65c9a0485c01a8822e079670868b7abc6.js",
+    "/assets/auxtho-overview-20261026/ardamire-entry.6e1a84cb2439c71510805dc911bdd707b295fd50bbbc3489b3118838bc595dcc.js",
+    "/assets/auxtho-overview-20261026/defence-navigation.dabb7d98bf36085c10d82ee2f098586e806110d1d3b8b1596c51cb2e99460704.js",
+    "/assets/whitecell-20261015/app.ca47ba369e16e14565e84821b64f3cb7b71dae7b5561fd97a6d4ba52f3a1bcca.js",
+    "/assets/whitecell-20261015/cell-field.1ff10979fc8860ae1fb63552454181da5bf433bc6b77a5e8b4c7dadf9e6d447f.js"
+];
+  for (const src of defenceScripts) assert.ok(referenced.has(src), src);
+  assert.ok(referenced.has('/assets/auxtho-overview-20261026/isp.bf21902286a7bbc43a53571cc3630e9ae81b73a62c6c26f8da585bf4953ba32e.js'));
+  assert.ok(referenced.has('/assets/auxtho-overview-20261026/arrows.dacc801790d44ca6069f53aa387295168313567c71b471e0a439e672c2000134.js'));
+  assert.equal(referenced.size, 12 + defenceScripts.length);
   assert.equal(homeSources.filter(source => source.startsWith('/assets/product-access/draft-example/')).length, 1);
   assert.ok(!detailSources.some(source => source.startsWith('/assets/product-access/draft-example/')));
   assert.ok(detailSources.some(s=>/\/auxtho-overview-20261026\/menu\.[a-f0-9]{64}\.js$/.test(s)), "Shared full menu must be present");
-  assert.ok(referenced.has('/assets/auxtho-workflow-20261026/flow.6ef6c8fa038d961aebc432aba81653013ac73d4eb7c709e5f29eac983183ce03.js'), 'Reviewed product workflow script must be present');
+  assert.ok(referenced.has('/assets/auxtho-workflow-20261026/flow.7b4b33b5e955e55fd8b349d3d8b03b13de9db37499a7c9671da4f557af309d04.js'), 'Reviewed product workflow script must be present');
   assert.ok(referenced.has('/assets/auxtho-workflow-20261026/long-term.9231ce1a38ae212b614d8e637c547add4da12fb6a672537106a2a696ff2a465d.js'), 'Reviewed product workflow script must be present');
 
 });
@@ -974,6 +987,7 @@ test('every candidate stylesheet URL carries the exact SHA-256 of its bytes', ()
   const htmlFiles = [
     '404.html', 'index.html', 'products/auxtho/index.html', 'privacy.html', 'story.html', 'terms.html',
     'lineage/isp/index.html', 'security/ardamire/index.html',
+    'security/ardamire/cases/index.html', 'security/ardamire/records/index.html', 'whitecell/index.html',
     ...CAPABILITY_HTML_FILES,
   ];
   for (const relative of htmlFiles) {
@@ -1030,7 +1044,7 @@ test('every candidate-rendered film and caption URL carries the exact SHA-256 of
       referenced.add(source);
     }
   }
-  assert.ok(referenced.has('/assets/product-access/review-film-v4.mp4?sha256=1143711d7a60353b2f74a3ab4a1f171b055aeff00e56a1113397cb306a542da5'));
+  assert.ok(referenced.has('/assets/product-access/review-film-v4.mp4?sha256=fd3e74a045669132f3f5c0a16edeb27293337f3df48b707071a2e0ba3d7a3d1e'));
   assert.ok(referenced.has('/assets/product-access/review-film-v4.en.vtt?sha256=8064b0769ac7e4306105ea4c46a0ce17079683dafe91c8591c1afbd60e7ede87'));
   assert.ok(referenced.has('/assets/product-access/review-film-v4.ko.vtt?sha256=08eaa5e25ccec1051d7d5683afd1d959431ace0293a0e5037dfb2735dabecd36'));
   assert.ok(referenced.has('/assets/product-access/trust-network-loop.mp4?sha256=163633bed8a0aea35e738c297fc54cfac276dea8135ae6b70fab3f871e9be4ca'));
@@ -1754,7 +1768,21 @@ test('Capability Library capture manifest binds every used product image and exc
 test('public research and trust routes are stable, scoped, and buyer-readable', () => {
   const index = fs.readFileSync(path.join(root, 'proof/workflow-overview/index.html'), 'utf8');
   const isp = fs.readFileSync(path.join(root, 'lineage', 'isp', 'index.html'), 'utf8');
-  const ardamire = fs.readFileSync(path.join(root, 'security', 'ardamire', 'index.html'), 'utf8');
+  const entrance = fs.readFileSync(path.join(root, 'security', 'ardamire', 'index.html'), 'utf8');
+  const whiteEntry=fs.readFileSync(path.join(root,'whitecell/index.html'),'utf8');
+  assert.ok(entrance.includes('<title>Ardamire Defense Layer | Auxtho</title>'));
+  assert.ok(whiteEntry.includes('<title>WhiteCell · Detection and investigation | Ardamire</title>'));
+  for (const [html, route] of [[entrance,'security/ardamire'],[whiteEntry,'whitecell']]) {
+    assert.ok(html.includes('rel="canonical" href="https://auxtho.com/'+route+'/"'));
+    assert.ok(html.includes('property="og:url" content="https://auxtho.com/'+route+'/"'));
+  }
+  assert.equal(entrance.split('<body')[1],whiteEntry.split('<body')[1]);
+  assert.ok(entrance.includes('/security/ardamire/cases/') && entrance.includes('id="whitecell-field"'));
+  const cases=fs.readFileSync(path.join(root,'security/ardamire/cases/index.html'),'utf8');
+  assert.match(cases,/Ardamire Defense Layer/);
+  assert.ok(cases.includes('data-risk="1"') && cases.includes('data-lane="0"') && cases.includes('#backend-tests'));
+  assert.ok(entrance.includes('/security/ardamire/records/') && entrance.includes('/whitecell/development-note-2026-12-11/'));
+  const ardamire = fs.readFileSync(path.join(root, 'security', 'ardamire', 'records', 'index.html'), 'utf8');
   const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
   const publicFiles = JSON.parse(fs.readFileSync(
     path.join(root, 'scripts', 'release', 'public-files.json'),
@@ -1805,7 +1833,9 @@ test('public research and trust routes are stable, scoped, and buyer-readable', 
   assert.match(isp, /Capture intent &rarr; Bind authority &rarr; Return evidence/i);
   assert.match(isp, /Move from request to an accountable handoff/i);
   assert.match(isp, /Record whether the work is ready, passed, partial, or blocked/i);
-  assert.match(isp, /Open public package/i);
+  assert.ok(isp.includes('href="https://github.com/AuxthoAdmin/isp-public-proof-package" target="_blank" rel="noopener noreferrer">Open public package</a>'));
+  assert.ok(isp.includes('href="https://github.com/AuxthoAdmin/isp-public-proof-package/tree/45ba6c5996c2ccba7d82e19760c9bd81a8ff2052" target="_blank" rel="noopener noreferrer">View pinned revision</a>'));
+  assert.ok(isp.indexOf('Open public package') < isp.indexOf('View pinned revision'));
   assert.match(isp, /Auxtho App presents the selected work and its supporting evidence for review/i);
   assert.match(isp, /Discuss one workflow/i);
   assert.doesNotMatch(isp, /AgentRunner/i);

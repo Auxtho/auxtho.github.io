@@ -7,16 +7,16 @@
   const initialAria=new Map(qa('[aria-label]').map(e=>[e,e.getAttribute('aria-label')]));
   const initialAlt=new Map(qa('img[alt]').map(e=>[e,e.alt]));
   const english = Object.fromEntries(qa('[data-i18n]').map((e) => [e.dataset.i18n, e.textContent.trim()]));
-  english.title = 'Inspect the source. Make the decision. Open the record again.';
+  english.title = 'What if the report changes after approval?';
   const ko = {
-    skip:'워크스루로 바로 이동', library:'Capability Library',
+    skip:'검토 체험으로 이동', library:'Capability Library',
     eyebrow:'금융 보고서의 검토부터 결과 기록까지',
-    title:'근거를 확인하고 결정합니다. 나중에도 그 기록을 다시 엽니다.',
-    intro:'보고서의 검토 대상 문장을 Auxtho가 원문과 대조합니다. 수정하거나 판단할 항목을 이유와 함께 정리하고, 담당자가 검토해 최종 결정합니다.',
-    format:'보고서 검토 체험 · 실제 제품 화면',start:'보고서 검토 시작 →',
+    title:'승인 후 보고서 문구가 바뀌면 어떻게 될까요?',
+    intro:'보고서의 검토 대상 문장을 Auxtho가 원문과 대조합니다. 수정안을 검토해 승인 여부를 결정한 뒤, 문구를 바꾸면 기존 승인이 어떻게 처리되는지 확인해 보세요.',
+    format:'안내 체험 · 합성 보고서 · 2026년 8월 29일 기준 자료',start:'보고서 검토 시작 →',
     step1:'검토할 업무',step2:'원문과 검토 항목',step3:'담당자의 결정',step4:'처리 결과 기록',step5:'과거 검토 기록',step6:'당시 과정 확인',reset:'처음부터',
-    exampleLabel:'검토 체험 · MAS 원문 검토',workTitle:'데이터 백업에 관한 보고서를 검토합니다.',
-    workIntro:'보고서가 원문보다 더 강한 요구사항을 담고 있습니다. 근거와 수정안을 확인하고, 승인 여부를 결정해 보세요.',
+    exampleLabel:'검토 체험 · MAS 원문 검토',workTitle:'데이터 백업 요건 검토',
+    workIntro:'초안은 의견수렴안에 담긴 제안을 이미 시행 중인 의무로 설명합니다. 근거와 수정안을 확인하고, 승인 여부를 결정해 보세요.',
     documentLabel:'AI가 작성을 도운 초안 · 버전 1.0',documentTitle:'데이터 백업 검토 보고서',
     documentContext:'검토할 부분: 백업 관련 제안을 설명한 문장.',
     preparedTitle:'Auxtho가 준비한 검토 내용',
@@ -220,6 +220,9 @@
     state.language=language;
     document.documentElement.lang=language === 'en' ? 'en-SG' : 'ko-KR';
     document.documentElement.dataset.language=language;
+    const trial = document.querySelector('a[data-i18n="contact"]');
+    trial.href = '/?lang='+language+'#trial';
+    document.querySelector('.site-header a').href='/?lang='+language;
     qa('[data-i18n]').forEach((e) => { const value=t(e.dataset.i18n); e.textContent=/^H[1-6]$/.test(e.tagName) ? headingCopy(value) : value; });
     initialAria.forEach((value,e)=>e.setAttribute('aria-label',value));
     initialAlt.forEach((value,e)=>{e.alt=value;});
@@ -229,6 +232,11 @@
       qa('[data-stage="6"] .evidence-scroll').forEach(e=>e.setAttribute('aria-label','사고 대응 제품 화면. 옆으로 스크롤하여 확인하세요.'));
       const alts={'exact-source-page.png':'C1의 실제 제품 원문 화면. Notice 3쪽의 해당 문구가 노란색으로 표시돼 있습니다.','release-receipt-readback.png':'합성 로컬 처리 결과. 담당자 결정, 허용된 행동과 처리 확인 결과가 연결돼 있습니다.','decision-receipt.png':'원문 추적 정보와 검토 연결 정보를 보여주는 Audit 기록 화면 예시입니다.','impact-inventory.png':'합성 로컬 사고에서 영향을 받은 처리 기록 1건을 표시한 제품 화면입니다.','notification-boundary.png':'적용할 통보 기준이 확인되지 않아 책임 있는 담당자가 판단하도록 남긴 제품 화면입니다.','response-package.png':'합성 로컬 사고의 대응 기록과 해당 기록 식별정보를 확인한 제품 화면입니다.'};
       qa('img[alt]').forEach(e=>{const key=Object.keys(alts).find(k=>e.src.includes(k));if(key)e.alt=alts[key];});
+    }
+    for(const link of document.querySelectorAll('a[href^="/capabilities/"],a[href^="/proof/"]')) {
+      if(!link.dataset.enLabel)link.dataset.enLabel=link.textContent.trim();
+      if(!link.dataset.i18n)link.textContent=link.dataset.enLabel;
+      if (language==='ko') link.textContent=link.textContent.replace('Capability Library','기능 안내').replace(/\s*[→↗]?$/,' · 영문');
     }
     q('[data-language-toggle]').textContent=local('한국어','English');
     q('[data-language-toggle]').setAttribute('aria-label',local('Switch to Korean','영어로 전환'));
@@ -295,7 +303,7 @@
       const steps=node('ol');
       for (const text of [local('Preserve the reviewed version, decision and permitted action.','검토본, 결정, 허용된 행동을 보존합니다.'),local('Record the missing or mismatched confirmation.','처리 확인 기록의 누락이나 불일치를 남깁니다.'),local('Prepare reconciliation without automatic retry.','자동 재시도 없이 확인·조정을 준비합니다.')]) steps.append(node('li',text));
       content.append(steps);
-      const link=node('a',t('incidentProof'));link.href='/capabilities/incident-reconstruction-recovery/#recovery-case';content.append(link);
+      const link=node('a',t('incidentProof'));link.href='/capabilities/incident-reconstruction-recovery/#recovery-case';if(state.language==='ko')link.textContent+=' · 영문';content.append(link);
     }
     q('[data-dialog]').showModal();
     document.body.classList.add('dialog-open');

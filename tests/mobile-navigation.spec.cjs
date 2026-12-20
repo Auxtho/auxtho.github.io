@@ -5,7 +5,7 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
-const js=fs.readFileSync(path.join(root,'assets/portfolio-20261009/app.7e045265537cf5dd78f080cfd18232d79d8ee8c96dffa107c805d58ae45f59af.js'),'utf8');
+const js=fs.readFileSync(path.join(root,'assets/portfolio-20261009/app.8b89c32e2f8151399f4703423fdeb3072189f909e63f1473a1c27a77adec905b.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'assets/portfolio-20261009/styles.css'),'utf8');
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 

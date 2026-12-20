@@ -115,6 +115,15 @@
       window.history.replaceState(window.history.state, '', selectedUrl.pathname + selectedUrl.search + selectedUrl.hash);
     }
     document.documentElement.lang = language;
+    const defense=document.querySelector('[data-defense]'), notes=document.querySelector('[data-log]');
+    if(defense && notes){
+      defense.lang=language;
+      notes.lang=language;
+      defense.href='/security/ardamire/cases/?lang='+language;
+      defense.textContent=language==='ko'?'Ardamire 시험 사례 ↗':'Ardamire test cases ↗';
+      notes.href='/evidence-notes.html?lang='+language+'&product=WhiteCell#notes-'+language;
+      notes.textContent=language==='ko'?'개발노트':'Development notes';
+    }
     document.querySelectorAll('[data-i18n]').forEach(element => {
       const value = copy[language][element.dataset.i18n];
       if (value !== undefined) setText(element, value);

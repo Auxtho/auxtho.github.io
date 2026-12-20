@@ -256,7 +256,7 @@ test('Common footers gain one language-correct charter link and preserve all exi
  for(const lang of ['en','ko'])for(const route of ['/',...Object.keys(contract.products).map(id=>'/products/'+id+'/')]){
   const footer=decorateFooter(render(route,lang).footer,lang);
   const info=all(parse5.parseFragment(footer),n=>attr(n,'class')==='footer-information')[0];
-  assert.deepEqual(all(info,n=>n.tagName==='a').map(n=>[text(n),attr(n,'href')]),[...contract.company.informationLinks,[lang==='ko'?'AI 헌장':'AI Charter','/charter/?lang='+lang]]);
+  assert.deepEqual(all(info,n=>n.tagName==='a').map(n=>[text(n),attr(n,'href')]),[...(lang==="ko"?contract.company.informationLinksKo:contract.company.informationLinks),[lang==='ko'?'AI 헌장':'AI Charter','/charter/?lang='+lang]]);
   assert.equal(decorateFooter(footer,lang),footer);
   if(route==='/'){
    const landing=read('index.html');

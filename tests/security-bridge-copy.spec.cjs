@@ -62,8 +62,8 @@ test('All six indexable pages match the final runtime main, footer and navigatio
   const html=fs.readFileSync(path.join(root,route.slice(1)+'index.html'),'utf8');
   if(route==='/'){
    const sha=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
-   assert.equal(sha(html),'2067bd1f394191ad5d2604187fb2d60abd422627f3dd35d20d1b2f64bdaac661');
-   assert.equal((html.match(/data-ko="/g)||[]).length,152);
+   assert.equal(sha(html),'6b1433f5acab9c41fa511ac527021eab21be163bdfc73d5def7867ed14b07a12');
+   assert.equal((html.match(/data-ko="/g)||[]).length,177);
    assert.equal((html.match(/<main /g)||[]).length,1);
    assert.match(html,/<header id="home">[\s\S]*<main [\s\S]*<footer>/);
    for(const id of ['case','replay','security','software','technology','company-resources','trial']){

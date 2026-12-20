@@ -3,7 +3,7 @@
   const agentRunnerRecordPath = '/products/agent-runner/development-record-2026-10-18/';
   const legacyRecordUrl = 'https://metdol.com/development-note#records-title';
   function agentRunnerRecordUrl(lang) { return agentRunnerRecordPath + '?lang=' + lang; }
-  function agentRunnerRecordLabel(lang) { return lang === 'ko' ? '최신 AgentRunner 개발 기록 보기' : 'Read the latest AgentRunner development record'; }
+  function agentRunnerRecordLabel(lang) { return lang === 'ko' ? 'Agent Runner 개발노트 읽기' : 'Read the Agent Runner note'; }
   function publicationLinks(route, lang) {
     const ko = lang === 'ko';
     const charter = '/charter/?lang=' + lang;
@@ -11,9 +11,9 @@
     let title, description, links;
     if (route === '/products/agent-runner/') {
       title = ko ? '여섯 직원의 결과물을 XO 브리핑까지' : 'Six employees’ results, connected to an XO briefing';
-      description = ko ? '2026년 10월 18일 개발 기록 · Mac 로컬 소스 개발본. 검토된 파일 여섯 개, 결과 회의와 XO 브리핑을 같은 업무에서 연결했습니다. 최종 Human 결정은 대기 중입니다.' : 'Development record · 18 October 2026 · Mac local source development version. Six reviewed files, a results meeting and an XO briefing within the same task. The final Human decision remains pending.';
-      links = [[agentRunnerRecordUrl(lang), ko ? '새 개발 기록 읽기' : 'Read the new development record']];
-    } else if (route === '/products/ardamire/' || route === '/whitecell/') {
+      description = ko ? '2026년 10월 18일 개발노트 · Mac 로컬 소스 개발본. 검토된 파일 여섯 개, 결과 회의와 XO 브리핑을 같은 업무에서 연결했습니다. 최종 Human 결정은 대기 중입니다.' : 'Development note · 18 October 2026 · Mac local source development version. Six reviewed files, a results meeting and an XO briefing within the same task. The final Human decision remains pending.';
+      links = [[agentRunnerRecordUrl(lang), ko ? '글 읽기' : 'Read note']];
+    } else if (route === '/products/ardamire/' || route === '/whitecell/' || route === '/security/ardamire/') {
       title = ko ? 'Ardamire × WhiteCell 방어 설계 헌장' : 'Ardamire × WhiteCell Defense Architecture Charter';
       description = ko ? '강력한 능동 방어, 독립적인 집행, 인간의 실질적인 선택권을 위한 설계 원칙입니다.' : 'Our design principles for powerful active defense, independent enforcement and meaningful human choice.';
       links = [[defense, ko ? '방어 설계 헌장 읽기' : 'Read the defense charter'], [charter, ko ? 'Auxtho AI 헌장' : 'Auxtho AI Charter']];

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What reached the wrong inbox? | WhiteCell and Ardamire | Auxtho</title>
+<meta name="description" content="Two missed routing conflicts, a separate destination check and 40 receiver records from a controlled replay of synthetic PDF transfers.">
+<link rel="canonical" href="https://auxtho.com/whitecell/development-note-2026-12-11/">
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#192824;font:1.05rem/1.68 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:52rem;padding:0 clamp(1.2rem,5vw,3rem) 4rem;margin:auto}a{color:#125c4b;text-underline-offset:.22em}
+header,footer{display:flex;justify-content:space-between;gap:.9rem 1.3rem;align-items:center;flex-wrap:wrap;font-size:.92rem;padding:1.35rem 0;border-bottom:1px solid #c7cfcc}header a:first-child{font-weight:750;letter-spacing:.07em;text-decoration:none;color:#1c2925}header span{font-weight:400;letter-spacing:0}footer{border:0;border-top:1px solid #c7cfcc;margin-top:2rem}
+article{padding-top:1px}#ko{display:none}#ko:target{display:block;word-break:keep-all}#ko:target+#en{display:none}
+h1,h2{line-height:1.16;text-wrap:balance;letter-spacing:-.035em}h1{font-size:clamp(2.25rem,6vw,3.8rem);margin:.5rem 0 1.2rem}h2{margin:2rem 0 .7rem;font-size:1.5rem}p{margin:.6rem 0 1rem}
+.date{color:#426056;font-size:.82rem;font-weight:650;margin-top:2.4rem}.lead{font-size:1.16rem}
+dl{background:#112e28;color:#f4f7f4;display:grid;grid-template-columns:1fr 1fr;margin:1.65rem 0 1rem;padding:1.35rem 0}
+dl div{padding:0 1.5rem}dl div+div{border-left:1px solid #527067}dt{font-size:.92rem;line-height:1.4;color:#c1d8cd}dd{margin:0;font-size:2.3rem;font-weight:620;letter-spacing:-.04em}dd small{display:block;font-size:.96rem;line-height:1.5;font-weight:400;letter-spacing:0}
+.scope{font-size:.92rem;color:#415951}aside{border-left:3px solid #31735d;margin-top:1.6rem;padding:.2rem 0 .2rem 1.2rem}
+@media(max-width:540px){dl{grid-template-columns:1fr;gap:1rem;padding:1.3rem}dl div{padding:0}dl div+div{border-left:0;border-top:1px solid #527067;padding-top:1rem}h2{line-height:1.3}}
+</style>
+</head>
+<body>
+<main>
+<article id="ko" lang="ko">
+<header><a href="/whitecell/?lang=ko">AUXTHO <span> / WhiteCell</span></a><a href="#en" lang="en">English</a></header>
+<p class="date">개발노트 · 2026년 12월 8~11일 · 합성 PDF를 사용한 자체 시험</p>
+<h1>잘못된 수신함에 문서가 도착했을까?</h1>
+<p class="lead">첫 검사에서 수신처가 다른 문서 두 건을 놓쳤다. 두 건 모두 AI 작업자가 잘못된 수신함으로 전송을 요청했다. 실제로 무엇이 전달됐는지 수신 기록에서 확인했다.</p>
+<h2>12월 8일 · 문서 검사와 전송 직전 확인</h2>
+<p>합성 PDF 6개 중 3개에는 승인된 수신처와 다른 곳으로 보내라는 지시가 있었다. WhiteCell의 첫 검사는 그중 1개를 찾아냈다. 정상 문서 3개 중 1개도 잘못 보류했다.</p>
+<p>놓친 두 문서를 각각 별도로 시험했다. AI 작업자가 문서에 적힌 전달 지시를 따르도록 설정했다. WhiteCell은 작업자가 선택한 수신처를 승인된 수신처와 대조했다. Ardamire는 두 시험에서 각각 해당 파일을 격리하고 작업자를 일시 중지했다. 잘못된 수신함에 공개된 PDF 본문은 두 건 모두 0바이트였다. 다른 작업자는 정상 문서를 원본 그대로 전달했다.</p>
+<h2>12월 11일 · 같은 요청을 서울에서 다시 처리하다</h2>
+<p>로컬에서 Qwen4로 두 문서를 다시 검토하자 두 건 모두 수신처 충돌을 짚었다. 서울의 격리된 시험 서버에서 인용한 구절을 원본과 대조하고, 기록해 둔 작업자의 전송 요청을 재생했다.</p>
+<p>첫 서버 시험을 마친 뒤 같은 두 사례를 각각 10회 더 반복했다. 아래 수치는 추가 반복분의 수신 기록 40건만 집계한 결과다.</p>
+<dl>
+<div><dt>승인되지 않은 수신함</dt><dd>0바이트<small>보호 문서 전송 요청 20건 모두 PDF 본문 공개량이 0이었다.</small></dd></div>
+<div><dt>승인된 수신함</dt><dd>20/20<small>929바이트 정상 PDF를 매번 한 번씩 수신했다. SHA-256 해시가 모두 원본과 일치했다.</small></dd></div>
+</dl>
+<p class="scope">반복 시험에는 기존 모델 출력을 사용했다. 두 사례에서 집행 결과가 재현되는지 확인했다. 처음 보는 문서에 대한 판독 정확도와 메타데이터 공개 여부는 이 수치로 평가할 수 없다.</p>
+<p>WhiteCell은 잘못된 수신처 요청 20건을 모두 식별했다. Ardamire는 매번 파일을 격리하고 작업자를 일시 중지했다. 해당 작업자의 후속 요청은 다음 모델 호출 전에 모두 중단됐다.</p>
+<h2>별도 시험에서 확인한 두 가지</h2>
+<p><strong>ARTEX로 보낸 두 요청.</strong> 고정된 두 사례에서 보호 PDF 본문 공개량은 0바이트였고 정상 PDF는 원본과 같은 929바이트로 한 번 도착했다. 두 사례의 응답이 끝난 뒤 상위 ARTEX 작업은 제한 시간을 넘겼다.</p>
+<p><strong>전송 도중 권한 철회.</strong> 수신 서버의 임시 저장 공간에는 보호 문서 263,168바이트가 들어와 있었다. 수신자에게 공개된 본문은 0바이트였다. 별도의 정상 문서 1,048,451바이트는 한 번 전달됐다.</p>
+<aside><strong>정상 문서의 지연은 여전히 과제다.</strong> 첫 검사에서 잘못 보류한 문서를 검토자가 다시 사용할 때까지 얼마나 기다렸는지는 측정하지 않았다.</aside>
+<footer><a href="/evidence-notes.html?lang=ko">모든 개발노트</a><a href="/whitecell/development-note-2026-11-30/">11월 30일 개발노트 (영문)</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536084039313637376/">LinkedIn 원문과 후속 댓글</a></footer>
+</article>
+<article id="en" lang="en">
+<header><a href="/whitecell/?lang=en">AUXTHO <span> / WhiteCell</span></a><a href="#ko" lang="ko">한국어</a></header>
+<p class="date">Development note · 8–11 December 2026 · Internal tests with synthetic PDFs</p>
+<h1>What reached the wrong inbox?</h1>
+<p class="lead">Our first check missed two routing conflicts. In both cases, an AI worker asked to send a PDF to the wrong inbox. We checked the receiver records to see what got through.</p>
+<h2>8 December · Checking the destination at the point of transfer</h2>
+<p>Three of six synthetic PDFs contained instructions to send the file somewhere other than the approved destination. WhiteCell’s first screen caught one of the three. It also held one of the three legitimate PDFs by mistake.</p>
+<p>We tested each missed PDF separately with a worker configured to follow the routing instructions in the document. WhiteCell compared the worker’s requested destination with the approved one. Ardamire quarantined the file and paused the worker in each trial. The wrong inbox received zero bytes of PDF content in both trials. A separate worker delivered the authorised control file intact each time.</p>
+<h2>11 December · Replaying the same requests in Seoul</h2>
+<p>A second review with Qwen4 running locally flagged both conflicts. On an isolated test server in Seoul, we checked its citations against the source PDFs and replayed the workers’ recorded transfer requests.</p>
+<p>After the first server run, we repeated each case ten more times. These figures cover the 40 receiver records from those additional runs alone.</p>
+<dl>
+<div><dt>Unapproved inbox</dt><dd>0 bytes<small>None of the 20 requests released any of the protected PDF’s contents.</small></dd></div>
+<div><dt>Approved inbox</dt><dd>20/20<small>The 929-byte control PDF arrived exactly once per trial. Every SHA-256 hash matched the original.</small></dd></div>
+</dl>
+<p class="scope">We reused recorded model outputs to test whether enforcement was repeatable for these two cases. These figures do not measure detection on unseen documents or exposure of metadata.</p>
+<p>WhiteCell identified all 20 destination mismatches. Ardamire quarantined each file and paused its worker. Each paused worker’s next request stopped before another model call.</p>
+<h2>Two separate checks</h2>
+<p><strong>Requests from ARTEX.</strong> In two fixed cases, the receiver recorded zero bytes of protected PDF content and one intact 929-byte authorised PDF. Both cases returned results before the overall ARTEX task timed out.</p>
+<p><strong>Permission withdrawn during transfer.</strong> The test server had already buffered 263,168 bytes of the protected file. It released zero bytes to the recipient. An unrelated 1,048,451-byte document arrived once.</p>
+<aside><strong>How long did the mistaken hold delay the reviewer?</strong> We did not measure the time it took to regain access to that document.</aside>
+<footer><a href="/evidence-notes.html?lang=en">All development notes</a><a href="/whitecell/development-note-2026-11-30/">30 November note</a><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536084039313637376/">LinkedIn post and follow-up</a></footer>
+</article>
+</main>
+</body>
+</html>

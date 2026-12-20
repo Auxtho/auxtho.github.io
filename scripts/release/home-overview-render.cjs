@@ -9,7 +9,7 @@ function composeHome(html,lang){
  return heroMarkup(lang==='ko')+markup(lang==='ko').replace('<div data-as-record-slot></div>',raw(record)).replace('<div data-as-charter-slot></div>',raw(reading))+raw(contact);
 }
 function detailAnchors(html,lang='en'){
- const content=detailStory(lang==='ko');
+ const content=detailStory(lang==='ko').replace('href="#actual-evidence"','href="#verification"');
  return html.replace('<section class="detail-main"',content+'<span id="auxtho-workflow" data-as-flow-anchor aria-hidden="true"></span><span id="auxtho-insurance" data-as-flow-anchor aria-hidden="true"></span><section class="detail-main"')
    .replace('<section class="contact-section"','<span id="auxtho-network" data-as-flow-anchor aria-hidden="true"></span><section class="contact-section"');
 }

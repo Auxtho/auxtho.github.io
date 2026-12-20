@@ -35,7 +35,7 @@ test('Company hero and footer slogans remain the reviewed bilingual brand, not f
    assert.deepEqual(links(company).at(-1),[contract.company.contact,'mailto:'+contract.company.contact]);
    assert.equal(clean(find(footer,n=>hasClass(n,'footer-copyright'))[0]),contract.company.copyright);
    const info=find(footer,n=>hasClass(n,'footer-information'))[0];
-   assert.deepEqual(links(info),contract.company.informationLinks);
+   assert.deepEqual(links(info),lang==="ko"?contract.company.informationLinksKo:contract.company.informationLinks);
   }
  }
 });
@@ -93,7 +93,7 @@ test('WhiteCell retains its approved dedicated navigation, product slogans and c
  const footer=find(html,n=>n.tagName==='footer')[0];assert.ok(footer);
  assert.ok(clean(footer).includes('© 2026 Auxtho Inc.'));
  const footerLinks=links(footer).map(x=>x[1]);
- for(const url of ['https://auxtho.com/privacy.html','https://auxtho.com/terms.html','https://auxtho.com/products/ardamire/'])assert.ok(footerLinks.includes(url),url);
+ for(const url of ['https://auxtho.com/privacy.html','https://auxtho.com/terms.html','/security/ardamire/cases/?lang=en','/evidence-notes.html?lang=en&product=WhiteCell#notes-en'])assert.ok(footerLinks.includes(url),url);
  assert.ok(html.includes('https://auxtho.com/'));
 });
 

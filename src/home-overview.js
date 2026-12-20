@@ -38,9 +38,8 @@
     return ko ? '금융 문서 검토 | Auxtho' : 'Financial document review | Auxtho';
   }
 
-  function trialEmail(ko) {
-    const subject = ko ? 'Auxtho 체험 계정 신청' : 'Auxtho trial account request';
-    return 'mailto:hello@auxtho.com?subject=' + encodeURIComponent(subject);
+  function trialPath(ko) {
+    return '/?lang=' + (ko ? 'ko' : 'en') + '#trial';
   }
 
   function reviewWalkthrough(ko) {
@@ -101,7 +100,7 @@
         <h1 id="pa-headline">${t('금융 문서에<br>물어보세요', 'Ask about your financial documents')}</h1>
         <p class="wf-lead">${t('검토 모드를 고르고 평소 쓰는 말로 요청하세요. 보고서에서 근거가 된 원문을 열고, 담당자가 어느 판본을 승인했는지 확인할 수 있습니다.', 'Choose a review mode and ask in plain language. Open the evidence behind a finding and see which version your reviewer approved.')}</p>
         <div class="pa-actions">
-          <a class="pa-main-link" href="${trialEmail(ko)}">${t('체험 계정 신청', 'Request a trial account')} <span aria-hidden="true">↗</span></a>
+          <a class="pa-main-link" href="${trialPath(ko)}">${t('팀 체험 신청', 'Request a guided trial')} <span aria-hidden="true">↗</span></a>
           <div class="wf-secondary-actions">
             <a class="pa-film-link" href="#usage-film">${t('90초 영상 보기', 'Watch the 90-second film')}</a>
             <a class="pa-login" href="https://app.auxtho.com/">${t('기존 계정 로그인', 'Sign in to Auxtho')} <span aria-hidden="true">↗</span></a>
@@ -168,11 +167,11 @@
       ['1:02', t('10월 13일에 저장된 비교에서는 같은 입력과 정책으로 두 모델이 다른 답을 냈습니다.', 'In a separate 13 October comparison, two models gave different answers under the same recorded inputs and policy.')],
       ['1:14', t('별도의 10월 13일 보고서 기록에서 파일 생성과 관련 이벤트를 확인합니다.', 'Inspect file creation and its related events in a separate 13 October report record.')]
     ];
-    return `<section class="gr-film" id="usage-film" aria-labelledby="gr-film-title"><p class="gr-meta">${t('90초 · 영어 화면 · 한영 자막 · 배경음악', '90 seconds · English on-screen text · EN/KO captions · music')}</p>
+    return `<section class="gr-film" id="usage-film" aria-labelledby="gr-film-title"><p class="gr-meta">${t('90초 · 무음 · 영어 화면 · 한영 자막', '90 seconds · Silent · English on-screen text · EN/KO captions')}</p>
       <h3 id="gr-film-title">${t('£120,000의 근거와 검토자 인계', 'From a £120,000 finding to reviewer handoff')}</h3>
       <p>${t('실제 App과 Console에서 촬영한 합성 사례입니다. 원장과 요약표의 합계를 비교한 뒤, 같은 보고서의 승인 기록과 파일을 반출할 수 있는지 확인합니다. 이어서 별도의 로컬 운영 보드 시연과 날짜가 표시된 조사·Replay 사례를 보여줍니다.', 'Follow an August ledger comparison into the handoff for the same saved report. The recorded decision and the export check are visible together. This film uses edited product screens from synthetic cases. The Operator Board demonstration was run locally. The later investigations and Replay results carry their own dates.')}</p>
       <video width="1920" height="1080" controls playsinline preload="none" poster="/assets/product-access/review-film-v2-poster.jpg?sha256=553eb8ff271ebeaa691b8cab97e4af0c22d5bf1cefbfecd74078f1447a723959" aria-label="${t('Auxtho 금융 문서 검토 및 인계 영상', 'Auxtho financial document review and handoff film')}">
-        <source src="/assets/product-access/review-film-v4.mp4?sha256=1143711d7a60353b2f74a3ab4a1f171b055aeff00e56a1113397cb306a542da5" type="video/mp4">
+        <source src="/assets/product-access/review-film-v4.mp4?sha256=fd3e74a045669132f3f5c0a16edeb27293337f3df48b707071a2e0ba3d7a3d1e" type="video/mp4">
         <track kind="captions" src="/assets/product-access/review-film-v4.en.vtt?sha256=8064b0769ac7e4306105ea4c46a0ce17079683dafe91c8591c1afbd60e7ede87" srclang="en" label="English">
         <track kind="captions" src="/assets/product-access/review-film-v4.ko.vtt?sha256=08eaa5e25ccec1051d7d5683afd1d959431ace0293a0e5037dfb2735dabecd36" srclang="ko" label="한국어"${ko ? ' default' : ''}>
       </video>
@@ -244,7 +243,13 @@
     const t = (k, e) => ko ? k : e;
     const lang = ko ? 'ko' : 'en';
     const mas = 'https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions';
-    return `<section id="review-example" class="gr-detail" aria-labelledby="gr-case-title"><div class="gr-wrap">
+    return `<nav class="gr-jumps" aria-label="${t('제품 안내 목차','On this page')}">
+        <a href="#review-example">${t('원문 대조','Source review')}</a>
+        <a href="#gr-handoff-title">${t('승인과 반출','Approval and export')}</a>
+        <a href="#console-replay">Replay</a>
+        <a href="#actual-evidence">${t('검증 기록','Test records')}</a>
+        <a href="/?lang=${lang}#trial">${t('팀 체험 신청','Request a trial')} ↗</a>
+      </nav><section id="review-example" class="gr-detail" aria-labelledby="gr-case-title"><div class="gr-wrap">
       <p class="gr-meta">${t('8월 합성 금융 문서 · 저장된 보고서 판본 2', 'August synthetic financial documents · Saved report version 2')}</p>
       <h2 id="gr-case-title">${t('보고서의 £120,000은 어디에서 왔을까요?', 'Where did the £120,000 in the report come from?')}</h2>
       <p class="gr-deck">${t('8월 원장 12행(S1)과 요약표 한 행(S2)의 합계는 각각 £120,000이었고 차이는 £0이었습니다. 검토자는 보고서의 문장을 열어 계산에 쓰인 원장 행을 직접 읽을 수 있습니다.', 'The August ledger has 12 entries (S1). The summary has one row (S2). Each source totals £120,000. The difference was £0. A reviewer could open the finding and read the ledger rows used in the calculation.')}</p>
@@ -254,7 +259,7 @@
       </div>
       <nav class="gr-links" aria-label="${t('사례와 체험', 'Walkthrough and trial access')}"><a href="#gr-handoff-title">${t('같은 판본의 발행 승인 기록과 반출 차단 사유 보기', 'See the release approval and export hold for this version')} ↓</a>
         <a href="#walkthrough">${t('10월 7일 별도 사례에서 승인본 저장 과정 보기', 'Watch the separate 7 October example of an approved file being saved')} ↗</a>
-        <a href="${trialEmail(ko)}">${t('체험 계정 신청', 'Request a trial account')} ↗</a><a href="https://app.auxtho.com/">${t('기존 계정 로그인', 'Sign in to Auxtho')} ↗</a></nav>
+        <a href="${trialPath(ko)}">${t('팀 체험 신청', 'Request a guided trial')} ↗</a><a href="https://app.auxtho.com/">${t('기존 계정 로그인', 'Sign in to Auxtho')} ↗</a></nav>
 
       ${usageFilm(ko)}
       <section class="gr-film" aria-labelledby="gr-handoff-title">
@@ -469,7 +474,7 @@
     const lang = ko ? 'ko' : 'en';
     return `<section class="as-home as-connected" id="technology" aria-labelledby="home-research-title"><div class="as-wrap">
       <div class="as-section-head"><h2 id="home-research-title">${t('기술·연구', 'Technology &amp; research')}</h2></div>
-      <article class="as-product-row as-metdol-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-metdol-panel">Metdol<span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-metdol-panel" hidden><div class="as-row-copy"><p class="as-kicker">${t('컴퓨터를 연결하는 AI 작업','AI WORK ACROSS COMPUTERS')}</p><p class="as-row-headline">${t('컴퓨터는 여러 대. 지시는 한곳에서.','Multiple computers. One place to direct the work.')}</p><p>${t('지시는 한곳에서, 작업은 연결된 컴퓨터에서. 사용할 모델과 도구를 정해 일을 맡기고, 돌아온 결과와 실행 기록을 확인합니다.','Direct the work from one place. Run it on a connected computer with the models and tools you choose, then inspect the result and execution record.')}</p><a class="as-secondary" href="/products/metdol/?lang=${lang}">${t('Metdol 알아보기','Explore Metdol')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('핵심 실행은 터미널 기반 · 연결 시험 범위는 상세에서 확인','Core execution is terminal-based · see the connection test scope in detail')}</small></div><a class="as-row-visual" href="/products/metdol/?lang=${lang}"><img src="/assets/portfolio-20261009/metdol-phone.png?sha256=682fc33a3a82405e2858408306469b9bec91531a7a829b9007a4df1b47db8603" alt="${t('공개된 Metdol 모바일 화면','Published Metdol mobile screen')}" loading="lazy"></a></div></article>
+      <article class="as-product-row as-metdol-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-metdol-panel">Metdol<span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-metdol-panel" hidden><div class="as-row-copy"><p class="as-kicker">${t('컴퓨터를 연결하는 AI 작업','AI WORK ACROSS COMPUTERS')}</p><p class="as-row-headline">${t('컴퓨터는 여러 대. 지시는 한곳에서.','Multiple computers. One place to direct the work.')}</p><p>${t('지시는 한곳에서, 작업은 연결된 컴퓨터에서. 사용할 모델과 도구를 정해 일을 맡기고, 돌아온 결과와 실행 기록을 확인합니다.','Direct the work from one place. Run it on a connected computer with the models and tools you choose, then inspect the result and execution record.')}</p><a class="as-secondary" href="/products/metdol/?lang=${lang}">${t('Metdol 알아보기','Explore Metdol')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('Mac과 Windows · 자체 기기 시험 기록 보기','Mac and Windows · see the records from our own devices')}</small></div><a class="as-row-visual" href="/products/metdol/?lang=${lang}"><img src="/assets/portfolio-20261009/metdol-phone.png?sha256=682fc33a3a82405e2858408306469b9bec91531a7a829b9007a4df1b47db8603" alt="${t('공개된 Metdol 모바일 화면','Published Metdol mobile screen')}" loading="lazy"></a></div></article>
       <article class="as-product-row as-agentrunner-row"><h3 class="as-row-name"><button type="button" data-as-toggle aria-expanded="false" aria-controls="as-agentrunner-panel">Agent Runner<small class="as-research-badge">${t('연구 제품','RESEARCH PRODUCT')}</small><span aria-hidden="true">+</span></button></h3><div class="as-row-content" id="as-agentrunner-panel" hidden><div class="as-row-copy"><p class="as-kicker">${t('AI 팀의 작업 공간','A WORKSPACE FOR AI TEAMS')}</p><p class="as-row-headline">${t('여러 AI의 작업을, 하나의 브리핑으로.','An AI team’s work. One briefing.')}</p><p>${t('AI에게 작업과 검토를 나눠 맡기고, 결과를 하나의 브리핑으로 모읍니다. 사람은 파일과 남은 쟁점을 확인해 다음 결정을 내립니다.','Assign work and reviews across an AI team, then bring the results into one briefing. People inspect the files and unresolved questions before deciding what happens next.')}</p><a class="as-secondary" href="/products/agent-runner/?lang=${lang}">${t('Agent Runner 알아보기','Explore Agent Runner')} <svg class="as-link-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10"/></svg></a><small class="as-source-note">${t('Mac 로컬 개발본에서 확인한 작업·검토 기록','Work and review records from a Mac local development build')}</small><div data-as-record-slot></div></div><a class="as-row-visual" href="/products/agent-runner/?lang=${lang}"><img src="/assets/portfolio-20261009/agent-runner-office.png?sha256=7a492606d9777507db1b861ca853cb980efd88a2deb141fda651bb765f775cda" alt="${t('Agent Runner 연구 제품의 공개된 오피스 화면','Published office view of the Agent Runner research product')}" loading="lazy"></a></div></article>
     </div></section>`;
   }

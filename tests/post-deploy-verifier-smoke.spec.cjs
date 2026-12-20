@@ -119,7 +119,7 @@ test('public pages render with packaged styles and images without CSP or same-or
       await expect(primary).toHaveCount(2);
       for(const link of await primary.all()){
         await expect(link).toHaveAttribute('href',target);
-        await expect(link).toHaveText(lang==='ko'?'최신 AgentRunner 개발 기록 보기':'Read the latest AgentRunner development record');
+        await expect(link).toHaveText(lang==='ko'?'Agent Runner 개발노트 읽기':'Read the Agent Runner note');
       }
       await expect(page.locator('#publication-links a')).toHaveAttribute('href',target);
       await expect(page.locator('main a[href="https://metdol.com/development-note#records-title"]')).toHaveCount(0);

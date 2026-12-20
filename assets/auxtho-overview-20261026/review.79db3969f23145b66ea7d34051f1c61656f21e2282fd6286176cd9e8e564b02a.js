@@ -30,13 +30,18 @@ function render(lang) {
     link.target = '_blank';
     link.rel = 'noopener';
   }
+  for (const link of document.querySelectorAll('[data-notes]')) link.href = '/evidence-notes.html?lang=' + lang;
+  document.getElementById('try-report').href = '/demo/singapore-source-review/?lang='+lang;
+  document.getElementById('about-isp').href = '/lineage/isp/?lang='+lang;
   const subject = ko ? 'Auxtho 팀 체험 신청' : 'Auxtho guided trial request';
   const body = ko ? '담당 업무\n\n검토할 문서 종류\n\n' : 'My role\n\nType of document my team reviews\n\n';
   document.getElementById('mail').href = 'mailto:hello@auxtho.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   const frame = document.getElementById('chat');
   document.getElementById('menu').setAttribute('aria-label',ko?'메뉴':'Menu');
   document.querySelector('.switch').setAttribute('aria-label',ko?'사례 선택':'Examples');
-  document.getElementById('moirion').href = 'https://moirion.com/?lang='+lang+'#iphone-beta';
+  document.getElementById('moirion').href = 'https://moirion.com/?lang='+lang;
+  document.querySelector('[data-release]').href = 'https://moirion.com/?lang='+lang+'#iphone-beta';
+  for (const a of document.querySelectorAll('[data-catalog]')) a.href = '/evidence-notes.html?lang='+lang+'&product='+encodeURIComponent(a.dataset.catalog)+'#notes-'+lang;
   document.getElementById('reviewFilm').setAttribute('aria-label', ko?'보고서 검토와 인계 영상':'Report review and handoff');
   document.getElementById('savedFile').setAttribute('aria-label', ko?'10월 7일 파일 확인 영상':'Saved files on 7 October');
   document.getElementById('networkFilm').setAttribute('aria-label', ko?'가상의 기관 간 전달 예시':'Illustrative handoffs');
@@ -54,6 +59,8 @@ function choosePanel(ledger) {
 }
 language.onclick = () => {
   const next = new URL(location.href);
+  if (!document.getElementById('regulation').hidden) next.searchParams.set('example','regulatory');
+  else next.searchParams.delete('example');
   next.searchParams.set('lang', document.documentElement.lang === 'en' ? 'ko' : 'en');
   location.assign(next.href);
 };
@@ -127,7 +134,7 @@ function viewAnchor(){
   if(!dest)return;
   if(dest.closest('details'))dest.closest('details').open=true;
   if(['august-review','showRows'].includes(dest.id))choosePanel(true);
-  requestAnimationFrame(()=>dest.scrollIntoView({block:'start'}));
+  requestAnimationFrame(()=>dest.id==='home' ? window.scrollTo(0,0) : dest.scrollIntoView({block:'start'}));
 }
 for(const a of document.querySelectorAll('a[href^="#"]')){
  a.addEventListener('click',()=>{
@@ -137,17 +144,30 @@ for(const a of document.querySelectorAll('a[href^="#"]')){
 }
 window.addEventListener('hashchange',viewAnchor);
 window.addEventListener('load',viewAnchor);
-const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
-function setMenu(isOpen){
-  menu.setAttribute('aria-expanded',String(isOpen));
-  nav.classList.toggle('active',isOpen);
-}
-menu.onclick=()=>setMenu(menu.getAttribute('aria-expanded')==='false');
-document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('details[open]')&&!document.querySelector('dialog[open]')){const fold=e.target.closest('details');fold.open=false;fold.querySelector('summary').focus()}
- if(e.key==='Escape'&&nav.classList.contains('active')){setMenu(false);menu.focus()}});
-document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('details[open]')&&!document.querySelector('dialog[open]')){const fold=e.target.closest('details');fold.open=false;fold.querySelector('summary').focus()}});
 for(const fold of document.querySelectorAll('details'))fold.addEventListener('toggle',()=>{if(!fold.open)fold.querySelectorAll('video').forEach(el=>el.pause())});
 render(new URLSearchParams(location.search).get('lang') === 'ko' ? 'ko' : 'en');
+if (new URLSearchParams(location.search).get('example') === 'regulatory') choosePanel(false);
 
+})();
+
+// Keep the original sections as the fallback while the shared navigation mounts.
+(() => {
+  const bar=document.getElementById('home');
+  const brand=bar.querySelector('.home-mark');
+  const sections=document.getElementById('navlinks');
+  const lookup=document.getElementById('find-pages');
+  const fallback=document.getElementById('menu');
+  bar.classList.add('site-header');
+  brand.classList.add('brand');
+  fallback.classList.add('menu-toggle');
+  fallback.onclick=()=>fallback.setAttribute('aria-expanded',String(sections.classList.toggle('active')));
+  brand.addEventListener('click',e=>{
+    if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(document.getElementById('am-full-menu'))bar.classList.add('menu-ready');
+    else lookup.hidden=true;
+  });
 })();

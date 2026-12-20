@@ -2,19 +2,19 @@
 <urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://auxtho.com/</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://auxtho.com/capabilities/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://auxtho.com/capabilities/exact-source-traceability/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://auxtho.com/capabilities/decision-receipts-audit-history/</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49,18 +49,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://auxtho.com/whitecell/development-note-2026-12-11/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://auxtho.com/whitecell/development-note-2026-11-30/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://auxtho.com/evidence-notes.html</loc>
-    <lastmod>2026-07-28</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://auxtho.com/lineage/isp/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -72,13 +76,13 @@
   </url>
   <url>
     <loc>https://auxtho.com/demo/singapore-source-review/</loc>
-    <lastmod>2026-09-08</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://auxtho.com/proof/singapore-source-review/</loc>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -90,29 +94,37 @@
   </url>
   <url>
     <loc>https://auxtho.com/security/ardamire/</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://auxtho.com/privacy.html</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://auxtho.com/terms.html</loc>
-    <lastmod>2026-07-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-  <url><loc>https://auxtho.com/products/auxtho/</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/products/moirion/</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/products/agent-runner/</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/products/ardamire/</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/products/metdol/</loc><lastmod>2026-10-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/whitecell/</loc><lastmod>2026-10-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://auxtho.com/charter/</loc><lastmod>2026-10-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/charter/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/charter/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/charter/"/></url>
-  <url><loc>https://auxtho.com/charter/defense/</loc><lastmod>2026-10-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/charter/defense/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/charter/defense/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/charter/defense/"/></url>
-  <url><loc>https://auxtho.com/products/agent-runner/development-record-2026-10-18/</loc><lastmod>2026-10-18</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/"/></url>
+  <url><loc>https://auxtho.com/products/auxtho/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/products/moirion/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/products/agent-runner/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/products/ardamire/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/products/metdol/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/whitecell/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://auxtho.com/charter/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/charter/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/charter/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/charter/"/></url>
+  <url><loc>https://auxtho.com/charter/defense/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/charter/defense/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/charter/defense/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/charter/defense/"/></url>
+  <url><loc>https://auxtho.com/products/agent-runner/development-record-2026-10-18/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/?lang=en"/><xhtml:link rel="alternate" hreflang="ko" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/?lang=ko"/><xhtml:link rel="alternate" hreflang="x-default" href="https://auxtho.com/products/agent-runner/development-record-2026-10-18/"/></url>
+  <url>
+    <loc>https://auxtho.com/security/ardamire/cases/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://auxtho.com/security/ardamire/records/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
 </urlset>
