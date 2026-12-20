@@ -25,8 +25,30 @@
     "copyright": "© 2025-2026 Auxtho. All rights reserved.",
     "informationLinks": [
       [
-        "Evidence Notes",
-        "https://auxtho.com/evidence-notes.html"
+        "Development notes",
+        "/evidence-notes.html?lang=en"
+      ],
+      [
+        "Privacy",
+        "https://auxtho.com/privacy.html"
+      ],
+      [
+        "Terms",
+        "https://auxtho.com/terms.html"
+      ],
+      [
+        "Contact",
+        "mailto:hello@auxtho.com"
+      ],
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/company/auxtho"
+      ]
+    ],
+    "informationLinksKo": [
+      [
+        "개발노트",
+        "/evidence-notes.html?lang=ko"
       ],
       [
         "Privacy",

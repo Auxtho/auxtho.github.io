@@ -9,7 +9,7 @@ const assetRoot=path.join(root,'assets/whitecell-20261015');
 const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const html=fs.readFileSync(path.join(root,'whitecell/index.html'),'utf8');
 const css=fs.readFileSync(path.join(assetRoot,'styles.css'),'utf8');
-const linkName='introduction-link.f17aeb18fa071b0c9ee4ec5a0ebf604ec7b2d03f2049e4741d08b0bddcc6a041.js';
+const linkName='introduction-link.5280d5f9e629e968bd3704cb315ccbcf645f1e69fb0833f78c2dd83f75cce929.js';
 
 test('Selected WhiteCell language survives a URL round trip without losing the query or section',()=>{
   const appName=fs.readdirSync(assetRoot).find(name=>/^app\.[0-9a-f]{64}\.js$/.test(name));
@@ -83,6 +83,16 @@ test('The Korean defense charter identifies its English-only implementation reco
 
 test('The public evidence index separates dated workflow checks from preserved July illustrations',()=>{
   const notes=fs.readFileSync(path.join(root,'evidence-notes.html'),'utf8');
+  const followUp = '/whitecell/development-note-2026-12-11/';
+  const report = fs.readFileSync(path.join(root,followUp,'index.html'),'utf8');
+  assert.ok(html.includes(followUp) && notes.includes(followUp));
+  assert.ok(notes.includes('id="metdol-12-14-ko"') && notes.includes('id="metdol-room-ko"'));
+  assert.ok(notes.includes('data-product="Metdol|Moirion"'));
+  assert.ok(notes.includes('https://metdol.com/development-note#work-rooms-20261215'));
+  assert.ok(notes.includes('/?lang=en#replay'));
+  assert.match(report,/40 receiver records/);
+  assert.match(report,/reused recorded model outputs/);
+  assert.match(report,/0바이트/);
   assert.ok(notes.includes('/products/auxtho/?lang=en#verification'));
   assert.ok(notes.includes('/products/auxtho/?lang=ko#verification'));
   assert.ok(notes.includes('16 JULY 2026 / EARLIER INTERFACE ILLUSTRATIONS'));
@@ -97,7 +107,8 @@ test('WhiteCell public route has canonical bilingual metadata and existing legal
   assert.match(html,/name="robots" content="index,follow"/);
   assert.match(html,/rel="canonical" href="https:\/\/auxtho\.com\/whitecell\/"/);
   for(const lang of ['ko','en']) assert.ok(html.includes('https://auxtho.com/whitecell/?lang='+lang));
-  for(const page of ['privacy.html','terms.html','products/ardamire/']) assert.ok(html.includes('https://auxtho.com/'+page));
+  for(const page of ['privacy.html','terms.html']) assert.ok(html.includes('https://auxtho.com/'+page));
+  assert.ok(html.includes('/security/ardamire/cases/?lang=en') && html.includes('data-defense'));
   assert.doesNotMatch(html,/noindex|localhost|[A-Z]:\\|PACKAGING_|PRIVATE|api[_-]?key/i);
 });
 
@@ -138,11 +149,11 @@ test('Ardamire introduction link survives rendering and language changes without
   const main={};
   const document={readyState:'complete',documentElement:{get lang(){return language}},querySelector(selector){return selector==='#main .product-related'?related:selector==='#main'?main:null},createElement(){return {textContent:'',attributes:{},setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return this.attributes[k]??null}}}};
   class Observer {constructor(fn){callback=fn}observe(node,options){assert.equal(node,main);assert.equal(options.subtree,true)}}
-  vm.runInNewContext(fs.readFileSync(path.join(assetRoot,linkName),'utf8'),{document,MutationObserver:Observer},{timeout:1000});
-  assert.equal(children.length,1);assert.equal(children[0].attributes.href,'/whitecell/?lang=en');
+  vm.runInNewContext(fs.readFileSync(path.join(assetRoot,linkName),'utf8'),{document,location:{pathname:'/products/auxtho/'},MutationObserver:Observer},{timeout:1000});
+  assert.equal(children.length,1);assert.equal(children[0].attributes.href,'/whitecell/?lang=en#whitecell');
   callback();assert.equal(children.length,1);
   children=[];language='ko';callback();
-  assert.equal(children.length,1);assert.equal(children[0].attributes.href,'/whitecell/?lang=ko');
+  assert.equal(children.length,1);assert.equal(children[0].attributes.href,'/whitecell/?lang=ko#whitecell');
   assert.equal(children[0].textContent,'Ardamire WhiteCell 소개 ↗');
 });
 
@@ -233,3 +244,18 @@ test('WhiteCell defaults to English and Korean requires an explicit selection',(
   }
   assert.equal(hash(Buffer.from(source.slice(0,source.indexOf('  const labels =')))),'ad45fc14e19b0f5224ca7ba7a1959155063f8017a94eb82e507a724b941539af','Bilingual copy/stages must remain unchanged');
 });
+
+test('One dated note feeds each assigned collection once in each language',()=>{
+ const {render}=require('../scripts/release/render-development-notes.cjs');
+ const items=JSON.parse(fs.readFileSync(path.join(root,'src/development-notes.json'),'utf8'));
+ const page=fs.readFileSync(path.join(root,'evidence-notes.html'),'utf8');
+ assert.equal(render(page,items),page);
+ const draft={id:'link-check',date:'2026-12-21',label:'Metdol · Moirion',topics:['Metdol','Moirion'],en:{title:'Link check',body:'Local test'},ko:{title:'연결 검사',body:'로컬 검사'}};
+ const next=render(page,[...items,draft]);
+ assert.equal(next.match(/id="link-check(?:-ko)?" data-product="Metdol\|Moirion"/g).length,2);
+ assert.ok(!page.includes('id="link-check"'));
+ assert.throws(()=>render(page,[...items,draft,draft]));
+ assert.throws(()=>render(page,[...items,{...draft,en:undefined}]));
+ assert.throws(()=>render(page,[...items,{...draft,topics:['Unknown']}]));
+});
+

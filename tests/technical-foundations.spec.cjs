@@ -391,7 +391,7 @@ for (const detail of [
     flowCount: 5,
   },
   {
-    route: '/security/ardamire/',
+    route: '/security/ardamire/records/',
     title: /Controls that act\s*Records you can inspect/,
     flowCount: 0,
   },
@@ -400,7 +400,7 @@ for (const detail of [
     await page.setViewportSize({ width: 1440, height: 900 });
     await openWithoutRuntimeErrors(page, detail.route);
     await expect(page.getByRole('heading', { level: 1, name: detail.title })).toBeVisible();
-    if (detail.route === '/security/ardamire/') {
+    if (detail.route === '/security/ardamire/records/') {
       await expect(page.locator('.proof-source-note').first()).toContainText('Recorded April 2026 work');
     } else {
       await expect(page.locator('.technical-status-line')).toBeVisible();
@@ -430,7 +430,7 @@ for (const detail of [
       expect(steps[index].top).toBeGreaterThanOrEqual(steps[index - 1].bottom - 1);
     }
     expect(steps.every((box) => box.left >= 0 && box.right <= 390)).toBe(true);
-    if (detail.route === '/security/ardamire/') {
+    if (detail.route === '/security/ardamire/records/') {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
       await expect(page.locator('.proof-source-note').first()).toContainText('Recorded April 2026 work');
       await expect(page.locator('.proof-case-flow li')).toHaveCount(7);
@@ -450,7 +450,7 @@ for (const detail of [
 
 test('Ardamire motion stays idle, pauses at human review, and requires explicit continuation', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await openWithoutRuntimeErrors(page, '/security/ardamire/');
+  await openWithoutRuntimeErrors(page, '/security/ardamire/records/');
 
   const motion = page.locator('[data-ardamire-motion]');
   await expect(motion).toHaveAttribute('data-state', 'idle');
@@ -709,7 +709,7 @@ test('Ardamire idle stages keep readable copy on desktop and mobile', async ({ p
     { width: 390, height: 844 },
   ]) {
     await page.setViewportSize(viewport);
-    await openWithoutRuntimeErrors(page, '/security/ardamire/');
+    await openWithoutRuntimeErrors(page, '/security/ardamire/records/');
     const styles = await page.locator('[data-ardamire-motion]').evaluate((rootElement) => ({
       backgroundColor: getComputedStyle(rootElement).backgroundColor,
       stageOpacities: [...rootElement.querySelectorAll('.ardamire-motion-stage')]
@@ -731,7 +731,7 @@ test('Ardamire idle stages keep readable copy on desktop and mobile', async ({ p
 test('Ardamire reduced-motion mode stays static without implying completed stages', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 390, height: 844 });
-  await openWithoutRuntimeErrors(page, '/security/ardamire/');
+  await openWithoutRuntimeErrors(page, '/security/ardamire/records/');
 
   const motion = page.locator('[data-ardamire-motion]');
   await expect(motion).toHaveAttribute('data-state', 'static');
@@ -812,7 +812,12 @@ test('portfolio resource readback uses reduced motion without skipping populated
     }
     if (route==='/') {
       await expect(page.locator('#navlinks a')).toHaveCount(8);
+      await expect(page.locator('#menu')).toBeVisible();
+      await page.locator('#menu').click();
       await expect(page.locator('#navlinks')).toBeVisible();
+      await expect(page.locator('dialog.am-menu .am-reading')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('dialog.am-menu')).toBeHidden();
       await expect(page.locator('#language')).toBeVisible();
       continue;
     }
@@ -865,16 +870,16 @@ test('full menu restores the same reading position on Back and clears it after e
     await expect(menu).toBeVisible();
     expect(await page.evaluate(()=>history.length)).toBe(historyLength);
     const shortcut=page.locator('[data-am-reading]');
-    if(width>760) await expect(shortcut).toBeHidden();
-    else {
-      await expect(shortcut).toHaveText(lang==='ko'?'공개 개발 기록 보기':'View development records');
-      await shortcut.click();
+    await expect(shortcut).toBeVisible();
+    {
+      await expect(shortcut).toHaveText(lang==='ko'?'개발노트':'Development notes');
+      await expect(shortcut).toHaveAttribute('href','/evidence-notes.html?lang='+lang);
     }
     const record=menu.locator('.am-card a').first();
     await record.scrollIntoViewIfNeeded();
     const before=await menu.evaluate(e=>e.scrollTop);
     await record.click();
-    await expect(page).toHaveURL(new RegExp('/products/agent-runner/development-record-2026-10-18/\\?lang='+lang+'$'));
+    await expect(page).toHaveURL(new URL('/evidence-notes.html?lang='+lang+'&product=Metdol#connection-resume'+(lang==='ko'?'-ko':''),page.url()).href);
     await expect(page.locator('dialog.am-menu')).not.toBeVisible();
     await page.goBack();
     await expect(menu).toBeVisible();
@@ -887,7 +892,7 @@ test('full menu restores the same reading position on Back and clears it after e
     await expect(menu).not.toBeVisible();
     await expect(trigger).toBeFocused();
     await record.evaluate(e=>location.assign(e.href));
-    await expect(page).toHaveURL(/development-record-2026-10-18/);
+    await expect(page).toHaveURL(/#connection-resume(?:-ko)?$/);
     await page.goBack({waitUntil:'networkidle'});
     await expect(trigger).toHaveAttribute('aria-expanded','false');
     await expect(menu).not.toBeVisible();
@@ -905,10 +910,10 @@ test('responsive home menu and current hash preserve navigation, locale and keyb
     await openWithoutRuntimeErrors(page,'/?lang='+lang+'&ref=review#home');
     await page.evaluate(()=>history.replaceState({unrelatedState:'keep'},''));
     const menu=page.locator('#navlinks'),trigger=page.locator('#menu');
-    if(width<760){
+    {
       await trigger.click();
       await expect(menu).toBeVisible();
-      await trigger.press('Escape');
+      await page.keyboard.press('Escape');
       await expect(menu).toBeHidden();
       await expect(trigger).toBeFocused();
       await trigger.click();
@@ -918,13 +923,13 @@ test('responsive home menu and current hash preserve navigation, locale and keyb
     await expect(page.locator('#trial h2')).toBeInViewport();
     await expect(trigger).toHaveAttribute('aria-expanded','false');
     const count=await page.evaluate(()=>history.length);
-    if(width<760)await trigger.click();
+    if(!(await menu.isVisible()))await trigger.click();
     await contact.click();
     expect(await page.evaluate(()=>history.length)).toBe(count);
     await page.goBack();
     await expect(page).toHaveURL(baseUrl+'/?lang='+lang+'&ref=review#home');
     expect(await page.evaluate(()=>history.state.unrelatedState)).toBe('keep');
-    if(width<760)await trigger.click();
+    if(!(await menu.isVisible()))await trigger.click();
     await menu.locator('a[href="#replay"]').click();
     await page.locator('#language').click();
     const other=lang==='en'?'ko':'en';
@@ -942,11 +947,11 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await expect(products.locator('#aux-name a')).toHaveAttribute('href','/products/auxtho/?lang=en');
   await expect(page.locator('#usage-film video')).toBeVisible();
   await expect(page.locator('#case a[href="/products/auxtho/?lang=en#review-example"]')).toBeVisible();
-  await expect(products.locator('#moirion')).toHaveAttribute('href','https://moirion.com/?lang=en#iphone-beta');
+  await expect(products.locator('#moirion')).toHaveAttribute('href','https://moirion.com/?lang=en');
   await expect(products.locator('img[alt*="Moirion"]')).toBeVisible();
   await expect(page.locator('#technology .product-line')).toHaveCount(2);
   for(const id of ['auxtho','moirion','agent-runner','metdol','ardamire','whitecell']){
-    const href=(id==='whitecell'?'/whitecell/':'/products/'+id+'/')+'?lang=en';
+    const href=id==='metdol'?'https://metdol.com/':id==='ardamire'?'/security/ardamire/?lang=en':id==='whitecell'?'/whitecell/?lang=en#whitecell':'/products/'+id+'/?lang=en';
     const link=page.locator('main a[href="'+href+'"]').first();
     await link.focus();
     await expect(link).toBeVisible();
@@ -955,7 +960,15 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await expect(page.locator('#security article')).toHaveCount(2);
   for(const item of await page.locator('#security article').all()){
     await item.locator('summary').click();
-    await expect(item.locator('details a')).toHaveAttribute('href',await item.locator('h3 a').getAttribute('href'));
+    const primary=await item.locator('h3 a').getAttribute('href');
+    const followUp='/whitecell/development-note-2026-12-11/';
+    const expected=primary==='/whitecell/?lang=en#whitecell'?['/whitecell/?lang=en#architecture',followUp,followUp+'#ko']:['/security/ardamire/cases/?lang=en','/products/ardamire/?lang=en'];
+    if(expected.length===2)expect(primary).toBe('/security/ardamire/?lang=en');
+    expect(await item.locator('details a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).toEqual(expected);
+    if(expected.length===3){
+      await expect(item.locator('a[lang="en"]')).toBeVisible();
+      await expect(item.locator('a[lang="ko"]')).toBeHidden();
+    }
     await item.locator('summary').press('Escape');
     await expect(item.locator('details')).not.toHaveAttribute('open','');
   }
@@ -979,5 +992,70 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await expect(page.locator('.role-panel')).toContainText('INTERNAL / AUXTHO CONSOLE');
   await expect(page.locator('.proof-list')).toContainText('7 OCTOBER 2026 / HOSTED APP');
   await openWithoutRuntimeErrors(page,'/products/metdol/?lang=en');
-  await expect(page.locator('.connection-illustration').first()).toContainText('TERMINAL-BASED');
+  await expect(page.locator('.connection-illustration').first()).toContainText('MAC + WINDOWS');
+  await expect(page.locator('#verification .record-entry').first()).toContainText('14 December 2026');
+});
+
+
+test('Fixed home rail opens the existing full menu and protects the reading position',async({page})=>{
+  for(const width of [1440,930,390,320]) {
+    await page.setViewportSize({width,height:780});
+    await page.goto(baseUrl+'/?lang=ko');
+    await page.mouse.move(10,110);
+    for(const y of [740,1480,1400]){
+      await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
+      await expect.poll(()=>page.locator('#home nav').evaluate(n=>n.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+      await expect(page.locator('#menu')).toBeInViewport();
+    }
+    await page.locator('#menu').click();
+    const panel=page.locator('dialog.am-menu');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('#am-reading-title')).toHaveText('개발노트');
+    await expect(panel.locator('.am-card')).toHaveCount(2);
+    await expect(panel.locator('.am-primary-list a')).toHaveCount(7);
+    await expect(panel.locator('.am-primary-list small')).toHaveText(['금융 AI','개인 AI 일기','AI 방어','위협 탐지','기기 연결','의도 동기화','연구 제품']);
+    expect(await panel.evaluate(e=>e.scrollWidth-e.clientWidth)).toBeLessThanOrEqual(1);
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(page.locator('#menu')).toBeFocused();
+    await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(1400);
+    await page.locator('#menu').click();
+    await page.locator('#navlinks a[href="#replay"]').click();
+    await expect(panel).toBeHidden();
+    await expect.poll(()=>page.evaluate(()=>document.querySelector('#replay h2').getBoundingClientRect().top-document.querySelector('#home nav').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
+    await page.locator('#home .home-mark').click();
+    await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+  }
+});
+test('Full menu search returns local examples and individual development notes in both languages',async({page})=>{
+ for(const lang of ['ko','en']){
+  await page.goto(baseUrl+'/?lang='+lang);
+  await page.locator('#find-pages').click();
+  await expect(page.locator('#site-query')).toBeFocused();
+  await page.locator('#site-query').fill('no-such-result-0291');
+  await expect(page.locator('#search-results a')).toHaveCount(0);
+  for(const [word,url] of [['WhiteCell','/whitecell/?lang='+lang+'#whitecell'],['Ardamire','/security/ardamire/?lang='+lang],['의도동기화','/lineage/isp/?lang='+lang],['Intent Synchronization','/lineage/isp/?lang='+lang],['Policy Packs','/products/auxtho/?lang='+lang+'&audience=finance#af-demo']]){
+    await page.locator('#site-query').fill(word);
+    await expect(page.locator('#search-results a').first()).toHaveAttribute('href',url);
+  }
+  await page.locator('#site-query').fill('Metdol');
+  await expect(page.locator('#search-results a[href*="#metdol-12-14"]')).toHaveCount(1);
+  await page.locator('#search-results a[href*="#metdol-12-14"]').click();
+  await expect(page.locator(':target details[open]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('dialog.am-menu')).toBeVisible();
+  await page.locator('.am-close').click();
+  await page.locator('#find-pages').click();
+  await page.locator('#site-query').fill('Replay');
+  await page.locator('#site-query').press('Enter');
+  await expect(page.locator('#replay h2')).toBeInViewport();
+  await expect(page.locator('dialog.am-menu')).toBeHidden();
+  await page.goto(baseUrl+'/products/auxtho/?lang='+lang);
+  await page.locator('.am-menu-trigger').click();
+  await expect(page.locator('.am-primary-list small')).toHaveCount(7);
+  await expect(page.locator('.am-primary-list a[href*="/lineage/isp/"] small')).toHaveText(lang==='ko'?'의도 동기화':'INTENT SYNCHRONIZATION');
+  await page.locator('.menu-search').click();
+  await page.locator('#site-query').fill('규제 팩');
+  await expect(page.locator('#search-results a').first()).toHaveAttribute('href','/products/auxtho/?lang='+lang+'&audience=finance#af-demo');
+ }
 });

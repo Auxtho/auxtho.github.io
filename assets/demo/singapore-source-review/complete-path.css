@@ -31,3 +31,8 @@ body.dialog-open{overflow:hidden}
 
 /* Keep linked brand logos sharp while dragging the home link, not its image. */
 img[src*="/logo-"]{pointer-events:none;-webkit-user-drag:none;user-select:none}
+
+@font-face{font-family:"Auxtho Reading";src:url(/assets/auxtho-overview-20261026/geist-latin.woff2?sha256=9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608) format("woff2");font-weight:100 900;font-display:swap;}
+body :is(h1,h2,h3){font-family:"Auxtho Reading","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+body :is(h1,h2,h3):lang(ko){word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.042em;line-height:1.27}
+.hero h1,.hero h1:lang(ko){letter-spacing:-.045em;line-height:1.2;font-weight:560;max-width:24ch}.hero h1:lang(ko){font-weight:600;text-wrap:balance}.hero-copy{max-width:67ch;line-height:1.7}.hero-copy:lang(ko){word-break:keep-all} @media(max-width:500px){.hero h1:lang(ko){font-size:clamp(26px,7.6vw,34px)}}

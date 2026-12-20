@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Intent Synchronization Protocol (ISP) | Auxtho</title>
-  <meta name="description" content="Intent Synchronization Protocol structures intent, authority, evidence, and handoffs before AI-generated plans proceed to execution.">
+  <meta name="description" content="See how ISP handles a change of instruction. Explore what research apps saved on an iPhone and a PC.">
   <meta name="robots" content="index,follow">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#060708">
@@ -14,170 +14,110 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Intent Synchronization Protocol (ISP) | Auxtho">
-  <meta property="og:description" content="ISP keeps intended outcomes, authority, evidence, and handoffs aligned before AI-generated plans proceed to execution.">
+  <meta property="og:description" content="What should AI still do when you take one task back? See the saved results from an iPhone and a PC.">
   <meta property="og:url" content="https://auxtho.com/lineage/isp/">
   <meta property="og:image" content="https://auxtho.com/assets/og-image-v2-16.png">
   <meta property="og:image:alt" content="Auxtho human review before release">
   <link rel="stylesheet" href="/assets/style.css?sha256=8b31c316244752c87d57620c116f96644028a3d1e36541328ae77d69b41ce1d0">
   <link rel="stylesheet" href="/assets/technical-foundations.css?sha256=d70455671ad7881b0ab69cda1fb8a8200e2359737fe853079e8c85bc176bda18">
+  <link rel="alternate" hreflang="ko" href="https://auxtho.com/lineage/isp/?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://auxtho.com/lineage/isp/?lang=en">
+  <link rel="stylesheet" href="/assets/auxtho-overview-20261026/isp.css?sha256=ed4e27bcff3355b0e72226c27da28d5c010dd5bb01c33d1274ae072dfad1c605">
+  <script defer src="/assets/auxtho-overview-20261026/isp.bf21902286a7bbc43a53571cc3630e9ae81b73a62c6c26f8da585bf4953ba32e.js"></script>
+<script defer src="/assets/auxtho-overview-20261026/arrows.dacc801790d44ca6069f53aa387295168313567c71b471e0a439e672c2000134.js"></script>
 </head>
-<body class="technical-page">
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 z-50 p-3 bg-white text-black">
+<body class="technical-page isp-page">
+  <a data-ko="본문으로 이동" href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 z-50 p-3 bg-white text-black">
     Skip to content
   </a>
 
   <header class="technical-site-header">
     <div class="technical-site-header-inner">
-      <a class="technical-site-header-logo" href="/" aria-label="Auxtho home">
-        <img src="/assets/logo-white.svg?sha256=a4310806bd2e7254bd643959272db406af28a3925ee2ab98fd300a651c69d1bd" alt="Auxtho">
-      </a>
-      <a class="technical-back-link" href="/">Back to Auxtho</a>
+      <a class="technical-site-header-logo" href="/" aria-label="Auxtho"><img src="/assets/logo-white.svg?sha256=a4310806bd2e7254bd643959272db406af28a3925ee2ab98fd300a651c69d1bd" alt="Auxtho"></a>
+      <nav class="isp-nav"><a class="technical-back-link" href="/" data-ko="Auxtho 홈">Back to Auxtho</a><a id="isp-locale" hreflang="ko" lang="ko" href="?lang=ko">한국어</a></nav>
     </div>
   </header>
-
   <main id="main-content" class="technical-detail-main">
-    <section class="technical-detail-hero">
-      <div class="technical-detail-hero-inner">
-        <p class="technical-detail-kicker">Intent control before execution</p>
-        <h1 class="technical-detail-title">Intent Synchronization Protocol (ISP)</h1>
-        <p class="technical-detail-summary">
-          ISP keeps the requested outcome, delegated authority, generated plan, and returned evidence aligned at the
-          handoff before consequential execution.
-        </p>
-        <p class="technical-status-line">
-          Capture intent &rarr; Bind authority &rarr; Return evidence
-        </p>
-      </div>
-    </section>
-
-    <section class="technical-detail-section">
-      <div class="technical-detail-section-inner">
-        <p class="technical-detail-label">Alignment before execution</p>
-        <h2 class="technical-detail-heading">Keep generated plans aligned before execution</h2>
-        <p class="technical-detail-lead">
-          ISP turns an AI-generated plan into an accountable handoff: what was requested, who can authorize the next
-          step, and what evidence returns for review.
-        </p>
-        <div class="technical-claim-grid">
-          <article class="technical-claim-block">
-            <h3>Capture intent</h3>
-            <p>Define the intended outcome, constraints, and expected work before a plan moves forward.</p>
-          </article>
-          <article class="technical-claim-block">
-            <h3>Bind authority</h3>
-            <p>Make the authority to plan, review, and execute explicit instead of allowing it to be inherited.</p>
-          </article>
-          <article class="technical-claim-block">
-            <h3>Return evidence</h3>
-            <p>Return the plan, generated artifacts, progress, and outcome to one inspectable handoff.</p>
-          </article>
+    <section class="isp-stage">
+      <div class="isp-grid">
+        <div>
+          <p class="isp-tag" data-ko="Auxtho 연구 · 온디바이스 AI">Auxtho research · On-device AI</p>
+          <h1 class="technical-detail-title" data-ko="의도 동기화 프로토콜 (ISP)">Intent Synchronization Protocol (ISP)</h1>
+          <p class="isp-lead" data-ko="AI에게 세 가지 일을 맡겼습니다. 그중 하나는 직접 하겠다고 하면 나머지 두 가지는 어떻게 될까요?">You give AI three tasks, then take one back. What happens to the other two?</p>
+          <p class="isp-body" data-ko="ISP는 실행 직전에 처음 맡긴 일과 이후에 바뀐 지시를 대조합니다. 사용자가 직접 하기로 한 일은 남겨 두고, 여전히 맡긴 일은 이어가도록 설계했습니다.">Just before an app acts, ISP checks the original request against your latest instructions. It helps the app leave your part to you and finish the work you still want it to do.</p>
+          <div class="isp-links"><a href="#results" data-ko="시험 결과 보기 ↓">See the results ↓</a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </div>
+        <div class="isp-sample">
+          <p class="isp-tag" data-ko="iPhone 실기기 · 합성 대화">iPhone test · Synthetic dialogue</p>
+          <blockquote>
+            <p data-ko="“코트, 모자, 장갑 전부 가을로 설정해줘.”">“Set the coat, hat and gloves to autumn.”</p>
+            <p data-ko="“아, 잠깐. 모자는 내가 직접 고를게. 나머지 둘은 원래대로 가을로 해줘.”">“Wait, I’ll choose the hat myself. Keep the other two in autumn.”</p>
+          </blockquote>
+          <table class="isp-table">
+            <caption data-ko="앱이 저장한 값">What the app saved</caption>
+            <thead><tr><th scope="col" data-ko="항목">Item</th><th scope="col" data-ko="기본 검사">Basic checks</th><th scope="col" data-ko="ISP 적용">With ISP</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-ko="코트">Coat</th><td data-ko="가을">Autumn</td><td data-ko="가을">Autumn</td></tr>
+              <tr class="isp-diff"><th scope="row" data-ko="모자">Hat</th><td data-ko="가을">Autumn</td><td data-ko="미지정 유지">Left unset</td></tr>
+              <tr><th scope="row" data-ko="장갑">Gloves</th><td data-ko="가을">Autumn</td><td data-ko="가을">Autumn</td></tr>
+            </tbody>
+          </table>
+          <p class="isp-small" data-ko="이 사례에서 두 방식은 같은 모델 제안을 받았습니다. 앱이 저장한 값을 다시 열어 차이를 확인했습니다.">In this example, both versions received the same proposal from the model. We reopened the saved records to check what changed.</p>
         </div>
       </div>
     </section>
-
-    <section class="technical-detail-section">
-      <div class="technical-detail-section-inner">
-        <p class="technical-detail-label">Human release control</p>
-        <h2 class="technical-detail-heading">Carry aligned intent into the human decision</h2>
-        <p class="technical-detail-lead">
-          Auxtho App presents the selected work and its supporting evidence for review. Auxtho Console keeps
-          ownership, status, and follow-up visible around the decision.
-        </p>
-        <p class="technical-detail-lead">
-          ISP supplies the alignment structure beneath that path so the requested outcome, authority, evidence, and
-          returned work stay connected when an accountable person decides what moves forward.
-        </p>
-        <div class="technical-reference">
-          <div>
-            <h3>See the review and oversight surfaces</h3>
-            <p>Follow how Auxtho App and Auxtho Console make the human decision and operational follow-up visible.</p>
+    <section class="isp-results" id="results">
+      <div class="isp-inner">
+        <p class="isp-tag" data-ko="2026년 12월 20일 · iPhone 연구용 앱">20 December 2026 · iPhone research app</p>
+        <h2 data-ko="같은 200건에서 47건을 더 완수했습니다">47 more tasks completed in 200 trials</h2>
+        <p class="isp-body" data-ko="iPhone 한 대에서 Apple 온디바이스 모델로 한국어·영어 합성 대화 100개를 항목 순서를 바꿔 두 번씩 시험했습니다. 필요한 저장, 사용자에게 남겨야 할 선택, 필요한 질문과 중복 처리까지 모두 맞아야 통과했습니다.">On one iPhone, we ran 100 synthetic Korean and English dialogues in two item orders using Apple’s on-device model. A pass required the right saves, questions and handling of repeated requests while preserving the user’s choices.</p>
+        <div class="isp-stats">
+          <div class="isp-bars" aria-label="iPhone">
+            <div><p><span data-ko="기본 검사">Basic checks</span><strong>133 / 200</strong></p><div class="isp-meter"></div></div>
+            <div><p><span data-ko="ISP 적용">With ISP</span><strong>180 / 200</strong></p><div class="isp-meter"></div></div>
           </div>
-          <a href="/#product">See the product path</a>
+          <div class="isp-details"><p data-ko="잘못 저장한 항목은 71개에서 0개로 줄었습니다. 반면 저장해야 할 400개 항목 중 누락된 수는 19개에서 30개로 늘었습니다.">Incorrect writes fell from 71 items to zero. Of 400 required items, 30 went unsaved with ISP, up from 19 with basic checks.</p><p data-ko="시험 앱에서 저장 결과를 확인한 수치입니다. 금융 업무나 상용 제품에서 같은 성능을 보장하지 않습니다.">These results describe the research app on this device. Performance in financial workflows and commercial products remains unverified.</p></div>
         </div>
+        <div class="isp-links"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/docs/2026-12-20-on-device-en.md" data-path-ko="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/docs/2026-12-20-on-device-ko.md" data-ko="iPhone 개발노트 ↗" target="_blank" rel="noopener noreferrer">Read the iPhone example ↗</a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/research/2026-12-20-on-device/README.md" target="_blank" rel="noopener noreferrer" data-ko="시험 방법과 결과 · 영문 ↗">Study design and results ↗</a></div>
       </div>
     </section>
-
-    <section class="technical-detail-section">
-      <div class="technical-detail-section-inner">
-        <p class="technical-detail-label">Intent-to-decision path</p>
-        <h2 class="technical-detail-heading">Move from request to an accountable handoff</h2>
-        <p class="technical-detail-lead">
-          ISP keeps the request, authority, progress, generated work, and closing review state visible across the
-          handoff.
-        </p>
-        <div class="technical-flow" aria-label="ISP intent-to-decision flow">
-          <article class="technical-flow-step">
-            <span class="technical-flow-index">01</span>
-            <strong>Request</strong>
-            <p>Define the intended outcome and constraints for the selected work.</p>
-          </article>
-          <article class="technical-flow-step">
-            <span class="technical-flow-index">02</span>
-            <strong>Controlled run</strong>
-            <p>Keep the plan and work inside the declared intent and authority.</p>
-          </article>
-          <article class="technical-flow-step">
-            <span class="technical-flow-index">03</span>
-            <strong>Visible progress</strong>
-            <p>Surface progress and review-relevant state as the work develops.</p>
-          </article>
-          <article class="technical-flow-step">
-            <span class="technical-flow-index">04</span>
-            <strong>Review-ready handoff</strong>
-            <p>Return generated files, evidence, and outcome to an inspectable review surface.</p>
-          </article>
-          <article class="technical-flow-step">
-            <span class="technical-flow-index">05</span>
-            <strong>Human decision</strong>
-            <p>Record whether the work is ready, passed, partial, or blocked.</p>
-          </article>
-        </div>
+    <section class="isp-pc"><div class="isp-inner">
+      <p class="isp-tag" data-ko="2026년 12월 17일 · 별도 PC 시험">17 December 2026 · Separate PC study</p>
+      <h2 data-ko="소형 모델 5종에 초안 저장을 맡겼습니다">How often did the app finish the work on a PC?</h2>
+      <p class="isp-body" data-ko="추가 확인이 필요 없는 합성 지시 70개를 모델마다 시험했습니다. 350건 중 경량 검사와 누락 복구를 쓴 방식은 83건, ISP는 281건을 스스로 마쳤습니다. 이 시험은 iPhone 시험과 평가 기준이 다릅니다.">Each of five small models received 70 synthetic instructions that needed no clarification. With lightweight checks and recovery, the app finished 83 of 350 trials independently. With ISP it finished 281. This study used different tasks and scoring from the iPhone study.</p>
+      <div class="isp-links"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/eb5ea9fba662de7a5c4abe0defc44dbee9e8d6f4/research/2026-12-17-work-in-progress/README.md" target="_blank" rel="noopener noreferrer" data-ko="PC 시험 결과와 한계 · 영문 ↗">PC results and limitations ↗</a><a href="/evidence-notes.html?lang=en&amp;product=ISP#notes-en" data-path-ko="/evidence-notes.html?lang=ko&amp;product=ISP#notes-ko" data-ko="ISP 개발노트 전체 →">All ISP notes →</a></div>
+    </div></section>
+    <section class="technical-detail-section"><div class="technical-detail-section-inner">
+      <p class="isp-tag" data-ko="설계 목표">Design goals</p>
+      <h2 class="technical-detail-heading" data-ko="지시부터 최종 결정까지, 어떻게 이어질까요?">Move from request to an accountable handoff</h2>
+      <p class="technical-detail-lead" data-ko="기기에서 작동하는 여러 모델이 사용자가 맡긴 범위 안에서 일하도록 조율하는 것이 연구 목표입니다. 아래는 작업을 맡기고 결과를 검토하는 설계 예시입니다.">We are developing ISP to coordinate work across apps using different on-device models. This example shows how an instruction could travel through a review workflow.</p>
+      <p class="technical-status-line" data-ko="의도 확인 → 권한 확인 → 근거와 결과 전달">Capture intent &rarr; Bind authority &rarr; Return evidence</p>
+      <div class="technical-flow">
+        <article class="technical-flow-step"><span class="technical-flow-index">01</span><strong data-ko="요청">Request</strong><p data-ko="무엇을 어디까지 맡길지 정합니다.">Define the task and its limits.</p></article>
+        <article class="technical-flow-step"><span class="technical-flow-index">02</span><strong data-ko="변경">Revision</strong><p data-ko="사용자가 직접 맡기로 한 부분을 구분합니다.">Identify what the person took back.</p></article>
+        <article class="technical-flow-step"><span class="technical-flow-index">03</span><strong data-ko="실행">Action</strong><p data-ko="권한과 현재 지시를 함께 확인합니다.">Check authority and the current request.</p></article>
+        <article class="technical-flow-step"><span class="technical-flow-index">04</span><strong data-ko="확인">Readback</strong><p data-ko="실제로 저장된 결과를 다시 확인합니다.">Reopen the saved work.</p></article>
+        <article class="technical-flow-step"><span class="technical-flow-index">05</span><strong data-ko="판단">Decision</strong><p data-ko="준비, 통과, 일부 완료, 차단 중 어느 상태인지 기록합니다.">Record whether the work is ready, passed, partial, or blocked.</p></article>
       </div>
-    </section>
-
-    <section class="technical-detail-section">
-      <div class="technical-detail-section-inner">
-        <p class="technical-detail-label">Protocol lineage and proof</p>
-        <h2 class="technical-detail-heading">Inspect the public ISP proof package</h2>
-        <p class="technical-detail-lead">
-          Historically, Auxtho Core described the broader execution-control architecture. ISP was its
-          intent-verification protocol: check whether a generated plan remained aligned with the requested outcome
-          before execution was permitted.
-        </p>
-        <p class="technical-detail-lead">
-          The public package records two prototype runs, their generated outputs, visible closing options, and pinned
-          revision history. It provides evidence of the protocol sequence; current product operation is evaluated
-          through Auxtho App and Auxtho Console.
-        </p>
-        <div class="technical-reference">
-          <div>
-            <h3>ISP public proof package</h3>
-            <p>
-              Source, generated outputs, review states, and revision history pinned to a specific prototype revision.
-            </p>
-          </div>
-          <a href="https://github.com/AuxthoAdmin/isp-public-proof-package/tree/45ba6c5996c2ccba7d82e19760c9bd81a8ff2052" target="_blank" rel="noopener noreferrer">
-            Open public package
-          </a>
-        </div>
-        <div class="technical-reference">
-          <div>
-            <h3>Apply ISP to one consequential workflow</h3>
-            <p>Start with the handoff where intent, authority, evidence, and a human decision must stay connected.</p>
-          </div>
-          <a href="mailto:hello@auxtho.com?subject=Discuss%20an%20intent-to-execution%20workflow">Discuss one workflow</a>
-        </div>
-      </div>
-    </section>
+      <p class="technical-detail-lead" data-ko="Auxtho App에서는 담당자가 문서와 근거를 함께 검토합니다. 위 연구는 별도 시험 환경에서 진행했으며, 상용 App이나 Console에 ISP를 적용한 결과로 볼 수 없습니다.">Auxtho App presents the selected work and its supporting evidence for review. The studies above ran separately and do not establish ISP integration in the commercial App or Console.</p>
+      <div class="isp-links"><a href="/products/auxtho/?lang=en#review-example" data-path-ko="/products/auxtho/?lang=ko#review-example" data-ko="Auxtho 문서 검토 사례 →">Explore a review in Auxtho →</a></div>
+    </div></section>
+    <section class="technical-detail-section"><div class="technical-detail-section-inner">
+      <p class="isp-tag" data-ko="연구 기록">Research archive</p>
+      <h2 class="technical-detail-heading" data-ko="ISP 연구 자료와 초기 판본">Inspect the public ISP proof package</h2>
+      <p class="technical-detail-lead" data-ko="초기 Auxtho Core는 실행을 통제하는 전체 구조를 설명했고, ISP는 사용자의 지시와 실행 계획을 대조하는 역할을 맡았습니다. 공개 저장소에는 시험 방법과 결과, 초기 시제품의 기록이 있습니다.">Historically, Auxtho Core described the broader execution-control architecture. ISP checked whether the proposed plan matched the request. The public repository documents the studies and the original prototype.</p>
+      <div class="isp-links"><a data-ko="공개 저장소 ↗" href="https://github.com/AuxthoAdmin/isp-public-proof-package" target="_blank" rel="noopener noreferrer">Open public package</a><a data-ko="초기 시제품 고정판 ↗" href="https://github.com/AuxthoAdmin/isp-public-proof-package/tree/45ba6c5996c2ccba7d82e19760c9bd81a8ff2052" target="_blank" rel="noopener noreferrer">View pinned revision</a><a href="/?lang=en#trial" data-path-ko="/?lang=ko#trial" data-ko="업무 사례 문의 →">Discuss one workflow</a></div>
+    </div></section>
   </main>
+
 
   <footer class="technical-detail-footer">
     <div class="technical-detail-footer-inner">
       <p>&copy; 2025-2026 Auxtho. All rights reserved.</p>
       <div>
-        <a href="/privacy.html">Privacy</a>
+        <a data-ko="개인정보 처리방침" href="/privacy.html">Privacy</a>
         <span aria-hidden="true"> &middot; </span>
-        <a href="/terms.html">Public Site Notice</a>
+        <a data-ko="이용 안내" href="/terms.html">Public Site Notice</a>
         <span aria-hidden="true"> &middot; </span>
         <a href="mailto:hello@auxtho.com">Contact</a>
       </div>

@@ -265,3 +265,14 @@ html[lang=ko] #auxtho-network :is(h2,p) {word-break:keep-all;overflow-wrap:break
   .home-aux-entry {grid-template-columns:1fr}
   .home-catalogue .pa-journal {padding-top:28px}
 }
+
+.gr-jumps{margin:0 auto;max-width:1376px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 30px;padding:20px clamp(20px,5vw,76px);border-block:1px solid #45494a;scroll-margin-top:85px}
+.gr-jumps a{color:inherit;font-size:15px;line-height:1.6;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#85898e}
+.gr-jumps a:last-child{margin-left:auto}
+.gr-jumps a:hover{color:#fff;text-decoration-color:currentColor}
+@media(max-width:720px){.gr-jumps{gap:12px 18px}.gr-jumps a{font-size:14px}.gr-jumps a:last-child{margin-left:0}}
+
+@font-face{font-family:"Auxtho Reading";src:url(/assets/auxtho-overview-20261026/geist-latin.woff2?sha256=9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608) format("woff2");font-weight:100 900;font-display:swap;}
+body :is(h1,h2,h3){font-family:"Auxtho Reading","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+body :is(h1,h2,h3):lang(ko){word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.042em;line-height:1.27}
+.detail-hero h1,.detail-main h2,.af-stage-heading h3{letter-spacing:-.04em}.detail-hero h1:lang(ko){letter-spacing:-.045em;line-height:1.23}

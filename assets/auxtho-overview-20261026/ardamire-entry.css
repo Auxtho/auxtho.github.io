@@ -1,0 +1,134 @@
+@font-face{font-family:Geist;src:url(/assets/auxtho-overview-20261026/geist-latin.woff2?sha256=9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#080b0e;--text:#f7f8fa;--fade:#bac1ca;--line:#323a41;scroll-padding-top:24px}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);margin:0;font:16px/1.65 Geist,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-wrap:anywhere}
+[lang=ko] [data-edition=en],[lang=en] [data-edition=ko],.interactive .panel:not(.passed) .ok,.interactive .passed .stop{display:none}
+:lang(ko){word-break:keep-all}
+.wrap{width:min(89%,1330px);margin:auto}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1,h2,h3{font-weight:490;line-height:1.14;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(46px,4.65vw,79px);margin:23px 0 25px}
+h1:lang(ko){font-size:clamp(38px,4.05vw,66px);line-height:1.23}
+h2{font-size:clamp(32px,3.05vw,50px);line-height:1.26;margin:18px 0}
+h3{font-size:23px;line-height:1.35;margin:14px 0}
+p{color:var(--fade)}
+small{letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#abb6c7;font-weight:550}
+a{color:inherit;text-decoration:none;font-size:14px}
+a:hover{text-decoration:underline;text-underline-offset:6px}
+:focus-visible{outline:2px solid #aacfff;outline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,.actions,.logo,.cta,.record-head,.switch,.measure,.contact,footer{display:flex;align-items:center;gap:26px}
+header .wrap,.record-head,.contact{justify-content:space-between}
+header .wrap{height:84px}
+.logo{font-weight:640;letter-spacing:.13em;font-size:17px;gap:10px}
+svg{fill:none;stroke:currentColor;stroke-width:1.5}
+.logo svg{width:34px}
+nav,.actions,footer{color:#cbd2db}
+.lang{padding:6px 13px;border:1px solid #45515d}
+.hero{padding:clamp(66px,7.4vw,128px) 0;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.intro p,.lead{font-size:clamp(16px,1.23vw,20px);line-height:1.8;max-width:49em}
+.intro small:before{content:"";display:inline-block;width:23px;vertical-align:middle;height:2px;background:#ff715a;margin-right:10px}
+.cta{margin-top:36px;flex-wrap:wrap}
+.primary{display:inline-flex;background:#f2f5fa;color:#10141b;font-weight:580;padding:15px 21px;white-space:nowrap;align-self:center}
+.primary:hover{background:#d5e4f2;text-decoration:none}
+.panel{padding:26px clamp(20px,2.2vw,34px) 23px;border:1px solid #38434e;background:linear-gradient(118deg,#141b22,#10151b 64%,#141b21)}
+.record-head{font-size:15px;font-weight:550;gap:12px}
+.record-head time{font-size:11px;color:#b6c3d3;letter-spacing:.06em}
+.switch{display:none}
+.interactive .switch{display:flex;gap:0;margin-top:20px;border-bottom:1px solid #3a424a}
+.switch button{cursor:pointer;color:#aeb8c2;border:none;font:inherit;font-size:14px;background:none;flex:1;line-height:1.35;padding:12px 1px;border-bottom:2px solid transparent}
+.switch [aria-pressed=true]{border-color:#ff8c74;color:#fff;background:#ffffff08}
+.passed [aria-pressed=true]{border-color:#6be1bf}
+.result{--signal:#ff907a}
+.ok{--signal:#71dfbd}
+.route{position:relative;display:grid;grid-template-columns:1fr .95fr 1.6fr .95fr 1fr;align-items:center;padding:28px 0 24px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--signal) 8%,transparent),transparent 65%)}
+.route div:not(.rail){display:grid;gap:10px;justify-items:center;color:#cbd2d8;font-size:12px}
+.document svg,.inbox svg{width:38px;height:42px}
+.route .seal{color:var(--signal)!important;font-size:14px!important}
+.seal svg{width:min(100%,112px);stroke-width:1.1}
+.seal strong{font-weight:550}
+.seal .check{stroke-width:3}
+.rail{height:1px;background:#89949e;position:relative;top:-15px}
+.rail:after{content:"";position:absolute;right:0;transform:rotate(45deg);border-top:1px solid;border-right:1px solid;width:6px;height:6px;top:-3px;color:#bbc4d0}
+.stop .tail{background:none;border-top:1px dashed #8f6964}
+.stop .tail:after{right:unset;left:0;top:-8px;width:1px;height:15px;border:none;background:var(--signal);transform:none}
+.measure{border-top:1px solid #39434b;padding:19px 0;gap:22px}
+.measure b{font-size:clamp(32px,3.05vw,53px);font-weight:500;line-height:1.25;color:var(--signal);letter-spacing:-.04em;white-space:nowrap}
+.measure strong{font-size:14px;font-weight:500}
+.measure p,.scope{font-size:12.5px;line-height:1.58}
+.scope{border-top:1px solid var(--line);color:#abb4c0;padding-top:15px}
+.flow,.library,.contact,footer{border-top:1px solid var(--line);padding:clamp(45px,5.5vw,93px) 0}
+.flow>a,.library a{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#68737b}
+.steps,.library{display:grid;gap:4%}.steps{grid-template-columns:repeat(3,1fr);margin:42px 0 28px}
+.steps section{padding-top:19px;border-top:1px solid var(--line)}.steps small{color:#ffa292}
+.library{grid-template-columns:.8fr 1fr}
+.library a{display:grid;grid-template-columns:34% 1fr;padding:17px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px}
+.library a:hover{color:#ffb49e}
+.library span{color:#a3afbc;font-size:14px}
+.contact p{max-width:640px}
+footer{padding:25px 0 40px;flex-wrap:wrap}
+footer a:first-child{margin-right:auto}
+@media(max-width:1110px){.hero{gap:3%}.measure{gap:14px}.intro br{display:none}.intro h1:lang(ko){font-size:4vw}.cta{gap:16px}nav{gap:16px}}
+@media(max-width:890px){.hero,.steps,.library{grid-template-columns:1fr;gap:32px}.hero{padding:44px 0}.intro h1,.intro h1:lang(ko){font-size:clamp(35px,6vw,51px)}.intro p{font-size:16px}.cta{margin-top:24px}
+header .wrap{height:auto;flex-wrap:wrap;gap:14px;padding:20px 0 14px}nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:12px;justify-content:space-between}.contact{align-items:start;flex-direction:column}.contact a{align-self:start}
+.steps{gap:26px}.actions{gap:16px}.library a{font-size:15px}.logo{font-size:15px}footer{gap:15px}footer a:first-child{width:100%}}
+@media(max-width:540px){header .wrap{padding-top:13px}header .wrap a:not(.logo){font-size:12px}.logo svg{width:28px}.logo{gap:6px}.lang{padding:4px 10px}.hero{padding:34px 0 44px;gap:34px}.cta a{font-size:13px}.primary{padding:13px}.panel{padding:18px 16px}.switch button{font-size:13px}.measure{display:grid;gap:6px}.measure b{font-size:36px}.document svg,.inbox svg{width:30px}.route{padding:24px 0 20px}.route .seal{font-size:12px!important}.library a{grid-template-columns:1fr;gap:7px}.intro h1{margin:15px 0}.intro h1:lang(ko){font-size:clamp(30px,8.6vw,42px)}h2{font-size:28px}}
+@media(max-width:360px){.logo{letter-spacing:.045em}.actions{gap:8px}nav{gap:4px}.cta{gap:12px}.cta a{font-size:12px}}
+
+/* Role and evidence sections */
+.access>div:first-child>p.stress{font-size:15px;color:#b3c1ce}
+header .logo img{display:block}
+.hero{padding:clamp(62px,6vw,108px) 0;grid-template-columns: .97fr 1.03fr;gap:6%}
+.intro h1{font-size:clamp(47px,4.95vw,79px);line-height:1.07;font-weight:510;letter-spacing:-.057em}
+.intro h1:lang(ko){font-size:clamp(37px,4.05vw,66px);font-weight:550;line-height:1.23;letter-spacing:-.052em}
+.intro p{max-width:30em;color:#c5cdd5}
+.scene{min-width:0}
+.scene-key{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#a2b1be;font-size:12px;padding:0 0 12px;border-bottom:1px solid #323940}
+.scene-key:before{content:"";height:5px;width:5px;background:#8eabbe;transform:rotate(45deg)}
+.scene-key span:first-child{margin-right:auto}
+.field{width:100%;height:auto;display:block;margin:6px auto 0}
+.field .route-observe{stroke:#ff927a;stroke-width:2}
+.field .route-observe circle:not([r="15"]){fill:#ff927a}
+.field .legends{fill:#e6ebee;font:500 15px Geist,system-ui,sans-serif;letter-spacing:.02em;stroke:none}
+.field .legends .route-observe{stroke:none}
+.field .legends:lang(ko){font-weight:550}
+.scene[data-scene="0"] .inside,.scene[data-scene="1"] .outside,.scene[data-scene="2"] .route-observe{display:none}
+.scene[data-scene="2"] .route-clear{filter:drop-shadow(0 0 6px #71d9ae80)}
+.situations{display:none}
+.interactive .situations{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #3c464e}
+.situations button{background:none;padding:11px 1px;border:0;border-bottom:2px solid transparent;color:#b1bfce;font:500 14px/1.5 Geist,"Malgun Gothic",sans-serif;cursor:pointer}
+.situations button:hover,.switch button:hover{color:white;background:#ffffff0a}
+.situations [aria-pressed=true]{color:white;background:#171d23;border-bottom-color:#ff927a}
+.scene[data-scene="2"] [aria-pressed=true]{border-color:#76e3c5}
+.description{padding:19px 0 0;min-height:6.3em}
+.description p{font-size:15px;line-height:1.65;color:#cad3db}
+.description strong{display:block;color:white;margin:12px 0 2px}
+.interactive .description strong,.interactive [data-explain]{display:none}
+.interactive [data-scene="0"] [data-explain="0"],.interactive [data-scene="1"] [data-explain="1"],.interactive [data-scene="2"] [data-explain="2"]{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .sentinel{animation:watch 4s ease-out both}
+ .route-observe path:is(.inside,.outside){stroke-dasharray:410;animation:pulse 1.6s ease-out both}
+ .scene[data-scene="2"] .route-clear path:first-of-type{stroke-dasharray:610;animation:pulse 1.7s ease-out both}
+ @keyframes watch{from{transform:rotate(-58deg) scale(.84)}to{transform:rotate(0) scale(1)}}
+ @keyframes pulse{from{stroke-dashoffset:410}to{stroke-dashoffset:0}}
+}
+.roles,.access{border-top:1px solid var(--line);padding:clamp(40px,5.4vw,90px) 0}
+.roles h2{margin:0 0 12px}
+.roles .steps{margin-bottom:0}
+.roles .steps section{display:flex;flex-direction:column}
+.roles .steps h3{font-size:clamp(21px,1.65vw,28px)}
+.roles .steps p{line-height:1.8;font-size:16px;margin-bottom:21px}
+.roles .steps a,.flow>div>a,.access>div>a{display:inline-block;margin-top:auto;color:#f2f5fa;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#636f78;align-self:start}
+.roles .steps a:hover,.access a:hover,.flow a:hover{color:#ffb7a4}
+.access,.flow{display:grid;grid-template-columns:.97fr 1.03fr;align-items:center;gap:6%}
+.flow>div:first-child>p,.access>div:first-child>p{font-size:17px;line-height:1.8;margin:20px 0 24px;max-width:32em}
+.flow small,.access small{color:#ffab97}
+.sample{border:1px solid #38434e;background:linear-gradient(118deg,#141b22,#10151b 64%,#141b21);padding:25px clamp(18px,2.2vw,34px)}
+.outcomes{margin:15px 0 0}
+.outcomes div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:19px 0;border-top:1px solid var(--line);color:#c9d1d9}
+.outcomes b{font-weight:570;font-size:.95em}
+.deny{color:#ffab98}.allow{color:#71dfbd}
+@media(max-width:1110px){.intro br{display:inline}.hero,.access,.flow{gap:4%}.intro h1{font-size:4.5vw}.intro h1:lang(ko){font-size:4.2vw}.steps{gap:3%}.roles .steps p{font-size:15px}.intro small{letter-spacing:.04em}.field .legends{font-size:17px}.situations button{font-size:13px}.record-head{flex-wrap:wrap;gap:7px 13px}}
+@media(max-width:890px){.hero,.access,.flow{grid-template-columns:1fr;gap:34px}.hero{padding:44px 0}.intro h1,.intro h1:lang(ko){font-size:clamp(37px,7vw,58px)}.scene{width:100%;max-width:610px;justify-self:center}.description{min-height:0}.roles .steps{gap:30px;margin-top:29px}.roles .steps p{max-width:40em;margin-bottom:15px}.library h2{margin:0}.roles h2{max-width:16em}.intro p{max-width:40em}.flow>div:first-child>p,.access>div:first-child>p{max-width:40em;font-size:16px}.roles .steps h3{margin:9px 0}}
+@media(max-width:540px){.hero{padding:32px 0 40px;gap:38px}.intro h1,.intro h1:lang(ko){font-size:clamp(32px,9.6vw,44px)}.intro small{font-size:10px;letter-spacing:.03em}.intro p{font-size:15px;line-height:1.75}.scene-key{font-size:11px}.field .legends{font-size:21px}.situations button{font-size:12px;min-height:44px}.description p,.outcomes div{font-size:14px}.description{padding:14px 0 0}.record-head{font-size:14px}.roles .steps p,.flow>div:first-child>p,.access>div:first-child>p{font-size:15px}.sample{padding:19px 16px}.roles .steps small{font-size:11px}.outcomes div{padding:15px 0;align-items:center}.outcomes b{white-space:nowrap}}
+@media(max-width:360px){.intro h1,.intro h1:lang(ko){font-size:9vw}.field .legends{font-size:23px}.situations button{font-size:11px}nav{gap:3px}header .wrap nav a{font-size:11px!important}.intro small:before{width:14px}.logo img{width:25px}.scene-key{font-size:10px}}

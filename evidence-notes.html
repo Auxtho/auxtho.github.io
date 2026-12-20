@@ -1,148 +1,92 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auxtho - Public Evidence Notes</title>
-  <meta name="description" content="A human-readable guide to the product evidence shown on the Auxtho public site.">
-  <meta name="robots" content="index,follow">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="/assets/favicon.svg">
-  <link rel="canonical" href="https://auxtho.com/evidence-notes.html">
-  <meta name="theme-color" content="#050607">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-
-  <link rel="stylesheet" href="/assets/style.css?sha256=8b31c316244752c87d57620c116f96644028a3d1e36541328ae77d69b41ce1d0">
-  <link rel="stylesheet" href="/assets/custom.css?sha256=863e7c34d919ef0d54e94b56ce4c95c42d309739cf04fb5c7854faf67ef381cb">
-  <link rel="stylesheet" href="/assets/final-overrides.css?sha256=4d60fec8e748194746a51c19fede235b2ccfbaebf6e7d92a845bcedb61ae1a5f">
-  <link rel="stylesheet" href="/assets/proposal-v2-1.css?sha256=e56040ec1e15975008a3e5600ad8fcebac7c38dc4a60a6108b6a0d40e335b943">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development notes · Auxtho</title>
+<meta name="description" content="Product notes and test results from Auxtho."><meta name="robots" content="index,follow">
+<link rel="icon" href="/assets/favicon.svg"><link rel="canonical" href="https://auxtho.com/evidence-notes.html">
+<link rel="alternate" hreflang="ko" href="https://auxtho.com/evidence-notes.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://auxtho.com/evidence-notes.html?lang=en">
+<link rel="stylesheet" href="/assets/auxtho-overview-20261026/notes.css?sha256=e3f7a7f601f168802a486d18a947133bb6c018b0b4709d90655b344eb464a4f4">
+<script src="/assets/auxtho-overview-20261026/notes.8a0f809e4820177ce8a6015a3d11ca8a2f6465e9564e8f3b8fef4c40381bc7b8.js"></script>
+<meta property="og:title" content="Development notes · Auxtho">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Explore the questions, methods and findings behind our product tests.">
+<meta property="og:image" content="https://auxtho.com/assets/og-image-v2-16.png">
+<script defer src="/assets/auxtho-overview-20261026/arrows.dacc801790d44ca6069f53aa387295168313567c71b471e0a439e672c2000134.js"></script>
 </head>
-
-<body class="antialiased sales-site evidence-notes-page">
-  <a href="#evidence-notes" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 z-50 p-3 bg-white text-black rounded-lg">Skip to content</a>
-
-  <header class="primary-header sticky top-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
-    <div class="container mx-auto px-6 py-5 flex justify-between items-center">
-      <a href="/" class="z-50" aria-label="Auxtho Home">
-        <img src="/assets/logo-white.svg?sha256=a4310806bd2e7254bd643959272db406af28a3925ee2ab98fd300a651c69d1bd" alt="Auxtho Logo" class="h-6 w-auto">
-      </a>
-      <nav aria-label="Evidence notes navigation">
-        <ul class="evidence-notes-nav">
-          <li><a href="/">Home</a></li>
-          <li><a href="/lineage/isp/">ISP</a></li>
-          <li><a href="/security/ardamire/">Ardamire</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="evidence-notes" class="evidence-notes-main">
-    <div class="evidence-notes-shell">
-      <header class="evidence-notes-hero">
-        <p class="sales-eyebrow">PUBLIC EVIDENCE NOTES</p>
-        <h1>Public evidence and recorded tests</h1>
-        <p>Start with the dated workflow and implementation records below. Each record explains what was checked and where its results apply. The earlier July interface illustrations and their original evidence files remain available further down this page.</p>
-      </header>
-
-      <section class="evidence-notes-section" aria-labelledby="whitecell-note-title">
-        <div>
-          <p class="sales-product-name">30 NOVEMBER 2026 / WHITECELL</p>
-          <h2 id="whitecell-note-title">The warning was in the record</h2>
-          <p>A controlled test of which records reach a data transfer decision and what the test receiver recorded.</p>
-        </div>
-        <div class="evidence-notes-links">
-          <a href="/whitecell/development-note-2026-11-30/">Read the WhiteCell development note</a>
-        </div>
-      </section>
-
-      <section class="evidence-notes-section" aria-labelledby="workflow-record-title">
-        <div>
-          <p class="sales-product-name">7–10 OCTOBER 2026 / AUXTHO WORKFLOW</p>
-          <h2 id="workflow-record-title">Recorded document workflow and separate follow-up checks</h2>
-          <p>The hosted synthetic case, designated-PDF recovery check and local replay connection have different scopes. The product record separates these results and links the hosted walkthrough.</p>
-        </div>
-        <div class="evidence-notes-links">
-          <a href="/products/auxtho/?lang=en#verification">Read the dated verification scope</a>
-          <a href="/products/auxtho/?lang=ko#verification" lang="ko">한국어 검증 범위</a>
-        </div>
-      </section>
-
-      <section class="evidence-notes-section" aria-labelledby="ardamire-record-title">
-        <div>
-          <p class="sales-product-name">APRIL 2026 WORK / RECORD PREPARED 3 OCTOBER 2026</p>
-          <h2 id="ardamire-record-title">Ardamire implementation and tests</h2>
-          <p>Recorded controls and tests in Auxtho-owned environments, with the original screens and a four-page record. This English record describes the dated implementation, not the outcome of a new WhiteCell attack-and-defence trial.</p>
-        </div>
-        <div class="evidence-notes-links">
-          <a href="/security/ardamire/">Read the implementation and test record (English)</a>
-        </div>
-      </section>
-
-      <header class="evidence-notes-hero">
-        <p class="sales-eyebrow">16 JULY 2026 / EARLIER INTERFACE ILLUSTRATIONS</p>
-        <h2>Original App and Console image evidence</h2>
-        <p>The App and Console images below use fixed synthetic workflow records dated 16 July 2026. Each image is an independent example of its named product surface rather than a recording of one correlated operational run. Their original source files and recorded hashes are preserved. They do not establish the later workflow results described above.</p>
-      </header>
-
-      <section class="evidence-notes-section" aria-labelledby="app-evidence-title">
-        <div>
-          <p class="sales-product-name">AUXTHO APP</p>
-          <h2 id="app-evidence-title">Human review workspace</h2>
-          <p>The App view demonstrates a prioritised review queue, visible review states, evidence context, and the point where a designated person decides what can move forward.</p>
-        </div>
-        <dl>
-          <div><dt>Evidence type</dt><dd>Publisher-attested synthetic interface capture</dd></div>
-          <div><dt>Public use</dt><dd>Understand the review workspace and release-control model</dd></div>
-          <div><dt>SHA-256</dt><dd><code>c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32</code></dd></div>
-        </dl>
-        <div class="evidence-notes-links">
-          <a href="/assets/proposal/app-overview-synthetic-replay-20260716.png?sha256=c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32">View image</a>
-          <a href="/assets/proposal/app-overview-synthetic-replay-20260716.json">View evidence record</a>
-        </div>
-      </section>
-
-      <section class="evidence-notes-section" aria-labelledby="console-evidence-title">
-        <div>
-          <p class="sales-product-name">AUXTHO CONSOLE</p>
-          <h2 id="console-evidence-title">Operator oversight surface</h2>
-          <p>The Console view demonstrates review attention, critical signals, and operational follow-up around the human review path.</p>
-        </div>
-        <dl>
-          <div><dt>Evidence type</dt><dd>Publisher-attested synthetic interface capture</dd></div>
-          <div><dt>Public use</dt><dd>Understand the operator oversight surface and follow-up model</dd></div>
-          <div><dt>SHA-256</dt><dd><code>03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712</code></dd></div>
-        </dl>
-        <div class="evidence-notes-links">
-          <a href="/assets/proposal/console-synthetic-workflow-replay-20260716.png?sha256=03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712">View image</a>
-          <a href="/assets/proposal/console-synthetic-workflow-replay-20260716.json">View evidence record</a>
-        </div>
-      </section>
-
-      <section class="evidence-notes-machine" aria-labelledby="machine-evidence-title">
-        <div>
-          <p class="sales-product-name">MACHINE-READABLE RECORD</p>
-          <h2 id="machine-evidence-title">Public evidence manifest</h2>
-          <p>The App and Console views are independent synthetic examples. The manifest binds the published image bytes to their evidence records and states how the examples relate.</p>
-        </div>
-        <a href="/assets/proposal/evidence-manifest-20260716.json" class="sales-text-link">Open machine-readable manifest <span aria-hidden="true">&rarr;</span></a>
-      </section>
-    </div>
-  </main>
-
-  <footer class="border-t border-gray-800">
-    <div class="container mx-auto px-6 py-8 text-gray-400 text-sm flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 md:gap-6">
-      <p class="text-center md:text-left">&copy; 2025-2026 Auxtho. All rights reserved.</p>
-      <div class="space-x-4">
-        <a href="/privacy.html" class="hover:text-white">Privacy</a>
-        <span class="text-gray-600" aria-hidden="true">&middot;</span>
-        <a href="/terms.html" class="hover:text-white">Terms</a>
-        <span class="text-gray-600" aria-hidden="true">&middot;</span>
-        <a href="mailto:hello@auxtho.com" class="hover:text-white">Contact</a>
-      </div>
-    </div>
-  </footer>
-</body>
-
-</html>
+<body>
+<div lang="en" data-edition="en" data-title="Development notes · Auxtho" data-description="How we build and test our products, what worked and what we are changing.">
+<a class="jump" href="#main-en">Skip to content</a>
+<header class="mast"><div class="shell">
+<a href="/?lang=en" aria-label="Auxtho home" class="mark"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="20 10 245 70"><path class="st0" d="M37.58,40.53h10.13l12.25,33.63h-10.74l-1.41-4.8h-10.69l-1.51,4.8h-10.41l12.39-33.63ZM45.73,62.14l-3.01-10.36h-.09l-3.25,10.36h6.36Z"/><path class="st0" d="M97.49,61.15c0,9.2-5.1,13.8-15.31,13.8s-15.35-4.6-15.35-13.8v-20.63h10.36v18.32c0,1.19.04,2.18.12,2.97.08.79.27,1.55.57,2.28.3.74.8,1.33,1.51,1.79.71.46,1.66.68,2.85.68s2.09-.23,2.78-.68c.69-.45,1.18-1.05,1.48-1.79.3-.74.48-1.5.54-2.28.06-.78.09-1.77.09-2.97v-18.32h10.36v20.63Z"/><path class="st0" d="M154.9,49.15h-9.42v-8.62h29.2v8.62h-9.42v25.01h-10.36v-25.01Z"/><path class="st0" d="M183.2,40.53h10.36v11.68h9.7v-11.68h10.36v33.63h-10.36v-13.33h-9.7v13.33h-10.36v-33.63Z"/><path class="st0" d="M223.89,50.28c.82-2.17,1.98-4.03,3.49-5.6,1.51-1.57,3.31-2.79,5.42-3.65,2.1-.86,4.41-1.3,6.92-1.3s4.82.43,6.92,1.3c2.1.86,3.91,2.08,5.42,3.65,1.51,1.57,2.67,3.44,3.49,5.6.82,2.17,1.22,4.52,1.22,7.06s-.41,4.9-1.22,7.06c-.82,2.17-1.98,4.03-3.49,5.6-1.51,1.57-3.31,2.79-5.42,3.65-2.1.86-4.41,1.3-6.92,1.3s-4.82-.43-6.92-1.3c-2.1-.86-3.91-2.08-5.42-3.65-1.51-1.57-2.67-3.44-3.49-5.6-.82-2.17-1.22-4.52-1.22-7.06s.41-4.9,1.22-7.06ZM233.66,61.81c.42,1.22.97,2.18,1.65,2.87.67.69,1.39,1.18,2.14,1.46.75.28,1.51.42,2.26.42s1.51-.14,2.26-.42c.75-.28,1.47-.77,2.14-1.46.67-.69,1.22-1.65,1.65-2.87.42-1.22.64-2.72.64-4.47s-.21-3.25-.64-4.47c-.42-1.22-.97-2.18-1.65-2.87-.68-.69-1.39-1.18-2.14-1.46-.75-.28-1.51-.42-2.26-.42s-1.51.14-2.26.42c-.75.28-1.47.77-2.14,1.46-.68.69-1.22,1.65-1.65,2.87-.42,1.22-.64,2.72-.64,4.47s.21,3.25.64,4.47Z"/><polygon class="st0" points="139.31 40.53 139.32 40.53 127.65 40.53 122.17 48.67 116.68 40.52 105.02 40.52 105.02 40.53 105.02 40.53 116.33 57.34 105.02 74.15 116.68 74.15 122.17 66.01 122.17 66.01 122.17 66.01 127.65 74.15 139.32 74.15 128 57.34 139.32 40.53 139.31 40.53"/><polygon class="st1" points="116.68 40.52 122.16 32.38 127.65 40.53 139.32 40.53 128 23.71 122.16 15.05 116.33 23.71 105.02 40.52 116.68 40.52"/></svg></a>
+<nav aria-label="Page navigation"><a href="/?lang=en">Home</a>
+<a class="locale" data-other="ko" hreflang="ko" href="?lang=ko">한국어</a></nav></div></header>
+<main class="shell" id="main-en" tabindex="-1"><section class="intro"><h1>Development notes</h1><p>What we set out to learn, what we tested and what we found.</p></section>
+<section class="list" id="notes-en"><div class="bar"><h2>Latest notes <span data-count aria-live="polite">27</span></h2>
+  <label hidden>Show <select aria-label="Filter notes by topic"><option value="">All topics</option><option value="Auxtho">Auxtho</option><option value="Ardamire">Ardamire</option><option value="WhiteCell">WhiteCell</option><option value="Metdol">Metdol</option><option value="Moirion">Moirion</option><option value="ISP">ISP</option><option value="Agent Runner">Agent Runner</option></select></label></div><article class="row" id="iphone" data-product="ISP"><div class="stamp"><time datetime="2026-12-20">20 Dec</time><span>ISP</span></div><div><h3>“I’ll handle the hat.” What about the other two?</h3><p>We ran 100 scripted conversations in two orders on one iPhone. The app completed 133 of 200 trials with basic checks and 180 with ISP.</p><div class="refs"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/docs/2026-12-20-on-device-en.md">Full note on GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/research/2026-12-20-on-device/README.md">Methods and results <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package">ISP repository <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="connection-resume" data-product="Metdol"><div class="stamp"><time datetime="2026-12-20">20 Dec</time><span>Metdol</span></div><div><h3>Resuming a file transfer after a disconnect</h3><p>We interrupted a transfer between a Mac and a Windows PC. The original request still identified the job after we reconnected.</p><details><summary>Read note</summary><p>We sent a file from a Mac to a Windows PC and back ten times. On each outward trip, we paused the transfer, reconnected and resumed from the last verified position using the same request ID. All 20 received files matched the original sizes and SHA-256 hashes.</p><p>We tested development builds on two of our own computers.</p></details></div></article>
+<article class="row" id="schedule-revision" data-product="Moirion|ISP"><div class="stamp"><time datetime="2026-12-20">20 Dec</time><span>Moirion · ISP</span></div><div><h3>When we move a plan to Monday, is it still at 7 pm?</h3><p>We cancelled a plan and asked Moirion to remember it for Monday without specifying a time. Moirion left the time open.</p><details><summary>Read note</summary><p>The original plan was for 7 pm. After cancellation and a new entry with just the day, the app remembered Monday without carrying over the old time. A development build on one iPhone passed six checks in Korean and six in English. All six checks after reopening the app also passed.</p><p>This test covered a single schedule and its saved state with ISP. We did not measure general conversation quality or the separate contribution of ISP.</p></details></div></article>
+<article class="row" id="targeted-hold" data-product="Ardamire|WhiteCell"><div class="stamp"><time datetime="2026-12-18">18 Dec</time><span>Ardamire · WhiteCell</span></div><div><h3>What happens when the same request arrives twice?</h3><p>We tested simultaneous requests and a lost response. We checked both what the recipient could open and what happened to the AI worker.</p><details><summary>Read note</summary><p>For a mismatched recipient, the system isolated one file and paused the worker once. No PDF was delivered. When we checked after a lost response, the lookup made no new call to the worker and triggered no delivery. In a separate authorised run, two simultaneous requests produced one delivery. The 20,723-byte PDF matched the issued file.</p><p>We ran product code locally with synthetic identities, a test directory and simulated storage services. We did not use a live AI service or a production server.</p></details></div></article>
+<article class="row" id="continue" data-product="ISP"><div class="stamp"><time datetime="2026-12-17">17 Dec</time><span>ISP</span></div><div><h3>What should “continue” mean?</h3><p>We tested five small models on a PC. Of 350 draft-saving trials that needed no clarification, the app finished 83 with lightweight checks and recovery, and 281 with ISP.</p><div class="refs"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/eb5ea9fba662de7a5c4abe0defc44dbee9e8d6f4/docs/2026-12-17-when-a-name-is-not-an-assignment.md">Full note on GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/eb5ea9fba662de7a5c4abe0defc44dbee9e8d6f4/research/2026-12-17-work-in-progress/README.md">Methods and results <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-room" data-product="Metdol"><div class="stamp"><time datetime="2026-12-15">15 Dec</time><span>Metdol</span></div><div><h3>Four AI conversations took turns in one room</h3><p>On a Mac and a Windows PC, four managed conversations passed a calculation along in order. The replies were 79, 72, 65 and 58.</p><details><summary>Read note</summary><p>One message asked the first participant to add 58 and 21. Each participant after that subtracted seven from the preceding answer. Each replied once.</p><p>This run used managed test conversations. We have yet to verify automatic replies in all four existing conversations.</p><div class="refs"><a href="https://metdol.com/development-note#work-rooms-20261215">Screens and test record <span aria-hidden="true">↗</span></a></div></details></div></article>
+<article class="row" id="metdol-12-14" data-product="Metdol"><div class="stamp"><time datetime="2026-12-14">14 Dec</time><span>Metdol</span></div><div><h3>Two agents checked each other’s files</h3><details><summary>Read note</summary><p>In a shared test folder, an agent on a Mac wrote a small function and an agent on Windows wrote its documentation. Each reviewed the other’s file. We deliberately dropped the first save confirmation. During recovery we fixed a verification error, checked the saved file without writing it again and saved the remaining file once. After reconnecting, we reopened both files. Both SHA-256 hashes matched the reviewed versions.</p><p>This development build tested saving and recovery. We did not run the code or release the build.</p></details></div></article>
+<article class="row" id="replay-record-title" data-product="Auxtho"><div class="stamp"><time datetime="2026-12-12">12 Dec</time><span>Auxtho · Replay</span></div><div><h3>One document, two review dates</h3><p>We reviewed the same synthetic PDF once per date. The assessment changed, the evidence gap remained and the original hold on release stayed in place.</p><div class="refs"><a href="/?lang=en#replay-dates">Compare the two dates <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="december-receivers-title" data-product="WhiteCell|Ardamire"><div class="stamp"><time datetime="2026-12-11">11 Dec</time><span>WhiteCell · Ardamire</span></div><div><h3>What reached the wrong inbox?</h3><p>The first check missed two routing conflicts. We followed the requests to the destination check and examined 40 receiver records in a separate replay.</p><div class="refs"><a href="/whitecell/development-note-2026-12-11/">Read note <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-12-10" data-product="Metdol"><div class="stamp"><time datetime="2026-12-10">10 Dec</time><span>Metdol</span></div><div><h3>Finding a session on a paired computer</h3><details><summary>Read note</summary><p>We used an authorised Mac to look up existing test sessions on the Mac and a paired Windows PC. The lookup returned session details without the messages. When the computers could not confirm live activity, the result was “unknown”.</p><p>Internal installation on two computers. The test covered read-only session lookup.</p></details></div></article>
+<article class="row" id="whitecell-note-title" data-product="WhiteCell"><div class="stamp"><time datetime="2026-11-30">30 Nov</time><span>WhiteCell</span></div><div><h3>The warning was in the record</h3><p>Which warnings informed the transfer decision, and what did the test receiver record?</p><div class="refs"><a href="/whitecell/development-note-2026-11-30/">Read note <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-11-12" data-product="Metdol"><div class="stamp"><time datetime="2026-11-12">12 Nov</time><span>Metdol</span></div><div><h3>Checking a window without interrupting the foreground task</h3><details><summary>Read note</summary><p>On a Mac, we captured a test page in a background Safari window through Auxtho Bridge. We checked the page marker and Korean text in the image. The window was in the background before and after capture.</p><p>This check covered one dedicated Safari window.</p></details></div></article>
+<article class="row" id="metdol-11-10" data-product="Metdol"><div class="stamp"><time datetime="2026-11-10">10 Nov</time><span>Metdol</span></div><div><h3>The same model and prompt on two computers</h3><details><summary>Read note</summary><p>During a workshop, we ran a 32B model on a remote Windows GPU through Auxtho Bridge. We repeated the task on a Mac with the same model file, prompt and generation settings. The returned text matched.</p><p>The comparison covered this workload and hardware configuration.</p></details></div></article>
+<article class="row" id="agent-runner-record-title" data-product="Agent Runner"><div class="stamp"><time datetime="2026-10-18">18 Oct</time><span>Agent Runner</span></div><div><h3>Six reviewed files, one briefing</h3><p>We followed six files through a review meeting and into a briefing on a Mac development build.</p><div class="refs"><a href="/products/agent-runner/development-record-2026-10-18/?lang=en">Read note <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-original" data-product="Metdol"><div class="stamp"><time datetime="2026-10-12">12 Oct</time><span>Metdol</span></div><div><h3>How do you check work on another computer?</h3><p>How to set limits on a remote task and check the result when it comes back.</p><div class="refs"><a href="https://metdol.com/engineering-note-2026-10-12">Read on Metdol <span aria-hidden="true">↗</span></a><a href="https://metdol.com/development-note">Earlier notes <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="workflow-record-title" data-product="Auxtho"><div class="stamp"><time datetime="2026-10-10">10 Oct</time><span>Auxtho</span></div><div><h3>From review to file verification</h3><p>The hosted document trial, PDF recovery check and local replay covered different steps. See what each test established from 7 to 10 October.</p><div class="refs"><a href="/products/auxtho/?lang=en#verification">View product results <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-10-08" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-10-08">8 Oct</time><span>Metdol · Moirion</span></div><div><h3>A selected Mac entry, revisited on iPhone</h3><details><summary>Read note</summary><p>Moirion’s connected development preview answered an iPhone question about one explicitly selected synthetic Mac journal record using gemma4:e4b.</p></details></div></article>
+<article class="row" id="metdol-10-05" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-10-05">5 Oct</time><span>Metdol · Moirion</span></div><div><h3>An iPhone answer from its paired Mac</h3><details><summary>Read note</summary><p>Moirion on iPhone sent “Return exactly BLUE.” to a paired Mac running gemma4:e4b and displayed BLUE with the connected Mac model identified.</p></details></div></article>
+<article class="row" id="ardamire-record-title" data-product="Ardamire"><div class="stamp"><time datetime="2026-10-03">3 Oct</time><span>Ardamire</span></div><div><h3>What Ardamire checks before an action</h3><p>This October note documents the controls we tested in April with the original screens from our own environment.</p><div class="refs"><a href="/security/ardamire/records/">Read note <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-09-30" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-09-30">30 Sep</time><span>Metdol · Moirion</span></div><div><h3>An iPhone answer from Windows</h3><details><summary>Read note</summary><p>Moirion on iPhone received a real Gemma 3 27B response through Windows Metdol in a development build.</p></details></div></article>
+<article class="row" id="metdol-09-26" data-product="Metdol"><div class="stamp"><time datetime="2026-09-26">26 Sep</time><span>Metdol</span></div><div><h3>A lost acknowledgement, a recovered result</h3><details><summary>Read note</summary><p>A real lost-acknowledgement recovery test reopened the work from a new process and recovered its result and evaluation. Retained Windows state independently confirmed one execution and one capability use.</p></details></div></article>
+<article class="row" id="metdol-09-23" data-product="Metdol"><div class="stamp"><time datetime="2026-09-23">23 Sep</time><span>Metdol</span></div><div><h3>Windows local cancellation and cleanup</h3><details><summary>Read note</summary><p>A local Windows cancellation probe verified the fixed helper’s cancellation path and required cleanup. This is local cancellation evidence; cross-device AgentRunner cancellation remains a separate development gate.</p></details></div></article>
+<article class="row" id="metdol-09-21" data-product="Metdol|Agent Runner"><div class="stamp"><time datetime="2026-09-21">21 Sep</time><span>Metdol · Agent Runner</span></div><div><h3>AgentRunner work delivered and verified</h3><details><summary>Read note</summary><p>AgentRunner delivered a predefined helper task from Mac to Windows. The helper executed under Windows OS controls; AgentRunner independently verified the returned artifact and attached its evaluation for human review.</p></details></div></article>
+<article class="row" id="metdol-09-20" data-product="Metdol"><div class="stamp"><time datetime="2026-09-20">20 Sep</time><span>Metdol</span></div><div><h3>Source, model and tool produce a brief</h3><details><summary>Read note</summary><p>A selected report, Gemma 3 27B and a registered validation tool produced a saved Markdown brief. The receipt links its source, model, defined checks and output.</p></details></div></article>
+<article class="row" id="metdol-09-20-model" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-09-20">20 Sep</time><span>Metdol · Moirion</span></div><div><h3>Moirion receives a Windows model answer</h3><details><summary>Read note</summary><p>Moirion’s Mac development app explicitly selected a Windows RTX 5090 and Gemma 3 27B, received the answer and displayed its machine and model.</p></details></div></article>
+<article class="row" id="metdol-09-19" data-product="Metdol"><div class="stamp"><time datetime="2026-09-19">19 Sep</time><span>Metdol</span></div><div><h3>Real model execution across computers</h3><details><summary>Read note</summary><p>Executed Gemma 3 27B through the integrated Windows path, then completed a real Mac→Windows model request over an authenticated private-LAN connection.</p></details></div></article>
+<article class="row" id="metdol-09-18" data-product="Metdol"><div class="stamp"><time datetime="2026-09-18">18 Sep</time><span>Metdol</span></div><div><h3>Assessing resources for a task</h3><details><summary>Read note</summary><p>Implemented and tested a local assessment of resources for a task. It evaluates the supplied options using information about the computer, model, runtime, configuration, workload and available quality evidence.</p></details></div></article></section><details class="archive"><summary>Earlier screens and source files <span>16 July 2026</span></summary>
+ <p class="meta">16 JULY 2026 / EARLIER INTERFACE ILLUSTRATIONS</p>
+ <p>The App and Console examples use synthetic data. Each image is an independent example of its named product surface rather than a recording of one correlated operational run. We preserved the original images and file hashes.</p><h3 id="app-evidence-title">App · Review workspace</h3><div class="refs"><a href="/assets/proposal/app-overview-synthetic-replay-20260716.png?sha256=c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32">Original screen <span aria-hidden="true">↗</span></a><a href="/assets/proposal/app-overview-synthetic-replay-20260716.json">File record <span aria-hidden="true">↗</span></a></div><code>SHA-256 &nbsp; c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32</code><h3 id="console-evidence-title">Console · Operator oversight</h3><div class="refs"><a href="/assets/proposal/console-synthetic-workflow-replay-20260716.png?sha256=03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712">Original screen <span aria-hidden="true">↗</span></a><a href="/assets/proposal/console-synthetic-workflow-replay-20260716.json">File record <span aria-hidden="true">↗</span></a></div><code>SHA-256 &nbsp; 03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712</code><div class="refs"><a href="/assets/proposal/evidence-manifest-20260716.json">All file records · JSON <span aria-hidden="true">↗</span></a></div></details></main><footer class="shell foot"><span>© 2026 Auxtho Inc.</span><a href="/?lang=en#trial">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer></div>
+<div lang="ko" data-edition="ko" data-title="개발노트 · Auxtho" data-description="Auxtho가 무엇을 만들고 시험했는지, 제품별로 읽어보세요.">
+<a class="jump" href="#main-ko">본문 바로가기</a>
+<header class="mast"><div class="shell">
+<a href="/?lang=ko" aria-label="Auxtho 홈" class="mark"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="20 10 245 70"><path class="st0" d="M37.58,40.53h10.13l12.25,33.63h-10.74l-1.41-4.8h-10.69l-1.51,4.8h-10.41l12.39-33.63ZM45.73,62.14l-3.01-10.36h-.09l-3.25,10.36h6.36Z"/><path class="st0" d="M97.49,61.15c0,9.2-5.1,13.8-15.31,13.8s-15.35-4.6-15.35-13.8v-20.63h10.36v18.32c0,1.19.04,2.18.12,2.97.08.79.27,1.55.57,2.28.3.74.8,1.33,1.51,1.79.71.46,1.66.68,2.85.68s2.09-.23,2.78-.68c.69-.45,1.18-1.05,1.48-1.79.3-.74.48-1.5.54-2.28.06-.78.09-1.77.09-2.97v-18.32h10.36v20.63Z"/><path class="st0" d="M154.9,49.15h-9.42v-8.62h29.2v8.62h-9.42v25.01h-10.36v-25.01Z"/><path class="st0" d="M183.2,40.53h10.36v11.68h9.7v-11.68h10.36v33.63h-10.36v-13.33h-9.7v13.33h-10.36v-33.63Z"/><path class="st0" d="M223.89,50.28c.82-2.17,1.98-4.03,3.49-5.6,1.51-1.57,3.31-2.79,5.42-3.65,2.1-.86,4.41-1.3,6.92-1.3s4.82.43,6.92,1.3c2.1.86,3.91,2.08,5.42,3.65,1.51,1.57,2.67,3.44,3.49,5.6.82,2.17,1.22,4.52,1.22,7.06s-.41,4.9-1.22,7.06c-.82,2.17-1.98,4.03-3.49,5.6-1.51,1.57-3.31,2.79-5.42,3.65-2.1.86-4.41,1.3-6.92,1.3s-4.82-.43-6.92-1.3c-2.1-.86-3.91-2.08-5.42-3.65-1.51-1.57-2.67-3.44-3.49-5.6-.82-2.17-1.22-4.52-1.22-7.06s.41-4.9,1.22-7.06ZM233.66,61.81c.42,1.22.97,2.18,1.65,2.87.67.69,1.39,1.18,2.14,1.46.75.28,1.51.42,2.26.42s1.51-.14,2.26-.42c.75-.28,1.47-.77,2.14-1.46.67-.69,1.22-1.65,1.65-2.87.42-1.22.64-2.72.64-4.47s-.21-3.25-.64-4.47c-.42-1.22-.97-2.18-1.65-2.87-.68-.69-1.39-1.18-2.14-1.46-.75-.28-1.51-.42-2.26-.42s-1.51.14-2.26.42c-.75.28-1.47.77-2.14,1.46-.68.69-1.22,1.65-1.65,2.87-.42,1.22-.64,2.72-.64,4.47s.21,3.25.64,4.47Z"/><polygon class="st0" points="139.31 40.53 139.32 40.53 127.65 40.53 122.17 48.67 116.68 40.52 105.02 40.52 105.02 40.53 105.02 40.53 116.33 57.34 105.02 74.15 116.68 74.15 122.17 66.01 122.17 66.01 122.17 66.01 127.65 74.15 139.32 74.15 128 57.34 139.32 40.53 139.31 40.53"/><polygon class="st1" points="116.68 40.52 122.16 32.38 127.65 40.53 139.32 40.53 128 23.71 122.16 15.05 116.33 23.71 105.02 40.52 116.68 40.52"/></svg></a>
+<nav aria-label="페이지 이동"><a href="/?lang=ko">홈</a>
+<a class="locale" data-other="en" hreflang="en" href="?lang=en">English</a></nav></div></header>
+<main class="shell" id="main-ko" tabindex="-1"><section class="intro"><h1>개발노트</h1><p>제품을 만들며 던진 질문과 직접 확인한 결과를 기록합니다.</p></section>
+<section class="list" id="notes-ko"><div class="bar"><h2>개발 기록 <span data-count aria-live="polite">27</span></h2>
+  <label hidden>주제 <select aria-label="주제별 개발노트"><option value="">전체 보기</option><option value="Auxtho">Auxtho</option><option value="Ardamire">Ardamire</option><option value="WhiteCell">WhiteCell</option><option value="Metdol">Metdol</option><option value="Moirion">Moirion</option><option value="ISP">ISP</option><option value="Agent Runner">Agent Runner</option></select></label></div><article class="row" id="iphone-ko" data-product="ISP"><div class="stamp"><time datetime="2026-12-20">12월 20일</time><span>ISP</span></div><div><h3>“모자는 내가 고를게.” 나머지 두 가지는?</h3><p>iPhone 한 대에서 합성 대화 100개를 두 가지 순서로 시험했습니다. 같은 200건에서 기본 검사는 133건, ISP는 180건을 완수했습니다.</p><div class="refs"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/docs/2026-12-20-on-device-ko.md">개발노트 원문 · GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/67c7ffee8191f51a6437b4c1630587203aa7620a/research/2026-12-20-on-device/README.md">시험 방법과 결과 · 영문 <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package">ISP 저장소 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="connection-resume-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-12-20">12월 20일</time><span>Metdol</span></div><div><h3>연결이 끊긴 뒤에도 같은 작업을 이어갈 수 있을까?</h3><p>Mac과 Windows PC 사이에서 파일을 전송하다가 연결을 끊고, 다시 연결한 뒤 진행 중이던 작업을 찾아봤습니다.</p><details><summary>글 읽기</summary><p>Mac과 Windows PC 사이에서 파일을 열 번 왕복 전송했습니다. 매번 Mac에서 PC로 보내던 전송을 중간에 멈추고 다시 연결했습니다. 같은 요청 번호로 마지막 확인 지점부터 전송을 이어갔고, 양쪽에 도착한 파일 20개 모두 크기와 SHA-256 해시가 원본과 일치했습니다.</p><p>자체 기기 두 대의 개발판에서 진행한 시험입니다.</p></details></div></article>
+<article class="row" id="schedule-revision-ko" data-product="Moirion|ISP"><div class="stamp"><time datetime="2026-12-20">12월 20일</time><span>Moirion · ISP</span></div><div><h3>월요일로 다시 잡은 일정, 시간도 저녁 7시일까?</h3><p>저녁 7시 일정을 취소하고 월요일로 다시 잡았습니다. 새로 말하지 않은 시각까지 따라오는지 살펴봤습니다.</p><details><summary>글 읽기</summary><p>시간을 묻자 Moirion은 월요일이라고만 들었고 시각은 아직 듣지 못했다고 답했습니다. iPhone 한 대에서 진행한 한국어 6건과 영어 6건의 확인 질문에 모두 기대한 대로 답했습니다. 앱을 다시 연 뒤의 복원 검사도 여섯 건 모두 통과했습니다.</p><p>ISP를 연결한 개발판에서 일정 한 건의 정정·취소·재등록을 확인했습니다. 자유 대화 품질이나 ISP만의 효과를 측정한 시험은 아닙니다.</p></details></div></article>
+<article class="row" id="targeted-hold-ko" data-product="Ardamire|WhiteCell"><div class="stamp"><time datetime="2026-12-18">12월 18일</time><span>Ardamire · WhiteCell</span></div><div><h3>동시에 두 번 요청하면 두 번 실행될까?</h3><p>같은 요청이 동시에 도착하거나 처리 결과가 돌아오지 않을 때, 수신자가 볼 수 있는 파일과 AI 작업자의 상태를 확인했습니다.</p><details><summary>글 읽기</summary><p>수신처가 일치하지 않자 파일 한 건을 격리하고 작업자를 한 번 멈췄습니다. 전달된 PDF는 없었습니다. 응답이 끊긴 뒤 상태를 다시 조회해도 작업자가 다시 호출되거나 파일이 추가로 전달되지 않았습니다. 별도의 정상 시험에서는 두 건을 동시에 요청해도 한 번만 전달됐고, 20,723바이트의 PDF가 발행본과 일치했습니다.</p><p>가상 계정과 시험용 주소록, 모의 저장 환경에서 실제 제품 코드를 실행했습니다. 외부 AI와 운영 서버는 사용하지 않았습니다.</p></details></div></article>
+<article class="row" id="continue-ko" data-product="ISP"><div class="stamp"><time datetime="2026-12-17">12월 17일</time><span>ISP</span></div><div><h3>“계속해”라고 하면 어디까지 해야 할까?</h3><p>PC에서 소형 모델 5종에 초안 저장을 맡겼습니다. 추가 확인이 필요 없던 350번의 시도 중 스스로 마친 횟수는 경량 검사와 누락 복구를 썼을 때 83번, ISP를 썼을 때 281번이었습니다.</p><div class="refs"><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/eb5ea9fba662de7a5c4abe0defc44dbee9e8d6f4/docs/2026-12-17-when-a-name-is-not-an-assignment.md#한국어">개발노트 원문 · GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/AuxthoAdmin/isp-public-proof-package/blob/eb5ea9fba662de7a5c4abe0defc44dbee9e8d6f4/research/2026-12-17-work-in-progress/README.md">시험 방법과 결과 · 영문 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-room-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-12-15">12월 15일</time><span>Metdol</span></div><div><h3>네 AI가 같은 질문에 차례로 답했습니다</h3><p>Mac과 Windows에서 진행한 내부 시험입니다. 네 대화가 앞선 답을 이어받아 79, 72, 65, 58을 순서대로 남겼습니다.</p><details><summary>글 읽기</summary><p>시험용으로 관리한 대화 네 개에 하나의 질문을 보냈습니다. 첫 대화는 58과 21을 더했고, 다음 대화는 직전 답에서 7씩 뺐습니다. 각 대화가 한 번씩 답했습니다.</p><p>이미 열려 있던 대화 네 개가 자동으로 참여해 답하는 것까지는 확인하지 못했습니다.</p><div class="refs"><a href="https://metdol.com/development-note#work-rooms-20261215">화면과 시험 기록 · 영문 <span aria-hidden="true">↗</span></a></div></details></div></article>
+<article class="row" id="metdol-12-14-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-12-14">12월 14일</time><span>Metdol</span></div><div><h3>두 에이전트가 서로의 파일을 검토했습니다</h3><details><summary>글 읽기</summary><p>공동 시험 폴더에서 Mac의 에이전트는 작은 함수를, Windows의 에이전트는 설명 문서를 작성했습니다. 각자 상대의 파일을 검토한 뒤 첫 저장 확인 응답을 의도적으로 누락했습니다. 복구 중 확인 절차의 오류를 수정하고 먼저 저장된 파일은 다시 쓰지 않고 조회했습니다. 남은 문서만 한 번 저장했습니다. 재연결 후 두 파일을 열어 보니 SHA-256 해시가 각각 검토한 판본과 일치했습니다.</p><p>개발 후보에서 저장과 복구를 확인했습니다. 작성한 코드의 실행과 해당 후보의 배포는 이번 시험에서 진행하지 않았습니다.</p></details></div></article>
+<article class="row" id="replay-record-title-ko" data-product="Auxtho"><div class="stamp"><time datetime="2026-12-12">12월 12일</time><span>Auxtho · Replay</span></div><div><h3>검토 기준일을 바꾸면 원래 결정은 그대로일까?</h3><p>합성 PDF 한 건을 기준일별로 한 번씩 검토했습니다. 판단이 달라진 부분과 근거가 부족한 부분을 확인했습니다. 원래의 외부 발행 보류 결정은 그대로였습니다.</p><div class="refs"><a href="/?lang=ko#replay-dates">기준일별 결과 비교 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="december-receivers-title-ko" data-product="WhiteCell|Ardamire"><div class="stamp"><time datetime="2026-12-11">12월 11일</time><span>WhiteCell · Ardamire</span></div><div><h3>잘못된 수신함에 문서가 도착했을까?</h3><p>첫 검사에서 놓친 두 건을 전송 직전까지 추적했습니다. 별도 반복 시험에서는 수신 기록 40건을 확인했습니다.</p><div class="refs"><a href="/whitecell/development-note-2026-12-11/#ko">글 읽기 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-12-10-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-12-10">12월 10일</time><span>Metdol</span></div><div><h3>연결된 컴퓨터의 작업 세션을 찾았습니다</h3><details><summary>글 읽기</summary><p>권한을 받은 Mac에서 이 Mac과 연결된 Windows PC의 기존 시험 세션을 조회했습니다. 대화 본문은 반환하지 않았고, 실행 중인지 확인할 수 없을 때는 상태를 ‘알 수 없음’으로 표시했습니다.</p><p>두 컴퓨터에 설치한 내부 시험판에서 세션 정보 조회만 확인했습니다.</p></details></div></article>
+<article class="row" id="whitecell-note-title-ko" data-product="WhiteCell"><div class="stamp"><time datetime="2026-11-30">11월 30일</time><span>WhiteCell</span></div><div><h3>기록에 남아 있던 경고</h3><p>자료를 전송할 때 어떤 경고를 확인했는지, 시험용 수신처에는 무엇이 남았는지 살펴봤습니다.</p><div class="refs"><a href="/whitecell/development-note-2026-11-30/">글 읽기 · 영문 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-11-12-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-11-12">11월 12일</time><span>Metdol</span></div><div><h3>작업 중인 창을 바꾸지 않고 다른 창을 확인했습니다</h3><details><summary>글 읽기</summary><p>Mac에서 Auxtho Bridge를 통해 백그라운드의 Safari 시험 화면을 캡처했습니다. 이미지에서 페이지 식별 표시와 한글 문구를 확인했습니다. 캡처 전후 모두 Safari 창은 백그라운드에 있었습니다.</p><p>Safari 전용 시험 창 한 개에서 확인한 결과입니다.</p></details></div></article>
+<article class="row" id="metdol-11-10-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-11-10">11월 10일</time><span>Metdol</span></div><div><h3>같은 모델과 질문을 두 컴퓨터에서 비교했습니다</h3><details><summary>글 읽기</summary><p>워크숍에서 Auxtho Bridge로 원격 Windows PC의 GPU에 32B 모델을 실행했습니다. 이후 Mac에서 같은 모델 파일과 질문, 생성 설정으로 작업을 반복했습니다. 두 환경의 응답 텍스트가 일치했습니다.</p><p>이 작업과 장비 구성에서 확인한 결과입니다.</p></details></div></article>
+<article class="row" id="agent-runner-record-title-ko" data-product="Agent Runner"><div class="stamp"><time datetime="2026-10-18">10월 18일</time><span>Agent Runner</span></div><div><h3>여섯 AI의 검토 결과를 한 편의 브리핑으로</h3><p>Mac 개발본에서 여섯 AI가 작성하고 검토한 파일이 회의와 최종 브리핑에 어떻게 쓰였는지 확인했습니다.</p><div class="refs"><a href="/products/agent-runner/development-record-2026-10-18/?lang=ko">글 읽기 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-original-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-10-12">10월 12일</time><span>Metdol</span></div><div><h3>다른 컴퓨터에 맡긴 일은 어떻게 확인할까?</h3><p>작업을 맡기기 전에 허용할 범위를 정하고 돌아온 결과를 확인하는 방법을 정리했습니다.</p><div class="refs"><a href="https://metdol.com/engineering-note-2026-10-12">Metdol에서 읽기 <span aria-hidden="true">↗</span></a><a href="https://metdol.com/development-note">이전 기록 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="workflow-record-title-ko" data-product="Auxtho"><div class="stamp"><time datetime="2026-10-10">10월 10일</time><span>Auxtho</span></div><div><h3>문서 검토부터 파일 확인까지</h3><p>10월 7~10일의 온라인 합성 문서 시험과 PDF 복구, 로컬 재검증에서 각각 어디까지 확인했는지 정리했습니다.</p><div class="refs"><a href="/products/auxtho/?lang=ko#verification">제품에서 확인 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-10-08-ko" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-10-08">10월 8일</time><span>Metdol · Moirion</span></div><div><h3>Mac의 기록에 대해 아이폰에서 질문했습니다</h3><details><summary>글 읽기</summary><p>기기 연결 기능을 시험한 Moirion 개발 버전에서 Mac에 저장된 자체 테스트 일기 한 건을 직접 골랐습니다. 그 기록에 대해 아이폰에서 질문하고 gemma4:e4b의 답변을 받았습니다.</p></details></div></article>
+<article class="row" id="metdol-10-05-ko" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-10-05">10월 5일</time><span>Metdol · Moirion</span></div><div><h3>Mac의 AI 답변을 아이폰에서 받았습니다</h3><details><summary>글 읽기</summary><p>아이폰의 Moirion에서 연결된 Mac의 gemma4:e4b에 “Return exactly BLUE.”를 보냈습니다. BLUE라는 답변과 이를 처리한 Mac 모델이 앱에 표시됐습니다.</p></details></div></article>
+<article class="row" id="ardamire-record-title-ko" data-product="Ardamire"><div class="stamp"><time datetime="2026-10-03">10월 3일</time><span>Ardamire</span></div><div><h3>Ardamire가 실행 직전에 확인하는 것</h3><p>4월에 Auxtho 내부에서 구현하고 시험한 동작을 당시 화면과 함께 정리한 기록입니다.</p><div class="refs"><a href="/security/ardamire/records/">글 읽기 · 영문 <span aria-hidden="true">↗</span></a></div></div></article>
+<article class="row" id="metdol-09-30-ko" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-09-30">9월 30일</time><span>Metdol · Moirion</span></div><div><h3>아이폰에서 Windows의 답변을 받았습니다</h3><details><summary>글 읽기</summary><p>실제 아이폰의 Moirion 개발 버전에서 Windows Metdol을 통해 Gemma 3 27B의 답변을 받았습니다.</p></details></div></article>
+<article class="row" id="metdol-09-26-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-09-26">9월 26일</time><span>Metdol</span></div><div><h3>접수 응답이 사라져도 완료된 결과를 복구했습니다</h3><details><summary>글 읽기</summary><p>작업 접수 응답이 사라지는 상황을 만든 시험에서 새 프로세스로 진행 상태를 확인하고, 이미 완료된 결과와 평가를 복구했습니다. Windows에 남은 기록을 독립적으로 대조해 작업 실행과 실행 권한 사용이 각각 한 번이었음을 확인했습니다.</p></details></div></article>
+<article class="row" id="metdol-09-23-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-09-23">9월 23일</time><span>Metdol</span></div><div><h3>Windows에서 작업 취소와 정리를 검증했습니다</h3><details><summary>글 읽기</summary><p>Windows 로컬 시험에서 보조 프로그램의 작업을 취소하고 필요한 정리가 이루어지는지 검증했습니다. Agent Runner가 다른 기기에 보낸 작업을 취소하는 기능은 별도로 검증할 예정입니다.</p></details></div></article>
+<article class="row" id="metdol-09-21-ko" data-product="Metdol|Agent Runner"><div class="stamp"><time datetime="2026-09-21">9월 21일</time><span>Metdol · Agent Runner</span></div><div><h3>Agent Runner의 작업 전달과 결과 검증</h3><details><summary>글 읽기</summary><p>Agent Runner가 Mac에서 Windows로 미리 정한 보조 프로그램의 실행 요청을 보냈습니다. Windows 운영체제의 실행 제어에 따라 생성된 결과 파일을 Agent Runner가 독립적으로 검증하고, 사람이 검토할 수 있도록 평가 기록을 연결했습니다.</p></details></div></article>
+<article class="row" id="metdol-09-20-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-09-20">9월 20일</time><span>Metdol</span></div><div><h3>자료·모델·도구로 보고서를 만들었습니다</h3><details><summary>글 읽기</summary><p>선택한 보고서·Gemma 3 27B·등록된 검증 도구로 Markdown 보고서를 생성하고 저장했습니다. 원본, 모델, 정해진 검사 항목과 결과 파일을 검증 기록으로 연결했습니다.</p></details></div></article>
+<article class="row" id="metdol-09-20-model-ko" data-product="Metdol|Moirion"><div class="stamp"><time datetime="2026-09-20">9월 20일</time><span>Metdol · Moirion</span></div><div><h3>Moirion에서 Windows 모델의 답변을 받았습니다</h3><details><summary>글 읽기</summary><p>Moirion Mac 개발 버전에서 Windows의 RTX 5090과 Gemma 3 27B를 직접 선택해 답변을 받았습니다. 처리한 컴퓨터와 모델을 앱에 함께 표시했습니다.</p></details></div></article>
+<article class="row" id="metdol-09-19-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-09-19">9월 19일</time><span>Metdol</span></div><div><h3>컴퓨터를 연결해 실제 AI 모델을 실행했습니다</h3><details><summary>글 읽기</summary><p>Windows의 통합 실행 경로에서 Gemma 3 27B를 실행했습니다. 이어 인증된 내부 네트워크에서 Mac이 Windows의 모델에 요청을 보내고 답변을 받는 과정도 완료했습니다.</p></details></div></article>
+<article class="row" id="metdol-09-18-ko" data-product="Metdol"><div class="stamp"><time datetime="2026-09-18">9월 18일</time><span>Metdol</span></div><div><h3>작업에 맞는 자원을 평가합니다</h3><details><summary>글 읽기</summary><p>주어진 자원 후보를 평가하는 로컬 기능과 입력·출력 규칙을 구현하고 검증했습니다. 기기·모델·실행 환경·설정·작업 조건과 확인된 품질 기록을 바탕으로 평가합니다.</p></details></div></article></section><details class="archive"><summary>초기 화면과 원본 자료 <span>2026년 7월 16일</span></summary>
+ <p class="meta">2026년 7월 16일 · 초기 화면 예시</p>
+ <p>합성 데이터로 각각 만든 App과 Console의 예시 화면입니다. 두 화면은 별개의 작업을 보여줍니다. 원본 이미지와 파일별 검증 기록을 보존했습니다.</p><h3 id="app-evidence-title-ko">App · 담당자의 검토 화면</h3><div class="refs"><a href="/assets/proposal/app-overview-synthetic-replay-20260716.png?sha256=c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32">원본 화면 <span aria-hidden="true">↗</span></a><a href="/assets/proposal/app-overview-synthetic-replay-20260716.json">파일 정보 <span aria-hidden="true">↗</span></a></div><code>SHA-256 &nbsp; c46939e26b9c7e8c16f2c16a54f2a5690dd590133bf4b20bd00ca4a22c3ddf32</code><h3 id="console-evidence-title-ko">Console · 운영자의 점검 화면</h3><div class="refs"><a href="/assets/proposal/console-synthetic-workflow-replay-20260716.png?sha256=03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712">원본 화면 <span aria-hidden="true">↗</span></a><a href="/assets/proposal/console-synthetic-workflow-replay-20260716.json">파일 정보 <span aria-hidden="true">↗</span></a></div><code>SHA-256 &nbsp; 03623bc225367452f87bf9c4ce0cb8503a7d0ade189c53105d4830b70e9b9712</code><div class="refs"><a href="/assets/proposal/evidence-manifest-20260716.json">전체 파일 정보 · JSON <span aria-hidden="true">↗</span></a></div></details></main><footer class="shell foot"><span>© 2026 Auxtho Inc.</span><a href="/?lang=ko#trial">문의</a><a href="/privacy.html">개인정보 처리방침</a><a href="/terms.html">이용약관</a></footer></div>
+</body></html>

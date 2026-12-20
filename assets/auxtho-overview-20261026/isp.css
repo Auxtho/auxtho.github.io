@@ -1,0 +1,59 @@
+
+.isp-page{background:#0a0c0f;color:#f7f8fa;line-height:1.65}
+.isp-page:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.isp-page a:focus-visible{outline:2px solid #ff7b74;outline-offset:5px}
+.isp-grid,.isp-inner{max-width:68rem;margin:0 auto}
+.isp-stage,.isp-results,.isp-pc{padding:clamp(48px,6vw,90px) 24px;border-bottom:1px solid #33373d}
+.isp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.91fr);align-items:center;gap:6%}
+.isp-nav,.isp-links{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
+#isp-locale{padding:6px 12px;font-size:14px;border:1px solid #575e67;color:#fff}
+.isp-links{margin-top:26px;font-size:15px;font-weight:550}
+.isp-links a{color:#f6f7fb;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#6a717d}
+.isp-links a:hover{color:#ff9186}
+.isp-tag{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:#bfc6cf;margin:0 0 20px}
+.isp-tag::before{content:'';width:16px;height:2px;background:#fa433e;flex:none}
+.isp-page .technical-detail-title{font-size:clamp(40px,4.5vw,62px);font-weight:550;letter-spacing:-.04em;line-height:1.08;overflow-wrap:anywhere;text-wrap:balance}
+.isp-page .technical-detail-title:lang(ko){line-height:1.2}
+.isp-lead{font-size:clamp(20px,1.7vw,25px);line-height:1.45;letter-spacing:-.02em;margin:30px 0 0;color:#fff}
+.isp-body,.isp-details p{color:#c2c8d0;font-size:17px;line-height:1.7;margin:14px 0 0;max-width:76ch}
+.isp-sample{background:#15191f;padding:clamp(22px,2.6vw,38px);border-top:1px solid #666f7a;border-bottom:1px solid #353c44}
+.isp-sample blockquote{margin:0;color:#e8eaf0;font-size:clamp(18px,1.5vw,22px);line-height:1.55}
+.isp-sample blockquote p{margin:0 0 12px}
+.isp-sample blockquote p:first-child{color:#adb6c1}
+.isp-small{color:#bfc6cf;line-height:1.65;margin:20px 0 0;font-size:14px}
+.isp-table{width:100%;margin-top:27px;text-align:left;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.isp-table th,.isp-table td{font-weight:450;text-align:left;border-bottom:1px solid #343c46;vertical-align:middle;padding:11px 6px}
+.isp-table caption{text-align:left;color:white;font-weight:600;margin-bottom:8px}
+.isp-table thead th{color:#b8c1cd;font-size:14px}
+.isp-table th:first-child{width:26%}
+.isp-diff{background:#222832}
+.isp-diff td:last-child{color:white;font-weight:650;box-shadow:inset 0 -2px #ff6159}
+.isp-page h2{font-size:clamp(28px,3vw,40px);line-height:1.25;letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.isp-results{background:#101318;scroll-margin-top:72px}
+.isp-stats{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:35px 0 8px;align-items:center}
+.isp-details p{font-size:16px;margin:0 0 10px}
+.isp-bars>div+div{margin-top:26px}
+.isp-bars p{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px;font-size:16px}
+.isp-bars strong{font-size:clamp(21px,2vw,30px);font-weight:520;font-variant-numeric:tabular-nums}
+.isp-meter{height:6px;background:#333941}
+.isp-meter::before{content:'';display:block;width:66.5%;background:#9da6b1;height:100%}
+.isp-bars>div+div .isp-meter::before{width:90%;background:#ff5a53}
+@media(max-width:930px){.isp-grid,.isp-stats{grid-template-columns:1fr;gap:34px}.isp-inner,.isp-grid{max-width:680px}.isp-page .technical-detail-title{font-size:clamp(31px,7.9vw,50px)}}
+@media(max-width:520px){
+.isp-page .technical-site-header-inner,.isp-stage,.isp-results,.isp-pc,.isp-page .technical-detail-section{padding-inline:19px}
+.isp-nav,.isp-links{gap:14px 17px}
+.isp-links{font-size:14px}.isp-page .technical-back-link{font-size:13px}
+.isp-page .technical-site-header-logo{display:block;width:86px;overflow:hidden}
+.isp-page .technical-site-header-logo img{width:auto;max-width:none;height:26px}
+.isp-sample{padding:19px 15px}.isp-sample .isp-tag{font-size:11px}
+.isp-table th,.isp-table td{font-size:14px;padding:10px 3px}
+.isp-page .technical-detail-title:lang(ko){text-wrap:initial}
+.isp-body,.isp-page .technical-detail-lead{font-size:16px}
+.isp-stage,.isp-pc,.isp-results{padding-block:40px}
+.isp-page .technical-flow{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+
+@font-face{font-family:"Auxtho Reading";src:url(/assets/auxtho-overview-20261026/geist-latin.woff2?sha256=9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608) format("woff2");font-weight:100 900;font-display:swap;}
+.isp-page :is(h1,h2,h3){font-family:"Auxtho Reading","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.isp-page :is(h1,h2,h3):lang(ko){word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.042em;line-height:1.27}
+.isp-page .technical-detail-title{letter-spacing:-.05em}.isp-page :is(h2,.technical-detail-heading){letter-spacing:-.042em}.isp-page .technical-detail-title:lang(ko){letter-spacing:-.045em}.isp-page .isp-diff td{font-weight:560}
