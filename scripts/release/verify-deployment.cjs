@@ -58,6 +58,26 @@ const CLOUDFLARE_MANAGED_ROBOTS_BLOCK = [
   '',
 ].join('\n');
 
+// Exact Cloudflare training-crawler list observed on the public hostname on 2026-12-21 KST.
+// Keep the previous edge response valid during propagation. No variable directives.
+const CLOUDFLARE_TRAINING_ROBOTS_BLOCK = [
+  '# BEGIN Cloudflare Managed content', '', '',
+  'User-agent: *',
+  'Content-Signal: search=yes,ai-train=no,use=reference',
+  'Allow: /', '',
+  '# Training crawlers',
+  ...[
+    'Amazonbot', 'Applebot-Extended', 'Bytespider', 'CCBot', 'ClaudeBot',
+    'Diffbot', 'Google-Extended', 'GPTBot', 'omgili', 'anthropic-ai',
+    'Claude-Web', 'cohere-ai', 'MistralAI-Training', 'meta-externalagent',
+    'GoogleOther', 'Baiduspider', 'PetalBot', 'AwarioSmartBot\nUser-agent: AwarioRssBot',
+    'Google-CloudVertexBot', 'QualifiedBot', 'Cotoyogi', 'ICC-Crawler',
+    'atlassian-bot', 'FishBot', 'BorderxBot', 'NavuBot', 'SemrushBot-SWA',
+    'WARDBot', 'magpie-crawler', 'KimiBot', 'CitibotSiteCrawler',
+  ].flatMap(name => [`User-agent: ${name}`, 'Disallow: /', '']),
+  '# END Cloudflare Managed Content', '', '',
+].join('\n');
+
 function fail(message) {
   throw new Error(`HOLD: ${message}`);
 }
@@ -226,7 +246,8 @@ function isManagedRobotsOverlay(response, expectedBody) {
   if (markerIndex < 0 || normalizedPrefix.indexOf(marker, markerIndex + marker.length) >= 0) return false;
   const preamble = normalizedPrefix.slice(0, markerIndex);
   if (!preamble.split('\n').every((line) => line === '' || line.startsWith('#'))) return false;
-  return normalizedPrefix.slice(markerIndex) === CLOUDFLARE_MANAGED_ROBOTS_BLOCK;
+  const block = normalizedPrefix.slice(markerIndex);
+  return block === CLOUDFLARE_MANAGED_ROBOTS_BLOCK || block === CLOUDFLARE_TRAINING_ROBOTS_BLOCK;
 }
 
 function validateVerifierSecurity(response, document) {

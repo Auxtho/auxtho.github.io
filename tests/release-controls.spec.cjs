@@ -607,6 +607,124 @@ test('managed robots overlay preserves the exact reviewed source and no-training
   ));
   const exactResponse = { ...response, body: Buffer.concat([exactPrefix, expected]) };
   assert.equal(isManagedRobotsOverlay(exactResponse, expected), true);
+  // The second fixture is a verbatim managed block from both public readbacks.
+  const trainingBlock = `# BEGIN Cloudflare Managed content
+
+
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+# Training crawlers
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: Baiduspider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+User-agent: QualifiedBot
+Disallow: /
+
+User-agent: Cotoyogi
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: atlassian-bot
+Disallow: /
+
+User-agent: FishBot
+Disallow: /
+
+User-agent: BorderxBot
+Disallow: /
+
+User-agent: NavuBot
+Disallow: /
+
+User-agent: SemrushBot-SWA
+Disallow: /
+
+User-agent: WARDBot
+Disallow: /
+
+User-agent: magpie-crawler
+Disallow: /
+
+User-agent: KimiBot
+Disallow: /
+
+User-agent: CitibotSiteCrawler
+Disallow: /
+
+# END Cloudflare Managed Content
+
+`;
+  const fromTraining = (block) => ({
+    ...response, body: Buffer.concat([Buffer.from(block), expected]),
+  });
+  assert.equal(isManagedRobotsOverlay(fromTraining(trainingBlock), expected), true);
+  for (const changed of [
+    trainingBlock.replace('ai-train=no','ai-train=yes'),
+    trainingBlock.replace('User-agent: GPTBot\nDisallow: /','User-agent: GPTBot\nAllow: /'),
+    trainingBlock.replace('User-agent: Applebot-Extended\nDisallow: /\n\n',''),
+    trainingBlock.replace('User-agent: KimiBot', 'User-agent: UnknownCrawler'),
+    trainingBlock + 'User-agent: *\nAllow: /\n',
+  ]) assert.equal(isManagedRobotsOverlay(fromTraining(changed), expected), false);
+  assert.equal(isManagedRobotsOverlay(fromTraining(trainingBlock), Buffer.from('User-agent: *\nDisallow: /\n')), false);
   assert.equal(isManagedRobotsOverlay(exactResponse, Buffer.from('User-agent: *\nDisallow: /\n')), false);
   assert.equal(isManagedRobotsOverlay({
     ...exactResponse,
