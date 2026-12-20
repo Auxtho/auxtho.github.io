@@ -80,7 +80,8 @@ test('public pages render with packaged styles and images without CSP or same-or
     ...['auxtho', 'moirion', 'ardamire', 'metdol'].map(id => ({ path: `/products/${id}/`, status: 200, locator: 'main' })),
     ...['', '?lang=en', '?lang=ko'].map(query => ({path:'/products/agent-runner/'+query,status:200,locator:'main',agentRunnerLanguage:query==='?lang=ko'?'ko':'en'})),
     { path: '/proof/workflow-overview/', status: 200, locator: 'main' },
-    { path: '/evidence-notes.html', status: 200, locator: 'main' },
+    { path: '/evidence-notes.html', status: 200, locator: 'main#main-en', notesLanguage: 'en' },
+    { path: '/evidence-notes.html?lang=ko', status: 200, locator: 'main#main-ko', notesLanguage: 'ko' },
     { path: '/lineage/isp/', status: 200, locator: 'main' },
     { path: '/proof/release-core/', status: 200, locator: 'main' },
     { path: '/proof/release-core/transcript/', status: 200, locator: '#transcript' },
@@ -105,6 +106,12 @@ test('public pages render with packaged styles and images without CSP or same-or
     expect(response, `missing response: ${url}`).not.toBeNull();
     expect(response.status(), `unexpected page status: ${url}`).toBe(item.status);
     await expect(page.locator(item.locator)).toBeVisible();
+    if (item.notesLanguage) {
+      await expect(page.locator('html')).toHaveAttribute('lang', item.notesLanguage);
+      await expect(page.locator('main:visible')).toHaveCount(1);
+      await expect(page.locator(item.locator + ' h1')).toBeVisible();
+      await expect(page.locator(item.locator + ' article[data-product]').first()).toBeVisible();
+    }
     if(item.publicationLanguage){
       await expect(page.locator('html')).toHaveAttribute('lang', item.publicationLanguage);
       await expect(page.locator('main h1')).toHaveCount(1);
@@ -391,7 +398,7 @@ test('published WhiteCell preserves bilingual roles, human oversight, controls a
       const introduction = page.locator('[data-whitecell-introduction]');
       await expect(introduction).toHaveCount(1);
       await expect(introduction).toHaveText(expected[lang].introduction);
-      await expect(introduction).toHaveAttribute('href', `/whitecell/?lang=${lang}`);
+      await expect(introduction).toHaveAttribute('href', `/whitecell/?lang=${lang}#whitecell`);
       await expect(introduction).toBeVisible();
       await introduction.scrollIntoViewIfNeeded();
       // Scrolling to the introduction can start additional lazy image requests.
