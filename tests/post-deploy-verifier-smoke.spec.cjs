@@ -195,6 +195,13 @@ test('public pages render with packaged styles and images without CSP or same-or
     if (await menuTrigger.count()) {
       await menuTrigger.click();
       await expect(page.locator('dialog.am-menu')).toBeVisible();
+      // A menu can be the first use of Geist. Finish loading it before closing or navigating.
+      await expect.poll(() => page.locator('dialog.am-menu .am-primary-list a').first().evaluate(async link => {
+        const style = getComputedStyle(link);
+        const faces = await document.fonts.load(style.fontWeight + ' ' + style.fontSize + ' "Example Geist"', 'Auxtho');
+        await document.fonts.ready;
+        return faces.length > 0 && faces.every(face => face.status === 'loaded');
+      })).toBe(true);
       for (const image of await page.locator('dialog.am-menu img').all()) {
         await image.scrollIntoViewIfNeeded();
         await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
@@ -217,6 +224,7 @@ test('public pages render with packaged styles and images without CSP or same-or
       };
     }));
     expect(findBrokenImageSources(imageStates)).toEqual([]);
+    await page.evaluate(async () => { await document.fonts.ready; });
     checked.push({ path: item.path, status: response.status(), style_sheet_count: styleSheets.length });
   }
 

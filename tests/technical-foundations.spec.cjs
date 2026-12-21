@@ -991,6 +991,10 @@ test('company product catalogue, Moirion captures and bounded product claims sta
   await openWithoutRuntimeErrors(page,'/products/auxtho/?lang=en#verification');
   await expect(page.locator('.role-panel')).toContainText('INTERNAL / AUXTHO CONSOLE');
   await expect(page.locator('.proof-list')).toContainText('7 OCTOBER 2026 / HOSTED APP');
+  const overviewImage = page.locator('.gr-overviewQueue img');
+  await overviewImage.scrollIntoViewIfNeeded();
+  await overviewImage.evaluate(image => image.decode());
+  await expect.poll(() => overviewImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await openWithoutRuntimeErrors(page,'/products/metdol/?lang=en');
   await expect(page.locator('.connection-illustration').first()).toContainText('MAC + WINDOWS');
   await expect(page.locator('#verification .record-entry').first()).toContainText('14 December 2026');
