@@ -5,6 +5,22 @@ const os = require('node:os');
 const path = require('node:path');
 const {classUsage,validate} = require('../scripts/release/validate-static-css.cjs');
 const root = path.resolve(__dirname, '..');
+test('every public HTML page respects the production restriction on inline styles', () => {
+  const {parse} = require('parse5');
+  const {paths} = require('../scripts/release/public-files.json');
+  const violations = [];
+  for (const file of paths.filter(name => name.endsWith('.html'))) {
+    function inspect(node) {
+      if (node.tagName === 'style' || node.attrs?.some(attr => attr.name === 'style')) {
+        violations.push(file + ':' + node.sourceCodeLocation?.startLine);
+      }
+      for (const child of node.childNodes || []) inspect(child);
+      if (node.content) inspect(node.content);
+    }
+    inspect(parse(fs.readFileSync(path.join(root, file), 'utf8'), {sourceCodeLocationInfo: true}));
+  }
+  assert.deepEqual(violations, [], 'Move inline styles into linked stylesheets before publication');
+});
 const contract = JSON.parse(fs.readFileSync(path.join(root, 'scripts/release/static-css-contract.json'),'utf8'));
 function fixture(callback) {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(),'auxtho-static-css-'));
