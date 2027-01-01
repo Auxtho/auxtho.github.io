@@ -43,6 +43,58 @@ function isExpectedVisionMediaCancellation(request) {
     && /^[0-9a-f]{64}$/.test(url.searchParams.get('sha256') || '');
 }
 
+// Both translations are in the DOM. Each is visited on its own URL below.
+// Match the two sets exactly, and exercise every pair in its active language.
+async function checkNotesGallery(page, lang) {
+  const gallery = page.locator('[data-edition="' + lang + '"] .isp-vision');
+  await expect(gallery).toBeVisible();
+  await expect(page.locator('.isp-vision img')).toHaveCount(12);
+  const original = await gallery.locator('img').evaluateAll(images =>
+    images.map(img => [img.dataset.pair, img.dataset.stage, img.getAttribute('src')]));
+  const other = lang === 'en' ? 'ko' : 'en';
+  const mirror = page.locator('[data-edition="' + other + '"] .isp-vision');
+  await expect(mirror).toBeHidden();
+  expect(await mirror.locator('img').evaluateAll(images =>
+    images.map(img => [img.dataset.pair, img.dataset.stage, img.getAttribute('src')]))).toEqual(original);
+  expect(new Set(original.map(row => row[2])).size).toBe(6);
+  await expect(gallery.locator('[data-scene]')).toHaveCount(3);
+  const states = [];
+  for (const pair of ['0', '1', '2']) {
+    const button = gallery.locator('button[data-scene="' + pair + '"]');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    const slider = gallery.getByRole('slider');
+    await expect(slider).toBeVisible();
+    await expect(slider).toHaveValue('50');
+    await expect(gallery.locator('img:visible')).toHaveCount(2);
+    for (const stage of ['early', 'late']) {
+      const image = gallery.locator('img[data-pair="' + pair + '"][data-stage="' + stage + '"]');
+      await expect(image).toBeVisible();
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      await image.evaluate(img => img.decode());
+      const state = await image.evaluate(img => ({
+        source: img.currentSrc || img.getAttribute('src'), complete: img.complete,
+        naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, alt: img.alt,
+      }));
+      expect(state.alt.trim()).not.toBe('');
+      expect([state.naturalWidth, state.naturalHeight]).toEqual([1920, 1080]);
+      states.push(state);
+    }
+    await slider.press('ArrowRight');
+    await expect(slider).toHaveValue('51');
+    await gallery.locator('.isp-toggle').click();
+    await expect(slider).toBeHidden();
+    await expect(gallery.locator('img:visible')).toHaveCount(1);
+    await expect(gallery.locator('img:visible')).toHaveAttribute('data-stage', 'late');
+    await gallery.locator('.isp-toggle').click();
+    await expect(slider).toHaveValue('50');
+  }
+  expect(states).toHaveLength(6);
+  expect(findBrokenImageSources(states)).toEqual([]);
+  return states.map(state => state.source);
+}
+
 test('public pages render with packaged styles and images without CSP or same-origin resource failures', async ({ page }) => {
   expect(origin).toBe('https://auxtho.com');
   expect(sourceSha).toMatch(/^[0-9a-f]{40}$/);
@@ -99,6 +151,7 @@ test('public pages render with packaged styles and images without CSP or same-or
     { path: '/__auxtho_release_missing_page__', status: 404, locator: 'body' },
   ];
   const checked = [];
+  const gallerySources = {};
   for (const item of pages) {
     const url = new URL(item.path, origin);
     url.searchParams.set('sha256_readback', sourceSha);
@@ -166,7 +219,10 @@ test('public pages render with packaged styles and images without CSP or same-or
       await page.locator('[data-ai-result-open]').click();
       await expect(page.locator('.ai-window')).toBeVisible();
     }
-    const images = page.locator('img:not(dialog.am-menu img)');
+    // The gallery is verified through its own controls, including hidden pairs.
+    const galleryFilter = item.notesLanguage ? ':not(.isp-vision img)' : '';
+    if (item.notesLanguage) gallerySources[item.notesLanguage] = await checkNotesGallery(page, item.notesLanguage);
+    const images = page.locator('img:not(dialog.am-menu img)' + galleryFilter);
     for (let index = 0; index < await images.count(); index += 1) {
       const image = images.nth(index);
       const inactivePlaceholder = await image.evaluate((element) => {
@@ -210,7 +266,7 @@ test('public pages render with packaged styles and images without CSP or same-or
       await expect(page.locator('dialog.am-menu')).not.toBeVisible();
       await expect(menuTrigger).toBeFocused();
     }
-    const imageStates = await page.locator('img').evaluateAll((images) => images.map((image) => {
+    const imageStates = await page.locator('img' + galleryFilter).evaluateAll((images) => images.map((image) => {
       const lightbox = image.closest('dialog#sample-lightbox');
       const portfolioDialog = image.closest('dialog.image-dialog');
       return {
@@ -228,6 +284,8 @@ test('public pages render with packaged styles and images without CSP or same-or
     checked.push({ path: item.path, status: response.status(), style_sheet_count: styleSheets.length });
   }
 
+  expect(Object.keys(gallerySources).sort()).toEqual(['en', 'ko']);
+  expect(gallerySources.ko).toEqual(gallerySources.en);
   expect(failures).toEqual([]);
   expect(expectedVisionMediaCancellations.length).toBeLessThanOrEqual(2);
   expect(consoleErrors.filter((message) => /content security policy|refused to load|blocked/i.test(message))).toEqual([]);
@@ -237,6 +295,7 @@ test('public pages render with packaged styles and images without CSP or same-or
     checked_at: new Date().toISOString(),
     source_sha: sourceSha,
     pages: checked,
+    checked_gallery_sources: gallerySources,
     same_origin_request_failures: failures,
     expected_vision_media_cancellations: expectedVisionMediaCancellations,
     csp_console_errors: consoleErrors,
