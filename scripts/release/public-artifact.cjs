@@ -17,6 +17,12 @@ function isApprovedAssetType(relative) {
     || relative === 'assets/auxtho-overview-20261026/geist-latin.woff2';
 }
 const REVIEWED_PUBLIC_JPEG_SHA256 = Object.freeze({
+  "assets/isp-engine-vision/street-earlier.06f36a68d149.jpg": "06f36a68d149378a459280a108b27b1e39f320f093157d40544a0b9a09253938",
+  "assets/isp-engine-vision/street-later.c3e3e815221f.jpg": "c3e3e815221f0f649ac5811e440ff40cd57a219ab704e0c825ca9dfaded4a9fe",
+  "assets/isp-engine-vision/plaza-earlier.a47cf8859129.jpg": "a47cf88591292830d22462872da9a8d6630456e8d6001f7b918f633985e8ba71",
+  "assets/isp-engine-vision/plaza-later.5058d2f843ee.jpg": "5058d2f843ee772ee556171494e2015cec963cc7408344210d3d72a441006016",
+  "assets/isp-engine-vision/ground-earlier.f776f946a64f.jpg": "f776f946a64f5719baf9f7977351685caf88ce3b74a5add4c9500cfada66bd25",
+  "assets/isp-engine-vision/ground-later.5ab0711a4cac.jpg": "5ab0711a4cac7ba89621e5803c170c719bb6497d839a685cdf8a84ea8828ff37",
   "assets/product-access/ledger-s1-v2-hosted-en.jpg": "97d5d6a94622009085c64a447c88c22de7e34af07e4bed1c8beaa15817d5e4f1",
   "assets/product-access/app-original-review-chat.jpg": "c99f4b6a16c5f36519497257acfec3b8d1401e3b559803bb06d0264bf83e0f7d",
   "assets/product-access/console-handoff-workspace.jpg": "a57da209b224b1f64ec7d6e2f87bf8d812ca6714023d4fbc34bf221140cfdbde",
@@ -90,6 +96,8 @@ const REVIEWED_PORTFOLIO_FILES_SHA256 = Object.freeze({
   "assets/whitecell-20261015/introduction-link.5280d5f9e629e968bd3704cb315ccbcf645f1e69fb0833f78c2dd83f75cce929.js": "5280d5f9e629e968bd3704cb315ccbcf645f1e69fb0833f78c2dd83f75cce929"
 });
 const REVIEWED_WORKFLOW_FILES_SHA256 = Object.freeze({
+  "assets/isp-engine-vision/vision.06eae2c27fcc.css": "06eae2c27fcc0456960cfd1526847891eca2b9e22955a6eb9b479038d1d15d60",
+  "assets/isp-engine-vision/vision.995aefc68548f39735ad393455028be605113f83d836b83ef327e7cde650eb3f.js": "995aefc68548f39735ad393455028be605113f83d836b83ef327e7cde650eb3f",
   "assets/auxtho-overview-20261026/isp.bf21902286a7bbc43a53571cc3630e9ae81b73a62c6c26f8da585bf4953ba32e.js": "bf21902286a7bbc43a53571cc3630e9ae81b73a62c6c26f8da585bf4953ba32e",
   "assets/auxtho-overview-20261026/isp.css": "ed4e27bcff3355b0e72226c27da28d5c010dd5bb01c33d1274ae072dfad1c605",
   "assets/auxtho-overview-20261026/arrows.dacc801790d44ca6069f53aa387295168313567c71b471e0a439e672c2000134.js": "dacc801790d44ca6069f53aa387295168313567c71b471e0a439e672c2000134",
@@ -154,7 +162,7 @@ const REVIEWED_PUBLIC_HTML_SHA256 = Object.freeze({
   "charter/index.html": "f9621560025518d35f0f5b68d9a19c98c23a1ceee2bd447de6a7e29870650ce3",
   "products/agent-runner/development-record-2026-10-18/index.html": "808c999b5689de22c1e6c35ce14b2ed18638c9c5b2afebeb7bf6824851b3ab63",
   '404.html': 'f6f0a0ffd811c8a26891eee8779de6459cfda3903482c749dcc9ddf76f8b4d3c',
-  'evidence-notes.html': 'd19912f8dfb0a2ec44ba9f5fde8921a1604122d45426b67e70372ad6bd07ca34',
+  'evidence-notes.html': '602b017024df8311b1948f1cc7abf366e37165d6e565822592cc20b815f92640',
   'demo/singapore-source-review/index.html': 'ebd3db38bb700c6028a4ceb493594c22e76552ed888ff0240c0af60f64bf7a83',
   "index.html": "6b1433f5acab9c41fa511ac527021eab21be163bdfc73d5def7867ed14b07a12",
   "products/auxtho/index.html": "b16c35a15db97b69e08b4a3df72663934a955c320b5f4809a829220b6533e51a",
@@ -604,7 +612,8 @@ function assertCanonicalPublicTextBytes(sourceRoot, relative) {
 }
 
 function assertReviewedPublicBinaryBytes(sourceRoot, relative) {
-  if (relative.startsWith('assets/auxtho-workflow-20261026/') || relative.startsWith('assets/auxtho-insurance-preview/')
+  if ((relative.startsWith('assets/isp-engine-vision/') && !relative.endsWith('.jpg'))
+      || relative.startsWith('assets/auxtho-workflow-20261026/') || relative.startsWith('assets/auxtho-insurance-preview/')
       || relative.startsWith('assets/auxtho-overview-20261026/') || relative.startsWith('assets/product-access/draft-example/')) {
     const expected = REVIEWED_WORKFLOW_FILES_SHA256[relative];
     if (!expected || sha256(fs.readFileSync(path.join(sourceRoot, relative))) !== expected) {
