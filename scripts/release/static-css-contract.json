@@ -11,7 +11,8 @@
     "assets/publications-20261018/record-layout.77b9c5af6d0e475ddc8dfb14fda2fbe51c7affbb6dc07adf374e959ff72dc507.css": "77b9c5af6d0e475ddc8dfb14fda2fbe51c7affbb6dc07adf374e959ff72dc507",
     "assets/product-access/review.css": "b4f580e462096525e831e8561db34eb543808acae6326f68bb3a3705f0974bd8",
     "assets/auxtho-overview-20261026/financial-review.css": "536fd953c7f3a8186d645afa0cc1e2edeead4367136dc0dfd92df9562e918bd2",
-    "assets/auxtho-overview-20261026/notes.css": "e3f7a7f601f168802a486d18a947133bb6c018b0b4709d90655b344eb464a4f4"
+    "assets/auxtho-overview-20261026/notes.css": "e3f7a7f601f168802a486d18a947133bb6c018b0b4709d90655b344eb464a4f4",
+    "assets/isp-engine-vision/vision.06eae2c27fcc.css": "06eae2c27fcc0456960cfd1526847891eca2b9e22955a6eb9b479038d1d15d60"
   },
   "root_page_classes": {
     "404.html": [
@@ -84,6 +85,23 @@
       "bar",
       "foot",
       "intro",
+      "isp-divider",
+      "isp-eyebrow",
+      "isp-frame",
+      "isp-grip",
+      "isp-journal",
+      "isp-lead",
+      "isp-lede",
+      "isp-name",
+      "isp-place",
+      "isp-request",
+      "isp-stages",
+      "isp-state",
+      "isp-story",
+      "isp-switches",
+      "isp-toggle",
+      "isp-track",
+      "isp-vision",
       "jump",
       "list",
       "locale",
